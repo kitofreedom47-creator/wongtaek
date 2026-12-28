@@ -178,7 +178,7 @@ h2{font-size:18px;margin:16px 0 6px;color:var(--gold)}
   <button id="edit" class="gear" aria-label="ตั้งค่าและรายชื่อ"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
   <h1 id="h1">เขย่าเต๋า</h1>
   <button id="mute" class="chip" hidden>เสียง: เปิด</button>
-  <span id="rc" class="chip" hidden></span>
+  <span id="rc" class="chip" hidden></span><button type="button" id="rules" hidden>กติกา</button>
 </header>
 <div id="faces" aria-label="ระดับความเมาของแต่ละคน"></div>
 <div class="table" id="table">
@@ -541,6 +541,27 @@ body:not(.pro) #onbox [data-lk]::before{content:"★ ";color:#ffd23f}
 #onbox.cards #onnew{background:linear-gradient(#ffe48a,#ffb81f);color:#3a0a30;border:0;font-size:21px;font-weight:800;min-height:60px;box-shadow:0 5px 0 #b36a00}
 @media(max-width:380px){#cg.on header{gap:4px}#cg.on .gear{width:38px;min-width:38px}#cg.on h1{font-size:16px}#cg.on .chip{padding:0 8px;font-size:12px}}
 </style>
+<style>
+.who9{grid-template-columns:auto minmax(0,1fr)}
+#dr9{display:grid;gap:12px}#dr9 [hidden]{display:none}
+.sg9 .t3{grid-template-columns:repeat(3,1fr)}.sg9 button small{display:block;font-size:11px;font-weight:400;line-height:1;opacity:.85}
+.sg9 button:disabled{opacity:.75;cursor:default}
+#dr9 details{border-top:1px solid #ffffff22;padding-top:4px}#dr9 summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;cursor:pointer;list-style:none}#dr9 summary::-webkit-details-marker{display:none}#dr9 summary svg{transition:transform .2s}#dr9 details[open] summary svg{transform:rotate(180deg)}
+#dr9 details>div{display:grid;gap:12px;padding-top:4px}
+body:not(.pro) #rbox [data-lk] button:first-child::before{content:"★ ";color:#ffd23f}body:not(.pro) #onbox div[data-lk]::before{content:none}body:not(.pro) #onbox div[data-lk] button:first-child::before{content:"★ ";color:#ffd23f}
+#onbox:not(.cards).cups .star3{display:none}
+#onnew{background:linear-gradient(#ffe48a,#ffb81f)!important;color:#3a0a30!important;border:0!important;font-size:21px;font-weight:800;min-height:60px;box-shadow:0 5px 0 #b36a00}
+#onbox:not(.hc) #onpub{order:9;background:#ffffff1f;color:#fff;box-shadow:none;border:2px solid #ffffff44;font-size:17px;min-height:52px}#onnet .or{order:8}
+#onbox.hc #onnew,#onbox.hc .row,#onbox.hc .or,#onbox.hc .ogs,#onbox.hc .box,#onbox.hc .star3{display:none!important}#onbox.hc #onpub{display:block!important}
+#rules{min-height:36px;padding:0 12px;font-size:13px;font-weight:700;background:#ffd23f;color:#3a0a30;border-radius:18px;white-space:nowrap}
+#rbox{--g1:#d0342c;--g2:#4a0d1c;--g3:#2a0632}#rbox .box{background:#0000002e;border-radius:18px;padding:14px}#rnote{margin:0;text-align:center;font-size:15px;font-weight:600}
+#mute,#rc{white-space:nowrap}@media(max-width:360px){#mute,#rc,#rules{padding:0 8px;font-size:12px}}
+</style>
+<div id="rbox" class="pg" role="dialog" aria-modal="true"><div>
+  <div class="lh"><button type="button" class="gear" id="rx" aria-label="กลับ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><div><h3>กติกาห้องนี้</h3><p>ใช้กับทุกคนในห้อง</p></div></div>
+  <div class="lb"><p id="rnote"></p><div id="rslot"></div></div>
+  <div class="lft"><button type="button" class="pgb" id="rok">กลับไปเล่น</button></div>
+</div></div>
 <div id="avbox" class="pg" role="dialog" aria-modal="true"><div>
   <div class="lh"><button type="button" class="gear" id="avx" aria-label="กลับ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><div><h3 id="avn"></h3><p>เลือกตัวการ์ตูน</p></div></div>
   <div id="avp"></div><p id="avt"></p>
@@ -557,12 +578,13 @@ body:not(.pro) #onbox [data-lk]::before{content:"★ ";color:#ffd23f}
   <div class="lh"><button type="button" class="gear" id="onx" aria-label="กลับหน้าแรก"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><div><h3>ออนไลน์</h3><p>เล่นกับเพื่อน เครื่องใครเครื่องมัน</p></div></div>
   <div class="lb">
     <div class="ogs"><button type="button" data-og="1"><span><u>3</u><u>6</u><u>9</u></span>ไพ่ 3 6 9</button><button type="button" data-og="0"><img src="crab.webp" alt="">เขย่าเต๋า</button></div>
-    <div class="who9"><button type="button" id="onav" class="oc9" aria-label="เปลี่ยนตัวการ์ตูน"></button><label>ชื่อที่ให้เพื่อนเห็น<input id="onnm" maxlength="14" autocomplete="off" placeholder="ชื่อเล่น เช่น บอย"></label></div>
+    <div class="who9"><button type="button" id="onav" aria-label="เปลี่ยนตัวการ์ตูน"></button><label>ชื่อที่ให้เพื่อนเห็น<input id="onnm" maxlength="14" autocomplete="off" placeholder="ชื่อเล่น เช่น บอย"></label></div>
     <div class="box oc9"><div class="sg9"><span>นับเป็น</span><div><button type="button" data-ou="0">แต้ม ไม่ดื่ม</button><button type="button" data-ou="1">จอก วงเหล้า</button></div></div><div class="sg9"><span>ไพ่ที่ใช้</span><div><button type="button" data-oc="0">แค่ 3 6 9</button><button type="button" data-lk data-oc="1">ครบทุกใบ</button></div></div></div>
+    <i id="drhome" hidden></i><div class="box od9" id="dr9"><div class="sg9" data-dk="u"><span>เล่นแบบไหน</span><div><button type="button" data-v="1">จอก วงเหล้า</button><button type="button" data-v="0">ดาว ไม่ดื่ม</button></div></div><div class="sg9" data-dk="lose"><span>แพ้ต้องดื่ม</span><div class=t3><button type="button" data-v="0.5">ครึ่งจอก</button><button type="button" data-v="1">1 จอก<small>หมดจอก</small></button><button type="button" data-v="2">2 จอก</button></div></div><details><summary><span>กติกาเพิ่ม</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></summary><div><div class="sg9" data-dk="wheel"><span>โดนวงล้อต้องดื่ม</span><div data-lk class=t3><button type="button" data-v="0.5">ครึ่งจอก</button><button type="button" data-v="1">1 จอก<small>หมดจอก</small></button><button type="button" data-v="2">2 จอก</button></div></div><div class="sg9" data-dk="hot"><span>สุ่มรอบเดือด ดื่ม 2 เท่า</span><div data-lk><button type="button" data-v="1">เปิด</button><button type="button" data-v="0">ปิด</button></div></div><div class="sg9" data-dk="nb"><span>ไม่เลือกรูป นับว่าแพ้</span><div><button type="button" data-v="1">ใช่ ต้องดื่ม</button><button type="button" data-v="0">ไม่ ข้ามไป</button></div></div><div class="sg9" data-dk="pt"><span>เวลาเลือกรูป</span><div class=t3><button type="button" data-v="10">10 วิ</button><button type="button" data-v="15">15 วิ</button><button type="button" data-v="30">30 วิ</button></div></div><div class="sg9" data-dk="rn"><span>เล่นกี่รอบ</span><div class=t3><button type="button" data-v="10">10 รอบ</button><button type="button" data-v="20">20 รอบ</button><button type="button" data-v="0">ไม่จำกัด</button></div></div></div></details></div>
     <p id="onerr" hidden></p>
     <div id="onnet" style="display:grid;gap:12px">
-      <button type="submit" class="bigb od9" id="onpub">เล่นกับใครก็ได้</button>
-      <div class="or od9">หรือเล่นกับเพื่อน</div>
+      <button type="submit" class="bigb od9" id="onpub">เล่นกับใครก็ได้ (เก็บดาว)</button>
+      <div class="or od9">หรือเล่นกับคนแปลกหน้า</div>
       <button type="button" class="alt" id="onnew">สร้างห้อง ชวนเพื่อน</button>
       <div class="row"><label>มีรหัสห้องแล้ว<input id="oncode" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="รหัส"></label><button type="button" class="alt" id="onjoin">เข้าห้อง</button></div>
     </div>
@@ -619,15 +641,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const svg=k=>`<img src="${k}.webp" alt="" draggable="false">`;
 const pick=b=>S[b]?`<span class="pk" style="border:0"><img src="${S[b].k}.webp" alt="${S[b].t}"></span>`:'<span class="pk">ยังไม่<br>เลือก</span>';
 const COLORS2=['#ff5d8f','#36c5f0','#7bd34f','#ffb01f','#b07cff','#ff7a3d','#1fd1b0','#f2f2f2','#ff3b3b','#4f7bff','#ffe14d','#c98b5a'];
-let K=null;let P=[],turn=0,busy=false,over=false,hits=[],res={},shown=[0,1,4],log=[],H=[];
+let K=null,G=null,RS=null;let P=[],turn=0,busy=false,over=false,hits=[],res={},shown=[0,1,4],log=[],H=[];
 try{H=JSON.parse(localStorage.getItem('hhh-h')||'[]')}catch(e){H=[]}
 try{P=JSON.parse(localStorage.getItem('hhh-pl')||'[]').filter(p=>p&&p.n).map(p=>({n:String(p.n).slice(0,16),c:p.c||COLORS2[0],drinks:+p.drinks||0,bet:null,title:p.title||'',av:p.av|0,st:Object.assign({lose:0,safe:0,spin:0,wheel:0},p.st||{})}))}catch(e){P=[]}
 let rounds=0;try{rounds=+localStorage.getItem('hhh-r')||0}catch(e){}
-const save=()=>{if(K)return;try{localStorage.setItem('hhh-pl',JSON.stringify(P.map(({n,c,drinks,st,title,av})=>({n,c,drinks,st,title,av}))));localStorage.setItem('hhh-r',rounds)}catch(e){}};
+const save=()=>{if(K||G)return;try{localStorage.setItem('hhh-pl',JSON.stringify(P.map(({n,c,drinks,st,title,av})=>({n,c,drinks,st,title,av}))));localStorage.setItem('hhh-r',rounds)}catch(e){}};
 function outcome(b,d){
   if(b==null)return{dr:1,t:'ไม่เลือก ดื่ม 1',bad:1};
   const n=d.filter(x=>x===b).length;
-  return [{dr:1,t:'ไม่ออก ดื่ม 1',bad:1},{dr:0,t:'ออก 1 ลูก รอด'},PRO?{dr:0,t:'ออก 2 ลูก! ได้หมุนวงล้อ',all:1}:{dr:0,t:'ออก 2 ลูก รอดสบาย'},PRO?{dr:0,t:'ตอง! ได้หมุนวงล้อ',all:1,t3:1}:{dr:0,t:'ตอง! รอดหล่อๆ'}][n];
+  return [{dr:1,t:'ไม่ออก ดื่ม 1',bad:1},{dr:0,t:'ออก 1 ลูก รอด'},RL().w?{dr:0,t:'ออก 2 ลูก! ได้หมุนวงล้อ',all:1}:{dr:0,t:'ออก 2 ลูก รอดสบาย'},RL().w?{dr:0,t:'ตอง! ได้หมุนวงล้อ',all:1,t3:1}:{dr:0,t:'ตอง! รอดหล่อๆ'}][n];
 }
 
 const SLOT=[[0,0],[0,-90],[0,180],[0,90],[-90,0],[90,0]],POS=[[-78,-52],[78,-40],[4,72]];
@@ -822,7 +844,7 @@ function showResult(d){
 }
 let wRot=0,wState=0,wMult=1,wins=[];
 function openWheel(winners,m,big){
-  if(mode!=='pa')return;
+  if(mode!=='pa'&&mode!=='on')return;
   wMult=m;wins=winners;wState=0;
   $('wtitle').textContent=big+' '+winners.map(p=>p.n).join(' · ');
   $('wsub').textContent='ได้หมุนวงล้อ ตกที่ชื่อใคร คนนั้นดื่ม '+fmt(m)+' (ชื่อคนหมุนก็อยู่ในวงล้อนะ!)';
@@ -839,20 +861,20 @@ function spin(){
   if(wState===2){$('wbox').classList.remove('show');render();if(wantTitles)setTimeout(showTitles,500);return}
   if(wState!==0)return;
   wState=1;$('wbtn').disabled=true;$('wbtn').textContent='กำลังหมุน…';
-  const n=P.length,a=360/n,k=Math.random()*n|0,jit=(Math.random()-.5)*a*.7;
+  const n=P.length,a=360/n,k=mode==='on'?Math.max(0,P.findIndex(p=>p.id===G.st.wk)):Math.random()*n|0,jit=(Math.random()-.5)*a*.7;
   const want=((-(k+.5)*a-jit)%360+360)%360,cur=((wRot%360)+360)%360;
   wRot+=360*5+((want-cur+360)%360);
   void $('wheel').offsetWidth;$('wheel').style.transition='';$('wheel').style.transform=`rotate(${wRot}deg)`;
   if(O.snd){let t=0,g=.03;while(t<4){knock(t,.7,2600,6);t+=g;g*=1.09}}
   if(!CL.length)say([O.tease?rnd(['หมุนเลย! ลุ้นๆ','หมุนแรงๆ เลย','ใครจะโดน ใครจะโดน']):'หมุนเลย!']);
   setTimeout(()=>{
-    const p=P[k];p.drinks+=wMult;p.st.wheel++;
-    if(H[0]){let e=H[0].w.find(x=>x.n===p.n);if(!e){e={n:p.n,c:p.c,dr:0,wh:0};H[0].w.push(e)}e.dr+=wMult;e.wh+=wMult;drawHist()}
+    if(mode==='on'?!G||G.st.ph!=='wheel':mode!=='pa')return;const p=P[k];p.drinks+=wMult;p.st.wheel++;
+    if(mode==='pa'&&H[0]){let e=H[0].w.find(x=>x.n===p.n);if(!e){e={n:p.n,c:p.c,dr:0,wh:0};H[0].w.push(e)}e.dr+=wMult;e.wh+=wMult;drawHist()}
     const others=P.filter((q,i)=>res[i]&&res[i].dr>0&&q!==p).map(q=>esc(q.n)+' '+fmt(res[P.indexOf(q)].dr));
     pop(`<span class="popf">${face(p.drinks,p.c,avOf(p))}</span>${esc(p.n)} โดนวงล้อ!`,'ดื่ม '+fmt(wMult)+(res[k]&&res[k].dr>0?' · แพ้ด้วย รอบนี้รวม '+fmt(res[k].dr+wMult):''),'hot',0,others.length?'แพ้รอบนี้: '+others.join(' · '):'');
     if(res[k]){res[k].t+=' · โดนวงล้อ ดื่ม '+fmt(wMult);res[k].bad=true;res[k].dr+=wMult}
     $('wres').innerHTML=`<b>${esc(p.n)}</b> ดื่ม ${fmt(wMult)}!`+(res[k]&&res[k].dr>wMult?`<div style="font-size:16px;font-weight:600">แพ้ด้วย รอบนี้รวม ${fmt(res[k].dr)}</div>`:'');
-    ting();buzz([80,50,80]);TP=[];const dbl=res[k]&&res[k].dr>wMult,wz=wins.includes(p)?tz('self',[p]):dbl?tz('double',[p]):tz('hit',[p]);if(wz)$('wres').insertAdjacentHTML('beforeend',`<div style="font-size:16px;font-weight:600;color:#ffe07a">${esc(wz)}</div>`);
+    ting();buzz([80,50,80]);TP=[];const dbl=res[k]&&res[k].dr>wMult,wz=(mode==='on'?seeded:f=>f())(()=>wins.includes(p)?tz('self',[p]):dbl?tz('double',[p]):tz('hit',[p]));if(wz)$('wres').insertAdjacentHTML('beforeend',`<div style="font-size:16px;font-weight:600;color:#ffe07a">${esc(wz)}</div>`);
     say(O.tease?[...TP.slice(1),null,'ดื่ม',amt(wMult)]:[N(p),'ดื่ม',amt(wMult)],'lose',[p],'hit');confetti();save();
     wState=2;$('wbtn').disabled=false;$('wbtn').textContent='ปิด';
   },4300);
@@ -884,7 +906,7 @@ const AV=[
  {n:'เจ้าสัว',e:'สายฮา',v:1,h:()=>`<path d="M12 27L8 4L21 14L32 1L43 14L56 4L52 27Q32 17 12 27Z" fill="#ffc21f" ${LN}/><circle cx="32" cy="14" r="3" fill="#ff2d6f"/><circle cx="19" cy="18" r="2" fill="#17c3b2"/><circle cx="45" cy="18" r="2" fill="#17c3b2"/>`,t:()=>'<path d="M32 38q-5-3-11 2q6 1 11-1q5 2 11 1q-6-5-11-2z" fill="#4a2c17"/>'},
  {n:'ควายดื้อ',e:'สายฮา',v:1,sk:'#b9a3a0',b:()=>mir(`<path d="M15 23Q-6 22 1-1Q7 13 23 14Z" fill="#e9dcc3" ${LN}/><path d="M12 32Q0 28 1 37Q6 41 13 38Z" fill="#6b5458" ${LN}/>`),h:()=>`<path d="M14 26Q18 13 32 13Q46 13 50 26Q42 19 38 25Q35 19 32 26Q29 19 26 25Q22 19 14 26Z" fill="#4a383c" ${LN}/>`,t:()=>'<path d="M28 37a4 4 0 1 0 8 0" fill="none" stroke="#ffc21f" stroke-width="2.400"/>'},
  {n:'ผีขี้เมา',e:'สายฮา',v:1,sk:'#f3f6ff',b:()=>`<path d="M5 62V32Q5 5 32 5Q59 5 59 32V62L52 56L45 62L38 56L32 62L26 56L19 62L12 56Z" fill="#fff" stroke="#8792b8" stroke-width="1.500" stroke-linejoin="round"/>`,h:()=>''}];
-const avOf=p=>{const a=AV[p.av|0];return a&&(!a.v||PRO||K)?p.av|0:0};
+const avOf=p=>{const a=AV[p.av|0];return a&&(!a.v||PRO||K||G)?p.av|0:0};
 /* stickers: drawn for this game, wording from what people are saying now and what they said back then */
 const cpt=(t,f,s)=>`<text x="40" y="76" text-anchor="middle" font-size="${s||14}" font-weight="800" fill="${f||'#fff'}" stroke="#2a0642" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
 const SK=[
@@ -943,10 +965,10 @@ function drawHist(){
 const TT={"top":[["ขี้เมาประจำวง"],["ตับพังแน่นอน",1],["ร่างทรงเหล้าขาว"],["เกิดมาเพื่อดื่ม"],["ถังเหล้าเดินได้"],["ไม่มีใครรัก ยกเว้นเหล้า",1],["พรุ่งนี้ลาป่วยแน่",1],["แชมป์โลกสายยก"],["นักกีฬายกแก้วทีมชาติ"],["คอทองแดง"],["แก้วไม่เคยแห้ง"],["เจ้าพ่อประจำโต๊ะ"],["ผู้ไม่เคยปฏิเสธเพื่อน"]],"lucky":[["ดวงดีเกินมนุษย์"],["ลูกรักเจ้าแม่เต๋า"],["เทพรอด"],["ใสกิ๊ง ไม่เหมือนคนอื่น"],["โกงเต๋าแน่ๆ",1],["นอนรอดดดด"],["ผีบอกหวย"],["ขี้โกงเงียบ",1],["ดวงเศรษฐี"],["พกดวงมาทั้งบ้าน"],["เทพเจ้าแห่งความรอด"],["รอดทุกสถานการณ์"],["คนนี้ห้ามแตะ"],["แมวเก้าชีวิต"]],"spin":[["เจ้าพ่อวงล้อ"],["มือหมุนทองคำ"],["นักพนันตัวจริง"],["เซียนเต๋าเดินดิน"],["ตองมาไม่หยุด"],["เจ้ามือในคราบเพื่อน",1],["ผู้คุมชะตาเพื่อน"],["มือหมุนไร้เทียมทาน"],["เจ้าแห่งความวุ่นวาย"],["ผู้พิพากษาประจำวง"],["นิ้วทองหมุนไม่พลาด"]],"victim":[["แม่เหล็กดูดวงล้อ"],["ดวงซวยประจำวง",1],["วงล้อเกลียดขี้หน้า",1],["เกิดมาเป็นเป้า",1],["เหยื่อกิตติมศักดิ์"],["โดนทุกทาง"],["ขวัญใจวงล้อ"],["แฟนพันธุ์แท้ความซวย"],["เป้านิ่งแห่งปี"],["คนที่โชคชะตาเลือก"],["ลูกค้าประจำวงล้อ"]],"streak":[["แพ้จนชิน"],["แพ้รวดไม่สนใคร"],["ต้องไปแก้ดวงด่วน"],["ดวงตกยิ่งกว่าหุ้น",1],["นักสะสมความพ่ายแพ้"],["แพ้แต่ไม่ยอมแพ้"],["แชมป์แพ้ข้ามปี"],["แพ้แบบมืออาชีพ"],["เจ้าของสถิติที่ไม่มีใครอยากได้"],["แพ้จนได้ดี"],["ตำนานแห่งความพ่ายแพ้"]],"mid":[["ตัวประกอบประจำวง",1],["กลางๆ แบบไม่มีใครจำ",1],["นักดื่มสายชิล"],["จิบน้อยๆ แต่บ่อยๆ"],["แก้มแดงเป็นสาวน้อย"],["ปากดีแต่แพ้",1],["เพื่อนที่คอยชนแก้ว"],["สายโอ้ ไม่ดื่มสักที"],["ผู้ชมกิตติมศักดิ์"],["คนเดียวที่ยังมีสติ"],["นักวิเคราะห์เต๋าที่ไม่เคยถูก",1],["ความหวังสุดท้ายของวง"],["หัวเราะดังสุดในวง"],["ตัวตึงแต่ใจบาง",1],["รอดแบบงงๆ"],["เลือกมั่ว แต่มั่นใจ"],["ราชาแห่งความมั่นใจผิดๆ"],["นักเดาระดับจักรวาล"],["คนที่เต๋าลืม"],["เงียบแต่ร้าย"],["พูดเก่งกว่าเล่น"],["เจ้าของเสียงหัวเราะ"],["นักวางแผนที่ไม่เคยสำเร็จ"],["คนกลางของทุกดราม่า"],["สายซุ่มรอจังหวะ"],["ตัวป่วนประจำโต๊ะ"],["หน้านิ่ง ใจสั่น"],["มาเพื่อความสนุกล้วนๆ"],["นักสู้ที่ไม่ยอมกลับบ้าน"],["คนที่ทุกคนอยากให้แพ้"]]};
 const FT=4;let wantTitles=false;
 function showTitles(){
-  wantTitles=false;if(!P.length||mode!=='pa'&&mode!=='cd')return;const cd=mode==='cd',rn=cd?C.lap:rounds;
+  wantTitles=false;if(!P.length||mode!=='pa'&&mode!=='cd'&&mode!=='on')return;const cd=mode==='cd',rn=cd?C.lap:RDN();
   $('th').textContent='ประกาศฉายา!';$('tsub').textContent='ผลงานแต่ละคนในวงตอนนี้';$('tclose').textContent='รับฉายา แล้วเล่นต่อ';
   const used=new Set(),got=new Map();
-  const take=(p,k,why)=>{if(got.has(p))return;const pool=TT[k].slice(0,PRO?99:FT).filter(t=>!used.has(t[0])&&!(cd&&NOD.test(t[0])));const t=rnd(pool.length?pool:TT.mid);used.add(t[0]);got.set(p,{t:t[0],hot:!!t[1],why,k})};
+  const take=(p,k,why)=>{if(got.has(p))return;const pool=TT[k].slice(0,(G?RL().w:PRO)?99:FT).filter(t=>!used.has(t[0])&&!(cd&&NOD.test(t[0])));const t=rnd(pool.length?pool:TT.mid);used.add(t[0]);got.set(p,{t:t[0],hot:!!t[1],why,k})};
   const best=(f,min)=>{const c=P.filter(p=>!got.has(p)&&f(p)>=min);if(!c.length)return null;const mx=Math.max(...c.map(f));return c.filter(p=>f(p)===mx)};
   let g;
   if(g=best(p=>p.drinks,.5))g.forEach(p=>take(p,'top','ดื่มไปแล้ว '+fmt(p.drinks)));
@@ -964,11 +986,11 @@ function showTitles(){
 }
 function drawStats(){
   const rk=P.slice().sort((a,b)=>b.drinks-a.drinks),max=Math.max(1,...P.map(p=>p.drinks)),tot=P.reduce((a,p)=>a+p.drinks,0);
-  $('stsub').textContent=`${mode==='cd'?'จกไปแล้ว '+C.n+' ใบ':'เล่นไป '+rounds+' รอบ'} · ทั้งวงดื่มรวม ${num(tot)} จอก`;
+  $('stsub').textContent=`${mode==='cd'?'จกไปแล้ว '+C.n+' ใบ':'เล่นไป '+RDN()+' รอบ'} · ทั้งวงดื่มรวม ${num(tot)} จอก`;
   $('stlist').innerHTML=rk.map((p,j)=>`<div class="sr"><span class="rk">${j+1}</span><span class="nm2"><span class="pfc" style="width:30px;height:30px">${face(p.drinks,p.c,avOf(p))}</span>${esc(p.n)} <small style="font-weight:400;opacity:.7">${LV[lvl(p.drinks)]}</small>${p.title?`<span class="ttag">${esc(p.title)}</span>`:''}${j===0&&p.drinks>0?' <span class="king">ขี้เมาประจำวง</span>':''}</span><span class="cp">${num(p.drinks)}<small>จอก</small></span><span class="bb"><i style="width:${p.drinks/max*100}%;background:${p.c}"></i></span><span class="dt">${mode==='cd'?`โดนไพ่ ${p.st.cd||0} ครั้ง · จกแล้วรอด ${p.st.cs||0} ครั้ง</span></div>`:`แพ้ ${p.st.lose} · รอด ${p.st.safe} · ได้หมุนวงล้อ ${p.st.spin} · โดนวงล้อ ${p.st.wheel}${p.st.cd||p.st.cs?` · ไพ่: โดน ${p.st.cd||0} รอด ${p.st.cs||0}`:''}</span></div>`}`).join('')||'<p>ยังไม่มีผู้เล่น</p>';
 }
 const TZ={"one":["{n} เลือกด้วยใจ เต๋าตอบด้วยตีน","{n} ตับเริ่มยื่นใบลาออกแล้ว","{n} แพ้เก่งจนน่าตั้งศาล","{n} ดวงตกจนต้องเอาไม้ค้ำ","{n} มาเลี้ยงเหล้าตัวเองเหรอ","{n} ซดเลย ไม่ต้องดราม่า","{n} เต๋ามันไม่สงสารหรอก","{n} ซื้อหวยคงหมดตัว","{n} หน้าเหมือนโดนแฟนทิ้ง","{n} สู้ชีวิต แต่ชีวิตไม่สู้ด้วย","{n} ยกไป อย่ามัวแต่มอง","{n} เป็นตับที่น่าสงสาร","{n} แพ้ขนาดนี้ เต๋าเริ่มจำหน้าได้แล้ว","{n} ดวงวันนี้ลาพักร้อน","{n} มั่นใจมาก แต่ผิดมากกว่า","{n} เลือกแบบนี้ กล้าหาญมาก","{n} โชคไม่ได้หนีไป มันไม่เคยมา","{n} อย่าเพิ่งร้อง ยังมีรอบหน้าให้แพ้อีก","{n} เต๋าบอกว่า ไม่รู้จักคนนี้","{n} ยกเลย แล้วยิ้มสู้","{n} หน้าเศร้าไม่ช่วยอะไร","{n} แพ้แบบมีสไตล์ก็นับว่าแพ้","{n} เก่งทุกเรื่อง ยกเว้นเรื่องนี้","{n} พระเครื่องก็ช่วยไม่ทัน","{n} ดวงซวยแบบไม่มีกั๊ก","{n} เลือกได้ดี ถ้าอยากแพ้","{n} วันนี้ออกจากบ้านผิดขา","{n} เจ้าที่ไม่ปลื้มแน่นอน","{n} หมอดูยังไม่กล้าทัก","{n} แพ้จนเพื่อนเริ่มเกรงใจ","{n} ขอเสียงปรบมือให้ผู้กล้า","{n} เต๋ายิ้ม แต่คุณไม่ยิ้ม"],"many":["{n} แพ้ยกแก๊ง สามัคคีดีจริง","{n} นัดกันมาแพ้เหรอ","{n} ชนแก้ว พวกดวงซวย","{n} เต๋าลงโทษหมู่","{n} วันเมาแห่งชาติ","{n} แพ้เป็นทีม นี่แหละมิตรภาพ","{n} ใครชวนกันเลือกตัวนี้","{n} ดวงซวยติดต่อกันได้จริงๆ","{n} จับมือกันไว้ แล้วยกพร้อมกัน","{n} แพ้หมู่แบบนี้ ต้องถ่ายรูปเก็บไว้","{n} ทั้งแถวเลยจ้า ไม่มีใครรอด","{n} เหมาเข่งเลยรอบนี้"],"none":["รอดหมด นี่วงน้ำแดงเหรอ","เต๋ากินยาผิดแน่ๆ","รอดได้แป๊บเดียวแหละ","เต๋าใจดีจนน่าสงสัย","รอดกันหมด ใครแอบไหว้เต๋ามา","รอบนี้เต๋าอารมณ์ดี","สงบเกินไป เริ่มไม่ไว้ใจแล้ว","รอดทั้งวง เตรียมใจรอบหน้าได้เลย","เงียบแบบนี้ พายุกำลังมา"],"nob":["{n} มัวส่องไอจีแฟนเก่าอยู่เหรอ","{n} ช้าจนเต่าแซง ดื่ม","{n} ไม่เลือกก็คือเลือกแพ้","{n} มัวแต่คิด เต๋าไม่รอนะ"],"streak":["{n} แพ้รวดขนาดนี้ ใครมีพระให้ยืมหน่อย","{n} แพ้ติดกันจนชินแล้ว","{n} แพ้ติดกันขนาดนี้ เรียกกู้ภัยด่วน","{n} แพ้อีกแล้ว เก้าอี้ตัวนี้มีอาถรรพ์","{n} ย้ายที่นั่งด่วน","{n} แพ้ซ้ำซาก จนเต๋าสงสาร","{n} ใครก็ได้พาไปทำบุญที","{n} สถิติใหม่ของวงมาแล้ว"],"win":["{n} มือขึ้น เลือกเหยื่อเลย","{n} หมุนแรงๆ เท่าความแค้น","{n} ระวังกรรมหมุนกลับ","{n} เฮงขนาดนี้ เลี้ยงข้าวเพื่อนด้วย","{n} หมุนเลย คนข้างๆ เริ่มสั่นแล้ว","{n} โชคเข้าข้าง แต่เพื่อนไม่เข้าข้าง","{n} ได้เวลาเอาคืนแล้ว","{n} มือทองมาแล้ว หลบไป"],"self":["{n} หมุนโดนตัวเอง กรรมติดจรวด","{n} ยิงเท้าตัวเองชัดๆ","{n} รักตัวเองที่สุดในวง","{n} หมุนเอง โดนเอง ครบจบในคนเดียว","{n} ขุดหลุมเอง ตกเอง","{n} แผนดีมาก ถ้าไม่โดนตัวเอง"],"hit":["{n} หลบไม่ทัน ยกเลย","{n} หน้าน่าโดนที่สุดในวง","{n} นั่งเฉยๆ ยังซวย","{n} วงล้อรักคุณเข้าแล้ว","{n} หนีไม่พ้นหรอก วงล้อมันจำทางได้","{n} ซวยแบบไม่ต้องทำอะไรเลย","{n} วงล้อหยุด น้ำตาไหล","{n} เป้านิ่งแบบนี้ โดนตลอด"],"double":["{n} โดนสองเด้ง ตับลาพักร้อน","{n} วันนี้ไม่ใช่วันของเธอ","{n} โชคร้ายมาเป็นแพ็กคู่","{n} ซ้ำสองแบบไม่มีเว้นวรรค","{n} เพิ่งแพ้ไป ยังไม่ทันหายใจ"],"hot":["รอบเดือด ตับใครอ่อน ถอยด่วน","แพ้สองเท่า ขอให้คนปากดีแพ้","รอบเดือดมาแล้ว ใครใจบาง หลบไป","คูณสอง ความซวยก็คูณสอง","รอบนี้ไม่มีคำว่าเบามือ"]};
-const rnd=a=>a[Math.random()*a.length|0];
+const rnd=a=>a[(RS?RS():Math.random())*a.length|0],RL=()=>G&&G.st?G.st.cf:{lose:O.lose,wheel:O.wheel,w:PRO},RDN=()=>mode==='on'?doneR():rounds;
 let TP=[];
 const tz=(k,who,x)=>{if(!O.tease)return'';const l=rnd(TZ[k]);TP.push(null);
   l.split(/(\{n\}|\{k\})/).forEach(s=>{const q=s.trim();if(q==='{n}')TP.push(...who.slice(0,4).map(N));else if(q==='{k}')TP.push('#'+Math.min(12,x));else if(q)TP.push(q)});
@@ -978,7 +1000,7 @@ let LINE=null;
 function script(d){
   const os=P.map(p=>outcome(p.bet,d));
   const wp=P.filter((p,i)=>os[i].all),lq=P.filter((p,i)=>os[i].dr>0),t=O.tease?[]:['ออก',...d.map(x=>S[x].t),null];
-  const drink=lq.length?['ดื่ม',amt((hot?2:1)*O.lose)]:[];
+  const drink=lq.length?['ดื่ม',amt((hot?2:1)*RL().lose)]:[];
   if(wp.length)t.push(os.some(o=>o.t3)?'ตอง!':'ออกสองลูก!');
   TP=[];
   let z='';
@@ -1035,7 +1057,7 @@ $('plist').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(
 $('go').onclick=()=>{if(!P.length)return;if(mode==='cd'){if(P.length>1)cgo();return}readyNames(P);if(GT==='เริ่มเล่น')say(['พร้อมหรือยัง']);GT='กลับไปเล่น';$('lobby').style.display='none';nextTurn();render()};
 $('edit').onclick=()=>{LG=true;GT='กลับไปเล่น';$('lobby').style.display='grid';lobby()};
 $('roll').onclick=roll;
-$('faces').onclick=()=>{if(mode==='on')return;drawStats();$('stbox').classList.add('show')};
+$('faces').onclick=()=>{if(mode==='on'){if(!G.st||!G.st.cf.u)return;toP(Object.keys(G.st.sc))}drawStats();$('stbox').classList.add('show')};
 $('tclose').onclick=()=>{$('tbox').classList.remove('show');hush();render()};
 $('stclose').onclick=()=>$('stbox').classList.remove('show');
 $('stbox').onclick=e=>{if(e.target.id==='stbox')$('stbox').classList.remove('show')};
@@ -1254,18 +1276,27 @@ syncSeg();
 /*pro*/$('clr').onclick=()=>{P.forEach(p=>{p.drinks=0;p.st={lose:0,safe:0,spin:0,wheel:0}});rounds=0;H=[];P.forEach(p=>p.title='');drawHist();save();render();$('clr').textContent='ล้างแล้ว';setTimeout(()=>$('clr').textContent='ล้างจอกทุกคน',1200)};
 $('back').onclick=()=>{if(busy||over||covered)return;let k=turn<0?P.length-1:turn-1;while(k>=0&&P[k].bet==null)k--;if(k<0)k=P.findIndex(p=>p.bet!=null);if(k<0)return;P[k].bet=null;turn=k;render()};
 
-/* ---------- online mode: one player's page runs the table, the others follow it ---------- */
-const RN=10,CAP=12,TM={pick:15000,roll:2700,show:5500,end:12000},GAIN=[0,1,3,10],SAY=['ฮ่าๆๆ','เฮงจัด','ขอแก้มือ','โกงป่าว'],BASE='hoohey-vt/2/';
-const hex=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#f2f2f2',int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,nm=x=>String(x??'').replace(/\s+/g,' ').trim().slice(0,14),okId=x=>/^[a-z0-9]{8,14}$/.test(x);
+/* ---------- online dice: one player's page runs the table, the others follow it. same rules as on one phone, set by whoever made the room ---------- */
+const CAP=12,TM={pick:15000,roll:2700,show:5500,wheel:9500,title:12000,end:12000},GAIN=[0,1,3,10],SAY=['ฮ่าๆๆ','เฮงจัด','ขอแก้มือ','โกงป่าว'],BASE='hoohey-vt/3/';
+const hex=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#f2f2f2',int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,nm=x=>String(x??'').replace(/\s+/g,' ').trim().slice(0,14),okId=x=>/^[a-z0-9]{8,14}$/.test(x),half=(x,b)=>typeof x==='number'&&x>=0&&x<=b&&Number.isInteger(x*2);
 const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>(x%36).toString(36)).join('');
 const mkCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');
 const die=()=>{const a=new Uint8Array(1);do crypto.getRandomValues(a);while(a[0]>251);return a[0]%6};
-let ME={n:'',c:COLORS2[Math.random()*COLORS2.length|0],av:0},G=null,links=[],ticker=0;
+let ME={n:'',c:COLORS2[Math.random()*COLORS2.length|0],av:0},links=[],ticker=0;
 try{const m=JSON.parse(localStorage.getItem('hhh-me')||'{}');if(m.n)ME={n:nm(m.n),c:hex(m.c),av:m.av|0}}catch(e){}
-const key=s=>s.m+'.'+s.r,now=()=>performance.now();
-function alive(){const t=now();for(const [k,p] of G.peers)if(t-p.at>10000)G.peers.delete(k);return [[G.id,{n:ME.n,c:ME.c,bet:G.bet,k:G.k}],...G.peers]}
+/* room rules. u 1 drinks 0 stars, lose and wheel in cups, w wheel on, hot double rounds, nb not choosing counts as losing, rn rounds (0 no end), pt seconds to choose */
+Object.entries({du:1,dnb:true,dpt:15}).forEach(([k,v])=>{if(O[k]===undefined)O[k]=v});
+const dRn=()=>O.drn===undefined?(O.du?0:10):O.drn;
+const myCf=()=>({u:O.du?1:0,lose:O.lose,wheel:O.wheel,w:PRO?1:0,hot:PRO&&O.hot?1:0,nb:O.dnb?1:0,rn:dRn(),pt:O.dpt});
+const PUBCF={u:0,lose:1,wheel:1,w:0,hot:0,nb:0,rn:10,pt:15},CUPS=[.5,1,2];
+const cleanCf=c=>c&&typeof c==='object'?{u:c.u?1:0,lose:CUPS.includes(c.lose)?c.lose:1,wheel:CUPS.includes(c.wheel)?c.wheel:1,w:c.w?1:0,hot:c.hot?1:0,nb:c.nb?1:0,rn:[0,10,20].includes(c.rn)?c.rn:10,pt:[10,15,30].includes(c.pt)?c.pt:15}:null;
+const cfs=c=>c.u?'แพ้ดื่ม '+fmt(c.lose)+(c.w?' · วงล้อ '+fmt(c.wheel):''):'ทายถูกได้ดาว',U=(x,c)=>c.u?num(x)+' จอก':x+' ดาว';
+const key=s=>s.m+'.'+s.r,now=()=>performance.now(),tmOf=(s,ph)=>ph==='pick'?s.cf.pt*1000:ph==='show'?(s.cf.u?(s.wk?3200:6500):5500):TM[ph];
+const doneR=()=>{const s=G&&G.st;return s?s.r-(s.ph==='pick'||s.ph==='roll'?1:0):0};
+const owner=()=>{if(!G||!G.st)return false;const o=G.st.o;return o===G.id||!G.peers.has(o)&&G.host};
+function alive(){const t=now();for(const [k,p] of G.peers)if(t-p.at>10000)G.peers.delete(k);return [[G.id,{n:ME.n,c:ME.c,a:myAv(),bet:G.bet,k:G.k}],...G.peers]}
 function tx(kind,o){if(!G)return;o.i=G.id;o.q=G.id+(++G.q);const b=JSON.stringify(o);links.forEach(l=>{if(l.connected)l.publish(BASE+G.code+'/'+kind,b)})}
-const hello=()=>tx('p',{n:ME.n,c:ME.c,b:G.bet,k:G.k});
+const hello=()=>tx('p',{n:ME.n,c:ME.c,a:myAv(),b:G.bet,k:G.k,z:G.st?0:1});
 function share(){const s=G.st;if(s&&G.host){G.stAt=now();G.sent=now();tx('s',{...s,left:Math.max(0,Math.round(G.until-now()))})}}
 function rx(topic,buf){
   if(!G||!topic.startsWith(BASE+G.code+'/'))return;
@@ -1275,80 +1306,129 @@ function rx(topic,buf){
   const kind=topic.slice(-1);
   if(kind==='p'){
     if(m.x){G.peers.delete(m.i);render();return}
-    const fresh=!G.peers.has(m.i);if(fresh&&G.peers.size>=40)return;
-    G.peers.set(m.i,{n:nm(m.n)||'ไม่มีชื่อ',c:hex(m.c),bet:int(m.b,0,5)?m.b:null,k:String(m.k).slice(0,20),at:now()});
+    /* the one running the table came back with an empty page: somebody else takes over and hands the cups back */
+    if(m.z&&G.st&&!G.host&&m.i===G.st.h&&!G.st.y)G.st={...G.st,y:true};
+    const old=G.peers.get(m.i),fresh=!old;if(fresh&&G.peers.size>=40)return;
+    G.peers.set(m.i,{n:nm(m.n)||'ไม่มีชื่อ',c:hex(m.c),a:int(m.a,0,AV.length-1)?m.a:0,bet:int(m.b,0,5)?m.b:null,k:String(m.k).slice(0,20),at:now(),ra:old&&old.ra});
     if(fresh){if(G.st&&G.st.ph==='pick'&&now()-G.on>4000)say(['เพื่อนใหม่เข้ามาแล้ว']);hello();if(G.host)share()}
     render();
   }else if(kind==='s'){
     const s=cleanState(m);if(!s)return;const o=G.st;
     if(o&&(s.t<o.t||(s.t===o.t&&s.h>o.h)))return;
     if(G.host){G.host=false}
-    G.stAt=now();G.until=now()+Math.min(20000,Math.max(0,+m.left||0));take(s);
+    G.stAt=now();G.until=now()+Math.min(31000,Math.max(0,+m.left||0));take(s);
+  }else if(kind==='c'){const c=cleanCf(m.cf);if(c&&G.host&&G.st&&!G.pub&&m.i===G.st.o){G.st={...G.st,cn:c};share();syncDr()}
   }else if(kind==='r'&&int(m.v,0,SAY.length-1)){const p=G.peers.get(m.i);if(p&&now()-(p.ra||0)>900){p.ra=now();bubble(p.n,m.v)}}
 }
+const C9=x=>int(x,0,1e5)?x:0;
 function cleanState(m){
-  if(!int(m.t,1,1e6)||!okId(m.h)||m.h!==m.i||!TM[m.ph]||!int(m.r,1,RN)||!int(m.m,1,1e6))return null;
+  const cf=cleanCf(m.cf);
+  if(!cf||!int(m.t,1,1e6)||!okId(m.h)||m.h!==m.i||!TM[m.ph]||!int(m.r,1,1e5)||!int(m.m,1,1e6))return null;
   const tri=d=>Array.isArray(d)&&d.length===3&&d.every(x=>int(x,0,5));
   if(m.ph!=='pick'&&!tri(m.d))return null;
   const sc={},bets={},gain={};
-  for(const [k,v] of Object.entries(m.sc||{}).slice(0,60))if(okId(k)&&v)sc[k]={n:nm(v.n)||'ไม่มีชื่อ',c:hex(v.c),s:int(v.s,0,1000)?v.s:0};
+  for(const [k,v] of Object.entries(m.sc||{}).slice(0,60))if(okId(k)&&v)sc[k]={n:nm(v.n)||'ไม่มีชื่อ',c:hex(v.c),a:int(v.a,0,AV.length-1)?v.a:0,s:half(v.s,1e5)?v.s:0,lo:C9(v.lo),sa:C9(v.sa),sp:C9(v.sp),wh:C9(v.wh),sk:C9(v.sk)};
   for(const [k,v] of Object.entries(m.bets||{}).slice(0,60))if(okId(k)&&int(v,0,5))bets[k]=v;
-  for(const [k,v] of Object.entries(m.gain||{}).slice(0,60))if(okId(k)&&int(v,0,10))gain[k]=v;
-  const hist=(Array.isArray(m.hist)?m.hist:[]).slice(0,RN).filter(h=>h&&int(h.r,1,RN)&&tri(h.d)&&Array.isArray(h.g)).map(h=>({r:h.r,d:h.d,g:h.g.slice(0,14).filter(g=>Array.isArray(g)&&int(g[2],1,10)).map(g=>[nm(g[0]),hex(g[1]),g[2]])}));
-  return{t:m.t,h:m.h,ph:m.ph,r:m.r,m:m.m,d:m.d||null,sc,bets,gain,hist,y:!!m.y};
+  for(const [k,v] of Object.entries(m.gain||{}).slice(0,60))if(okId(k)&&sc[k]&&half(v,10))gain[k]=v;
+  const wk=okId(m.wk)&&k0(gain,m.wk)?m.wk:'';if(m.ph==='wheel'&&!wk)return null;
+  const hist=(Array.isArray(m.hist)?m.hist:[]).slice(0,12).filter(h=>h&&int(h.r,1,1e5)&&tri(h.d)&&Array.isArray(h.g)).map(h=>({r:h.r,d:h.d,x:h.x?1:0,g:h.g.slice(0,14).filter(g=>Array.isArray(g)&&half(g[2],20)&&g[2]).map(g=>[nm(g[0]),hex(g[1]),g[2],g[3]?1:0])}));
+  return{t:m.t,h:m.h,o:okId(m.o)?m.o:m.h,cf,cn:cleanCf(m.cn),ph:m.ph,r:m.r,m:m.m,d:m.d||null,x:m.x?1:0,wk,sc,bets,gain,hist,y:!!m.y};
 }
-function take(s){const o=G.st;G.st=s;if(!o||o.ph!==s.ph||key(o)!==key(s))enter(s.ph,o);render()}
+const k0=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function take(s){const o=G.st;G.st=s;if(!o||o.ph!==s.ph||key(o)!==key(s))enter(s.ph,o);render();if(!o||JSON.stringify([o.cf,o.cn,o.o])!==JSON.stringify([s.cf,s.cn,s.o]))syncDr()}
+/* the party screens (teasing lines, wheel, nicknames, stats) work on P, so fill it from the room. everybody gets the same order and the same dice of luck */
+function toP(ids){const s=G.st;P=ids.filter(k=>s.sc[k]).sort().map(k=>{const v=s.sc[k],p=G.obj.get(k)||{id:k,title:''};Object.assign(p,{n:v.n,c:v.c,av:v.a,drinks:v.s,bet:k0(s.bets,k)?s.bets[k]:null,st:{lose:v.lo,safe:v.sa,spin:v.sp,wheel:v.wh,streak:v.sk}});G.obj.set(k,p);return p})}
+function seeded(f){const s=G.st;let a=[...(G.code+key(s))].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);RS=()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return f()}finally{RS=null}}
 function enter(ph,o){
-  const s=G.st;
-  if(ph!=='end')$('tbox').classList.remove('show');
-  if(ph==='pick'){readyNames(ranking().slice(0,6));G.bet=null;G.k=key(s);$('plate').classList.remove('closed');hello();idle('รอบ '+s.r+' จาก '+RN+' · แตะรูปที่คิดว่าจะออก')}
+  const s=G.st,cf=s.cf,left=G.until-now();hot=!!s.x;
+  if(ph!=='end'&&ph!=='title')$('tbox').classList.remove('show');
+  if(ph!=='wheel'){$('wbox').classList.remove('show');wState=0}
+  if(ph==='pick'){
+    readyNames(ranking().slice(0,6));G.bet=null;G.k=key(s);$('plate').classList.remove('closed');hello();
+    const nw=o&&JSON.stringify(o.cf)!==JSON.stringify(cf);
+    idle(nw?'กติกาใหม่! '+cfs(cf):'รอบ '+s.r+(cf.rn?' จาก '+cf.rn:'')+' · '+cfs(cf)+' · แตะรูปที่คิดว่าจะออก')}
   if(ph==='roll'){
-    
     idle('กำลังเขย่า… ลุ้นๆ');scrollTo({top:0,behavior:'smooth'});$('scene').classList.add('rattle');rattle(.9);buzz([40,30,40]);const g=G;
+    if(s.x){pop('รอบเดือด!','แพ้ดื่ม 2 เท่า','hot',1500);if(O.tease)say([seeded(()=>rnd(TZ.hot))],'',[],'hot')}
     setTimeout(()=>$('scene').classList.remove('rattle'),900);physics(s.d,1.7,null);
     setTimeout(()=>{if(G===g&&G.st.ph==='roll'){$('plate').classList.add('closed');setTimeout(thud,300)}},1150);
   }
   if(ph==='show'){
     if(!o||o.ph!=='roll')place(s.d,false);
     $('plate').classList.remove('closed');ting();
+    if(cf.u){showDrink();return}
     const b=s.bets[G.id],g=s.gain[G.id]||0,win=Object.entries(s.gain).filter(x=>x[1]>=3&&s.sc[x[0]]).map(x=>esc(s.sc[x[0]].n));
     pop(b==null?'รอบนี้ไม่ได้เลือก':g>=10?'ตอง! +10 ดาว':g?'+'+g+' ดาว':'ไม่ออก',win.length?'ได้โบนัส: '+win.slice(0,4).join(' · '):'ออก '+s.d.map(x=>S[x].t).join(' · '),g>=3?'hot':'',0,'');
     if(g>=3)confetti();if(g)buzz([60,40,60]);
     say(g?[g>=10?'ตอง':g>=3?'ออกสองลูก':'',g>=10?'ได้สิบดาว':g>=3?'ได้สามดาว':'ได้หนึ่งดาว']:b==null?['ไม่เลือกก็คือเลือกแพ้']:['ไม่ออก'],g>=3?'win':'');
   }
-  if(ph==='end'){
+  if(ph==='wheel'&&left>6500){
+    toP(Object.keys(s.gain));res={};P.forEach((p,i)=>res[i]={t:'',dr:s.gain[p.id],bad:s.gain[p.id]>0});
+    const w=P.filter(p=>outcome(p.bet,s.d).all),g=G;if(!w.length)return;
+    openWheel(w,(s.x?2:1)*cf.wheel,w.some(p=>outcome(p.bet,s.d).t3)?'ตอง!!':'ออก 2 ลูก!');$('wbtn').disabled=true;$('wbtn').textContent='เตรียมหมุน…';
+    setTimeout(()=>{if(G===g&&G.st.ph==='wheel'&&wState===0)spin()},900);
+  }
+  if(ph==='title'||ph==='end'&&cf.u){
+    toP(Object.keys(s.gain));if(!P.length)return;seeded(showTitles);
+    if(ph==='end'){$('th').textContent='จบเกม!';$('tsub').textContent='ครบ '+cf.rn+' รอบแล้ว เดี๋ยวเริ่มนับจอกใหม่';$('tclose').textContent='เล่นเกมต่อไป'}
+  }else if(ph==='end'){
     const rk=ranking(),top=rk[0]?rk[0].s:0,w=rk.filter(x=>x.s===top&&top>0);
-    $('tround').textContent='ครบ '+RN+' รอบ';$('th').textContent=w.length?(w.length>1?'เสมอกัน!':'ผู้ชนะ!'):'จบเกม';$('tsub').textContent=w.length?w.map(x=>x.n).join(' · ')+' ได้ '+top+' ดาว':'รอบนี้ไม่มีใครได้ดาวเลย';$('tclose').textContent='เล่นเกมต่อไป';
-    $('tlist').innerHTML=rk.slice(0,8).map((x,i)=>`<div class="tk${x.s===top&&top?' hotk':''}" style="animation-delay:${.15+i*.2}s">${face(x.s===top&&top?1:0,x.c)}<span class="who2">อันดับ ${1+rk.filter(y=>y.s>x.s).length}${x.id===G.id?' (คุณ)':''}</span><span class="tt">${esc(x.n)}</span><span class="why">${x.s} ดาว</span></div>`).join('');
+    $('tround').textContent='ครบ '+cf.rn+' รอบ';$('th').textContent=w.length?(w.length>1?'เสมอกัน!':'ผู้ชนะ!'):'จบเกม';$('tsub').textContent=w.length?w.map(x=>x.n).join(' · ')+' ได้ '+top+' ดาว':'รอบนี้ไม่มีใครได้ดาวเลย';$('tclose').textContent='เล่นเกมต่อไป';
+    $('tlist').innerHTML=rk.slice(0,8).map((x,i)=>`<div class="tk${x.s===top&&top?' hotk':''}" style="animation-delay:${.15+i*.2}s">${face(x.s===top&&top?1:0,x.c,x.a)}<span class="who2">อันดับ ${1+rk.filter(y=>y.s>x.s).length}${x.id===G.id?' (คุณ)':''}</span><span class="tt">${esc(x.n)}</span><span class="why">${x.s} ดาว</span></div>`).join('');
     $('tbox').classList.add('show');confetti();say(w.some(x=>x.id===G.id)?['จบเกมแล้ว',null,'ผู้ชนะคือ',...w.slice(0,3)]:['จบเกมแล้ว',null,...(w.length?['ผู้ชนะคือ',...w.slice(0,3)]:[rnd(QUOTE)])]);
   }
 }
-function ranking(){const s=G.st,m=new Map();if(s)for(const [k,v] of Object.entries(s.sc))m.set(k,{id:k,n:v.n,c:v.c,s:v.s,off:1});
-  for(const [k,p] of alive())m.set(k,{id:k,n:p.n,c:p.c,s:s&&s.sc[k]?s.sc[k].s:0,bet:s&&s.ph!=='pick'?s.bets[k]:p.k===(s&&key(s))?p.bet:null});
+/* drinking room: same result card and same teasing as on one phone, plus what happened to you */
+function showDrink(){
+  const s=G.st,cf=s.cf;toP(Object.keys(s.gain));
+  const lo=P.filter(p=>s.gain[p.id]>0),win=P.filter(p=>outcome(p.bet,s.d).all),me=s.gain[G.id]>0;
+  /* the script adds this round to the losing streak itself */
+  lo.forEach(p=>p.st.streak=Math.max(0,p.st.streak-1));
+  const L=seeded(()=>script(s.d)),tease=clips(L.k).length?'':L.z;say(L.parts,L.fx,L.who,L.k);
+  lo.forEach(p=>p.st.streak=s.sc[p.id].sk);
+  if(win.length){confetti();pop(win.some(p=>outcome(p.bet,s.d).t3)?'ตอง!!':'ออก 2 ลูก!',(win.some(p=>p.id===G.id)?'คุณ':win.map(p=>esc(p.n)).join(' · '))+' ได้หมุนวงล้อ'+(me?' · คุณแพ้ ดื่ม '+fmt(s.gain[G.id]):''),'hot',0,tease)}
+  else pop((lo.length?`<span class="popf">${lo.slice(0,4).map(p=>face(p.drinks,p.c,avOf(p))).join('')}</span>`:'')+(me?'คุณดื่ม!':lo.length?'ดื่ม!':'รอดหมดวง!'),lo.length?lo.map(p=>p.id===G.id?'คุณ':esc(p.n)).join(' · ')+' ดื่ม '+fmt((s.x?2:1)*cf.lose)+(s.x?' (รอบเดือด)':''):'ไม่มีใครดื่มรอบนี้','',0,tease);
+  if(me)buzz([80,50,80]);setTimeout(()=>shout(rnd(lo.length?wp().o:wp().y)),350);
+}
+function ranking(){const s=G.st,m=new Map();if(s)for(const [k,v] of Object.entries(s.sc))m.set(k,{id:k,n:v.n,c:v.c,a:v.a,s:v.s,off:1});
+  for(const [k,p] of alive())m.set(k,{id:k,n:p.n,c:p.c,a:p.a,s:s&&s.sc[k]?s.sc[k].s:0,bet:s&&s.ph!=='pick'?s.bets[k]:p.k===(s&&key(s))?p.bet:null});
   return [...m.values()].sort((a,b)=>b.s-a.s||(a.id<b.id?-1:1))}
-function setPh(s,ph){G.until=now()+TM[ph];take({...s,ph,y:false});share()}
+function setPh(s,ph){G.until=now()+tmOf(s,ph);take({...s,ph,y:false});share()}
+/* a new round: rules changed in the room start here. going from stars to cups or back starts the count again */
+function pickR(s,r,fresh){const cf=s.cn||s.cf,z=fresh||cf.u!==s.cf.u;setPh({...s,cf,cn:null,m:s.m+(z?1:0),r:z?1:r,...(z?{sc:{},hist:[]}:{}),bets:{},gain:{},wk:'',x:cf.u&&cf.hot&&Math.random()<.18?1:0},'pick')}
 function claim(){const o=G.st;G.host=true;
-  if(!o){setPh({t:1,h:G.id,r:1,m:1,d:null,sc:{},bets:{},gain:{},hist:[]},'pick');return}
+  if(!o){setPh({t:1,h:G.id,o:G.id,cf:G.pub?PUBCF:myCf(),cn:null,r:1,m:1,d:null,x:0,wk:'',sc:{},bets:{},gain:{},hist:[]},'pick');return}
   G.st={...o,t:o.t+1,h:G.id,y:false};if(G.until<now())G.until=now()+1500;share();render()}
+const Z9={s:0,lo:0,sa:0,sp:0,wh:0,sk:0};
 function advance(){
-  const s=G.st;
+  const s=G.st,cf=s.cf,next=q=>cf.rn&&q.r>=cf.rn?setPh(q,'end'):cf.u&&q.r%5===0?setPh(q,'title'):pickR(q,q.r+1);
   if(s.ph==='pick'){
     const bets={};for(const [k,p] of alive())if(p.k===key(s)&&p.bet!=null)bets[k]=p.bet;
-    if(!Object.keys(bets).length){G.until=now()+TM.pick;share();return}
+    if(!Object.keys(bets).length){if(s.cn){pickR(s,s.r);return}G.until=now()+tmOf(s,'pick');share();return}
     setPh({...s,bets,gain:{},d:[die(),die(),die()]},'roll');
   }else if(s.ph==='roll'){
-    const who=new Map(alive()),sc={...s.sc},gain={},g=[];
-    for(const [k,b] of Object.entries(s.bets)){const p=who.get(k)||sc[k];if(!p)continue;const x=GAIN[s.d.filter(v=>v===b).length];gain[k]=x;sc[k]={n:p.n,c:p.c,s:(sc[k]?sc[k].s:0)+x};if(x)g.push([p.n,p.c,x])}
-    g.sort((a,b)=>b[2]-a[2]);setPh({...s,sc,gain,hist:[{r:s.r,d:s.d,g:g.slice(0,14)},...s.hist].slice(0,RN)},'show');
-  }else if(s.ph==='show')s.r<RN?setPh({...s,r:s.r+1,bets:{},gain:{}},'pick'):setPh(s,'end');
-  else setPh({...s,m:s.m+1,r:1,sc:{},bets:{},gain:{},hist:[]},'pick');
+    const who=new Map(alive()),sc={...s.sc},gain={},g=[],ids=Object.keys(s.bets);
+    /* someone who is here and has played before, but did not choose */
+    if(cf.u&&cf.nb)for(const k of who.keys())if(sc[k]&&!k0(s.bets,k))ids.push(k);
+    let any=false;
+    for(const k of ids){const p=who.get(k)||sc[k];if(!p)continue;const h=k0(s.bets,k)?s.d.filter(v=>v===s.bets[k]).length:0,v={...Z9,...sc[k],n:p.n,c:p.c,a:p.a|0};let x;
+      if(cf.u){x=h?0:cf.lose*(s.x?2:1);if(x){v.lo++;v.sk++}else{v.sa++;v.sk=0}if(h>1&&cf.w){v.sp++;any=true}}else x=GAIN[h];
+      v.s+=x;gain[k]=x;sc[k]=v;if(x)g.push([p.n,p.c,x,0])}
+    g.sort((a,b)=>b[2]-a[2]);const all=Object.keys(gain),wk=any?all[crypto.getRandomValues(new Uint32Array(1))[0]%all.length]:'';
+    setPh({...s,sc,gain,wk,hist:[{r:s.r,d:s.d,x:s.x,g:g.slice(0,14)},...s.hist].slice(0,12)},'show');
+  }else if(s.ph==='show')s.wk?setPh(s,'wheel'):next(s);
+  else if(s.ph==='wheel'){
+    const v=s.sc[s.wk],x=cf.wheel*(s.x?2:1),h=s.hist[0],g=h?h.g.map(y=>y.slice()):[],e=g.find(y=>y[0]===v.n&&y[1]===v.c);if(e){e[2]+=x;e[3]=1}else g.push([v.n,v.c,x,1]);
+    next({...s,wk:'',sc:{...s.sc,[s.wk]:{...v,s:v.s+x,wh:v.wh+1}},hist:h?[{...h,g},...s.hist.slice(1)]:[]});
+  }else if(s.ph==='title')pickR(s,s.r+1);
+  else pickR(s,1,true);
 }
 function tick(){
   if(!G)return;const t=now(),ids=alive().map(x=>x[0]).sort(),s=G.st;
   if(t-G.hb>3000){G.hb=t;hello()}
   if(G.host){
     if(t-G.sent>2000)share();
-    const every=s.ph==='pick'&&t>G.until-TM.pick+2500&&alive().every(([k,p])=>p.k===key(s)&&p.bet!=null);
+    const every=s.ph==='pick'&&t>G.until-tmOf(s,'pick')+2500&&alive().every(([k,p])=>p.k===key(s)&&p.bet!=null);
     if(t>=G.until||every)advance();
   }else if(!document.hidden&&(!links.length||links.some(l=>l.connected))){
     if(!s){
@@ -1365,24 +1445,42 @@ function dockOn(){
   const s=G.st,conn=!links.length||links.some(l=>l.connected),left=Math.max(0,G.until-now());let h;
   if(!conn)h=`<span>${G.was?'หลุด กำลังต่อใหม่…':'กำลังเชื่อมต่อ…'}</span>`;
   else if(!s)h='<span>กำลังเข้าห้อง…</span>';
-  else if(s.ph==='pick')h=`<span>${G.bet==null?'เลือกเลย!':'เลือก <b>'+S[G.bet].t+'</b> เปลี่ยนได้'} เหลือ <b>${Math.ceil(left/1000)}</b> วิ</span><span class="tb"><i style="width:${Math.min(100,left/TM.pick*100)}%"></i></span>`;
-  else if(s.ph==='roll')h='<span>ลุ้นกันก่อน…</span>';
-  else h=`<span>ออก <b>${s.d.map(x=>S[x].t).join(' · ')}</b></span><small>รอบ ${s.r}/${RN}</small>`;
+  else if(s.ph==='pick')h=`<span>${G.bet==null?'เลือกเลย!':'เลือก <b>'+S[G.bet].t+'</b> เปลี่ยนได้'} เหลือ <b>${Math.ceil(left/1000)}</b> วิ</span><span class="tb"><i style="width:${Math.min(100,left/tmOf(s,'pick')*100)}%"></i></span>`;
+  else if(s.ph==='roll')h=`<span>${s.x?'<span id="hot">รอบเดือด x2!</span> ':''}ลุ้นกันก่อน…</span>`;
+  else h=`<span>ออก <b>${s.d.map(x=>S[x].t).join(' · ')}</b></span><small>รอบ ${s.r}${s.cf.rn?'/'+s.cf.rn:''}</small>`;
   if(conn&&links.length)G.was=true;
   if(G.dh!==h){G.dh=h;$('turn').innerHTML=h}
 }
 function renderOn(){
-  if(!G)return;const s=G.st,ph=s?s.ph:'',rk=ranking(),show=ph==='show'||ph==='end',by={};
+  if(!G)return;const s=G.st,ph=s?s.ph:'',cf=s?s.cf:PUBCF,u=cf.u,rk=ranking(),show=['show','wheel','title','end'].includes(ph),by={},un=u?'จอก':'ดาว',F=x=>face(u?x.s:0,x.c,x.a);
   rk.forEach(x=>{if(x.bet!=null)(by[x.bet]=by[x.bet]||[]).push(x)});
   $('board').innerHTML=ORDER.map(i=>{const w=by[i]||[];return `<button class="tile${show?(s.d.includes(i)?' hit':' dim'):''}${rk.some(x=>x.id===G.id&&x.bet===i)?' mine':''}" data-b="${i}" aria-label="${S[i].t}">${svg(S[i].k)}<div class="who">${w.slice(0,3).map(x=>`<span class="tag" style="--c:${x.c}">${x.id===G.id?'คุณ':esc(x.n)}</span>`).join('')}${w.length>3?`<span class="tag" style="--c:#fff">+${w.length-3}</span>`:''}</div></button>`}).join('');
   $('board').classList.toggle('pick',ph==='pick'&&G.bet==null);
-  $('faces').innerHTML=rk.map((x,j)=>`<button class="fc" style="cursor:default">${x.s?`<i>${j+1}</i>`:''}${face(0,x.c)}<b>${esc(x.n)}</b><em>${x.s} ดาว</em></button>`).join('');
-  $('players').innerHTML=rk.map((x,j)=>{const g=show?s.gain[x.id]:0;return `<div class="p${x.id===G.id?' now':''}" style="cursor:default${x.off&&!x.bet?';opacity:.55':''}"><span class="pfc">${face(0,x.c)}</span><div class="nm">${j+1}. ${esc(x.n)}${x.id===G.id?' (คุณ)':''}<small class="${g?'good':''}">${x.off?'ออกไปแล้ว':g?'+'+g+' ดาว':x.bet!=null?'เลือกแล้ว':'ยังไม่เลือก'}</small></div>${pick(x.bet)}<div class="cups">${x.s}<small>ดาว</small></div></div>`}).join('');
-  $('hist').innerHTML=(s?s.hist:[]).map(h=>`<div class="hr"><span class="no">รอบ ${h.r}</span><span class="dd">${h.d.map(x=>`<img src="${S[x].k}.webp" alt="${S[x].t}">`).join('')}</span><span class="who">${h.g.length?h.g.map(x=>`<span class="chip2"><span class="dot" style="background:${x[1]}"></span>${esc(x[0])} <b style="color:#ffe07a">+${x[2]}</b></span>`).join(''):'<span style="font-size:13px;opacity:.75">ไม่มีใครทายถูก</span>'}</span></div>`).join('')||'<p style="opacity:.7;margin:0">ยังไม่จบรอบแรก</p>';
+  $('faces').innerHTML=rk.map((x,j)=>{const L=u?lvl(x.s):0;return `<button class="fc${u?' lv'+L:''}"${u?'':' style="cursor:default"'}>${x.s?`<i>${j+1}</i>`:''}${F(x)}<b>${esc(x.n)}</b><em>${num(x.s)} ${un}</em>${u?`<small>${LV[L]}</small>`:''}</button>`}).join('')+(u?'<button class="fc more">สถิติ ›</button>':'');
+  $('players').innerHTML=rk.map((x,j)=>{const g=show&&s.gain[x.id]||0,out=show&&k0(s.gain,x.id);return `<div class="p${x.id===G.id?' now':''}" style="cursor:default${x.off&&x.bet==null?';opacity:.55':''}"><span class="pfc">${F(x)}</span><div class="nm">${j+1}. ${esc(x.n)}${x.id===G.id?' (คุณ)':''}${u&&x.s&&x.s===rk[0].s?'<span class="king">ขี้เมาประจำวง</span>':''}<small class="${g?(u?'bad':'good'):out&&u?'good':''}">${x.off?'ออกไปแล้ว':u&&out?(g?(x.bet==null?'ไม่เลือก ':'แพ้ ')+'ดื่ม '+fmt(g):'รอด'):g?'+'+g+' ดาว':x.bet!=null?'เลือกแล้ว':'ยังไม่เลือก'}</small></div>${pick(x.bet)}<div class="cups">${num(x.s)}<small>${un}</small></div></div>`}).join('');
+  $('hist').innerHTML=(s?s.hist:[]).map(h=>`<div class="hr"><span class="no">รอบ ${h.r}${h.x?'<span class="hotb">x2</span>':''}</span><span class="dd">${h.d.map(x=>`<img src="${S[x].k}.webp" alt="${S[x].t}">`).join('')}</span><span class="who">${h.g.length?h.g.map(x=>`<span class="chip2"><span class="dot" style="background:${x[1]}"></span>${esc(x[0])} <b${u?'':' style="color:#ffe07a"'}>+${num(x[2])}</b>${x[3]?' <small>(วงล้อ)</small>':''}</span>`).join(''):u?'<span class="ok">รอดหมดวง</span>':'<span style="font-size:13px;opacity:.75">ไม่มีใครทายถูก</span>'}</span></div>`).join('')||'<p style="opacity:.7;margin:0">ยังไม่จบรอบแรก</p>';
+  if(u&&$('stbox').classList.contains('show')){toP(Object.keys(s.sc));drawStats()}
   const n=1+G.peers.size;$('rc').textContent=G.solo?'ลองคนเดียว':(G.pub?'ห้องรวม':'ห้อง '+G.code)+' · '+n+' คน';
   if(G.note)$('rc').textContent=G.note;
   dockOn();
 }
+/* the rules panel lives on the online door, and moves into the room when you open it there */
+function syncDr(){
+  const inR=$('rbox').classList.contains('show')&&G&&G.st,c=inR?G.st.cn||G.st.cf:myCf(),can=!inR||owner();
+  document.querySelectorAll('#dr9 [data-dk]').forEach(g=>{const k=g.dataset.dk;g.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.v===c[k]);b.disabled=!can});g.hidden=!c.u&&['lose','wheel','hot','nb'].includes(k)});
+  $('onbox').classList.toggle('cups',!!myCf().u);
+  $('rnote').textContent=!inR?'':!can?'คนสร้างห้องเป็นคนตั้ง คุณดูได้อย่างเดียว':G.st.cn?'บันทึกแล้ว เริ่มใช้รอบหน้า':'แตะเปลี่ยนได้เลย เริ่มใช้รอบหน้า';
+}
+$('dr9').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.disabled)return;const k=b.closest('[data-dk]').dataset.dk,v=+b.dataset.v,inR=$('rbox').classList.contains('show');
+  if(!PRO&&(k==='wheel'||k==='hot'))return;
+  if(inR&&(!G||!G.st||!owner()))return;
+  if(k==='u'){O.du=v;O.drn=undefined}else if(k==='rn')O.drn=v;else if(k==='pt')O.dpt=v;else if(k==='nb')O.dnb=!!v;else if(k==='hot')O.hot=!!v;else O[k]=v;
+  saveO();syncO();syncSeg();
+  if(inR){const base=G.st.cn||G.st.cf,cf=cleanCf({...base,[k]:v,...(k==='u'?{rn:dRn()}:{}),...(PRO?{w:1,hot:O.hot?1:0}:{})});if(G.host){G.st={...G.st,cn:cf};share()}else{G.st={...G.st,cn:cf};tx('c',{cf})}}
+  syncDr()};
+function openR(){$('rslot').append($('dr9'));$('rbox').classList.add('show');$('dr9').querySelector('details').open=true;syncDr()}
+function closeR(){if(!$('rbox').classList.contains('show'))return;$('rbox').classList.remove('show');$('drhome').after($('dr9'));$('dr9').querySelector('details').open=false;syncDr()}
+$('rx').onclick=closeR;$('rok').onclick=closeR;$('rules').onclick=openR;
 async function invite(){
   if(!G||G.solo)return;const url=location.href.split('#')[0]+'#'+G.code,text=rnd(PROMO.filter(x=>!x.includes('น้ำเต้าปูปลา')))+(G.pub?'':' รหัสห้อง '+G.code),g=G;
   try{if(navigator.share){await navigator.share({title:'วงแตก',text,url});return}await navigator.clipboard.writeText(text+' '+url);g.note='คัดลอกลิงก์แล้ว'}
@@ -1390,21 +1488,21 @@ async function invite(){
   render();setTimeout(()=>{g.note='';if(G===g)render()},3000);
 }
 function go(code,pub){
-  mode='on';over=covered=busy=false;hits=[];
-  G={id:uid(),code,pub:pub||0,solo:!window.HH_BROKERS,peers:new Map(),seen:new Set(),st:null,stAt:0,until:0,host:false,bet:null,k:'',on:now(),hb:0,sent:0,q:0};
-  const g=G;
+  checkPro();mode='on';hot=false;wState=0;over=covered=busy=false;hits=[];
+  G={id:pub?uid():kId(code),P0:P,obj:new Map(),code,pub:pub||0,solo:!window.HH_BROKERS,peers:new Map(),seen:new Set(),st:null,stAt:0,until:0,host:false,bet:null,k:'',on:now(),hb:0,sent:0,q:Date.now()%1e9};
+  P=[];const g=G;
   if(!G.solo){const link=()=>netLib().then(()=>{if(G!==g)return;g.on=now();links=(window.HH_BROKERS||[]).map(u=>{const l=mqtt.connect(u,{clientId:'hh'+g.id+Math.random().toString(36).slice(2,5),reconnectPeriod:2500,connectTimeout:8000,keepalive:20});
     l.on('connect',()=>{if(G!==g){l.end(true);return}if(!g.live){g.live=true;g.on=now()}l.subscribe(BASE+code+'/+',()=>{if(G===g)hello()})});
     l.on('message',(t,b)=>{if(G===g)rx(t,b)});l.on('error',()=>{});return l})},()=>setTimeout(()=>{if(G===g)link()},2000));link();
     if(!pub)try{history.replaceState(null,'','#'+code)}catch(e){}}
-  $('h1').hidden=$('row2').hidden=true;$('home').hidden=true;$('onbox').classList.remove('show');$('edit').hidden=true;$('mute').hidden=$('rc').hidden=false;$('react').hidden=G.solo;document.querySelector('#table .stkb').hidden=true;
+  $('h1').hidden=$('row2').hidden=true;$('home').hidden=true;$('onbox').classList.remove('show');$('edit').hidden=true;$('mute').hidden=$('rc').hidden=false;$('rules').hidden=!!pub;$('react').hidden=G.solo;document.querySelector('#table .stkb').hidden=true;
   $('h2p').textContent='อันดับในห้อง';$('h2h').textContent='รอบที่ผ่านมา';
   $('plate').classList.remove('closed');idle('กำลังเข้าห้อง…');syncMute();scrollTo(0,0);render();
   clearInterval(ticker);ticker=setInterval(tick,250);
 }
 function leave(){
   if(!G)return;if(G.host&&G.st){G.st.y=true;share()}tx('p',{x:1});
-  links.forEach(l=>{try{l.end()}catch(e){}});links=[];G=null;clearInterval(ticker);
+  links.forEach(l=>{try{l.end()}catch(e){}});links=[];closeR();P=G.P0;G=null;hot=false;wState=0;res={};clearInterval(ticker);
 }
 function home(){
   if(MU){[O.snd,O.voice]=MU;MU=null}
@@ -1415,12 +1513,12 @@ function home(){
   $('home').hidden=false;$('cg').hidden=true;checkPro();
 }
 function party(){
-  document.querySelector('#table .stkb').hidden=false;checkPro();mode='pa';LG=false;ac();$('lobby').classList.remove('cd');GT='เริ่มเล่น';$('h1').hidden=$('row2').hidden=false;$('home').hidden=true;$('edit').hidden=false;$('mute').hidden=$('rc').hidden=$('react').hidden=true;
+  document.querySelector('#table .stkb').hidden=false;checkPro();mode='pa';LG=false;ac();$('lobby').classList.remove('cd');GT='เริ่มเล่น';$('h1').hidden=$('row2').hidden=false;$('home').hidden=true;$('edit').hidden=false;$('mute').hidden=$('rc').hidden=$('react').hidden=$('rules').hidden=true;
   $('h2p').textContent='คนในวง';$('h2h').textContent='ใครดื่มรอบไหนบ้าง';
   busy=over=covered=false;hits=[];res={};P.forEach(p=>p.bet=null);$('plate').classList.remove('closed');idle();drawHist();nextTurn();render();lobby();$('lobby').style.display='grid';
 }
 function online(){
-  $('onnm').value=ME.n;$('onerr').hidden=true;$('onnet').hidden=!window.HH_BROKERS;$('onsolo').hidden=!!window.HH_BROKERS;$('onbox').classList.add('show');syncOn();
+  $('onnm').value=ME.n;$('onerr').hidden=true;$('onnet').hidden=!window.HH_BROKERS;$('onsolo').hidden=!!window.HH_BROKERS;$('onbox').classList.remove('hc');$('onbox').classList.add('show');syncOn();syncDr();
 }
 function start(code,pub){
   const n=nm($('onnm').value);if(!n){$('onerr').textContent='ใส่ชื่อก่อนนะ';$('onerr').hidden=false;$('onnm').focus();return}
@@ -1436,13 +1534,13 @@ $('onnew').onclick=()=>O.og===1?kStart('9'+mkCode(),true):start(mkCode(),0);
 const joinCode=()=>{const c=$('oncode').value.trim().toUpperCase();if(okK(c)){kStart(c);return}if(!/^[A-Z0-9]{4}$/.test(c)){$('onerr').textContent='รหัสห้องไม่ถูก ลองดูใหม่';$('onerr').hidden=false;return}start(c,+(c.match(/^PUB(\d)$/)||[])[1]||0)};
 $('onjoin').onclick=joinCode;
 $('onf').addEventListener('submit',e=>{e.preventDefault();$('oncode').value.trim()&&window.HH_BROKERS?joinCode():O.og===1?kStart('9'+mkCode(),true):start('PUB1',1)});
-$('oncode').addEventListener('input',()=>{$('onpub').textContent=$('oncode').value.trim()?'เข้าห้อง '+$('oncode').value.trim().toUpperCase():'เล่นกับใครก็ได้'});
+$('oncode').addEventListener('input',()=>{$('onpub').textContent=$('oncode').value.trim()?'เข้าห้อง '+$('oncode').value.trim().toUpperCase():'เล่นกับใครก็ได้ (เก็บดาว)'});
 $('react').innerHTML=SAY.map((x,i)=>`<button data-r="${i}">${x}</button>`).join('')+'<button id="inv">ชวนเพื่อน</button>';
 $('inv').onclick=invite;
 $('react').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||!G||now()-(G.ra||0)<1000)return;G.ra=now();tx('r',{v:+b.dataset.r});bubble(ME.n,+b.dataset.r)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.host&&G.peers.size){G.st={...G.st,y:true};share();G.host=false}else if(!document.hidden&&G){G.stAt=Math.max(G.stAt,now()-4000);hello()}});
 addEventListener('pagehide',()=>{if(G){if(G.host&&G.st){G.st.y=true;share()}tx('p',{x:1})}});
-setTimeout(()=>{const h=location.hash.slice(1).toUpperCase();if(window.HH_BROKERS&&/^([A-Z0-9]{4}|9[A-Z0-9]{4})$/.test(h)){O.og=h.length===5?1:0;online();$('oncode').value=h;$('oncode').dispatchEvent(new Event('input'))}});
+setTimeout(()=>{const h=location.hash.slice(1).toUpperCase();if(window.HH_BROKERS&&/^([A-Z0-9]{4}|9[A-Z0-9]{4})$/.test(h)){O.og=h.length===5?1:0;online();$('onbox').classList.add('hc');$('oncode').value=h;$('oncode').dispatchEvent(new Event('input'))}});
 /* ---------- card game online: everyone draws on their own phone. one page keeps the deck, any other can take over ---------- */
 const KT={lobby:9e8,shuf:2100,play:30000,peek:15000,pick:20000,show:2700,end:9e8},KMAX=12,CC=c=>({r:c%13+1,s:c/13|0}),okK=x=>/^9[A-Z0-9]{4}$/.test(x);
 const KB=[['บอทส้ม',5],['บอทเด้ง',6],['บอทแว้น',8]];
@@ -1644,7 +1742,7 @@ function drawVip(){
   $('vipn').textContent=PRO?'พรีเมียมเปิดอยู่ '+left()+' หมดแล้วกลับเป็นแบบฟรีเอง ไม่มีการเก็บเงิน':VP2.t?'ใช้สิทธิ์ลองฟรีไปแล้ว ตอนนี้ยังไม่เปิดขาย':'ใช้ได้ 12 ชั่วโมง ไม่ต้องใส่บัตร ไม่มีการเก็บเงิน';
   $('vipq').hidden=!LIVE;$('vipq').textContent=PRO?'ปุ่มทดสอบ: กลับเป็นแบบฟรี':'ปุ่มทดสอบ: เปิดพรีเมียมอีกรอบ'}
 function setPro(h,t){VP2={u:h?Date.now()+h*36e5:0,t:t};saveVip();checkPro();syncPro();drawVip()}
-function syncPro(){syncO();syncSeg();syncCards();syncWp();syncOn();lobby();if($('avbox').classList.contains('show'))drawAv();if(mode)render()}
+function syncPro(){syncDr();syncO();syncSeg();syncCards();syncWp();syncOn();lobby();if($('avbox').classList.contains('show'))drawAv();if(mode)render()}
 $('vipgo').onclick=()=>{if(PRO){$('vipbox').classList.remove('show');return}if(VP2.t)return;setPro(12,1);ting();$('vipbox').classList.remove('show')};
 $('vipq').onclick=()=>PRO?setPro(0,1):setPro(12,1);
 $('vipx').onclick=()=>$('vipbox').classList.remove('show');$('vipb').onclick=openVip;
