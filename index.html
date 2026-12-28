@@ -556,6 +556,7 @@ body:not(.pro) #rbox [data-lk] button:first-child::before{content:"★ ";color:#
 #rules{min-height:36px;padding:0 12px;font-size:13px;font-weight:700;background:#ffd23f;color:#3a0a30;border-radius:18px;white-space:nowrap}
 #rbox{--g1:#d0342c;--g2:#4a0d1c;--g3:#2a0632}#rbox .box{background:#0000002e;border-radius:18px;padding:14px}#rnote{margin:0;text-align:center;font-size:15px;font-weight:600}
 #mute,#rc{white-space:nowrap}@media(max-width:360px){#mute,#rc,#rules{padding:0 8px;font-size:12px}}
+.rs9{display:flex!important;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:6px}.rs9 i{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:14px;font-weight:600;line-height:1.2;padding:3px 9px 3px 4px;border-radius:16px;background:#e9e2d2;color:#4a3a2a;max-width:100%}.rs9 b{font-size:14px!important;font-weight:800;color:inherit!important;display:inline!important;overflow-wrap:anywhere}.rs9 svg{width:24px;height:24px;flex:none;overflow:visible}.rs9 .b{background:#d3222b;color:#fff}.rs9 .g{background:#1c8a4e;color:#fff}
 </style>
 <div id="rbox" class="pg" role="dialog" aria-modal="true"><div>
   <div class="lh"><button type="button" class="gear" id="rx" aria-label="กลับ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><div><h3>กติกาห้องนี้</h3><p>ใช้กับทุกคนในห้อง</p></div></div>
@@ -757,7 +758,7 @@ const SS=window.speechSynthesis,LIVE=!window.HH_BROKERS;let ssBad=false,NW=null,
 try{SS&&SS.getVoices()}catch(e){}
 const thVoice=()=>{try{if(!SS||ssBad)return null;const v=SS.getVoices().filter(v=>/^th/i.test(v.lang));return v.find(v=>/google|natural|premium|enhanced|siri/i.test(v.name))||v[0]||null}catch(e){return null}};
 document.addEventListener('click',()=>{if(!SS)return;try{const u=new SpeechSynthesisUtterance('ก');u.volume=0;u.lang='th-TH';SS.speak(u)}catch(e){}},{once:true,capture:true});
-function reader(){return nwOn||(nwOn=!LIVE?Promise.resolve(false):new Promise(y=>{
+function reader(){return nwOn||(nwOn=new Promise(y=>{
   fetch('voice-words.json').then(r=>r.json()).then(w=>{ND=w.names}).catch(()=>{}).finally(()=>{
     try{NW=new Worker('voice-worker.js')}catch(e){return y(false)}
     NW.onerror=()=>y(false);NW.onmessage=({data:m})=>{if(m.pct!=null)return;if(m.ready)return y(true);if(m.bad)return y(false);const f=NQ.get(m.id);NQ.delete(m.id);if(f)f(m.pcm)}})}))}
@@ -1291,7 +1292,7 @@ const myCf=()=>({u:O.du?1:0,lose:O.lose,wheel:O.wheel,w:PRO?1:0,hot:PRO&&O.hot?1
 const PUBCF={u:0,lose:1,wheel:1,w:0,hot:0,nb:0,rn:10,pt:15},CUPS=[.5,1,2];
 const cleanCf=c=>c&&typeof c==='object'?{u:c.u?1:0,lose:CUPS.includes(c.lose)?c.lose:1,wheel:CUPS.includes(c.wheel)?c.wheel:1,w:c.w?1:0,hot:c.hot?1:0,nb:c.nb?1:0,rn:[0,10,20].includes(c.rn)?c.rn:10,pt:[10,15,30].includes(c.pt)?c.pt:15}:null;
 const cfs=c=>c.u?'แพ้ดื่ม '+fmt(c.lose)+(c.w?' · วงล้อ '+fmt(c.wheel):''):'ทายถูกได้ดาว',U=(x,c)=>c.u?num(x)+' จอก':x+' ดาว';
-const key=s=>s.m+'.'+s.r,now=()=>performance.now(),tmOf=(s,ph)=>ph==='pick'?s.cf.pt*1000:ph==='show'?(s.cf.u?(s.wk?3200:6500):5500):TM[ph];
+const key=s=>s.m+'.'+s.r,now=()=>performance.now(),tmOf=(s,ph)=>ph==='pick'?s.cf.pt*1000:ph==='show'?(s.cf.u?Math.min(14000,(s.wk?4200:6800)+Object.values(s.gain).filter(x=>x>0).length*750):6500):TM[ph];
 const doneR=()=>{const s=G&&G.st;return s?s.r-(s.ph==='pick'||s.ph==='roll'?1:0):0};
 const owner=()=>{if(!G||!G.st)return false;const o=G.st.o;return o===G.id||!G.peers.has(o)&&G.host};
 function alive(){const t=now();for(const [k,p] of G.peers)if(t-p.at>10000)G.peers.delete(k);return [[G.id,{n:ME.n,c:ME.c,a:myAv(),bet:G.bet,k:G.k}],...G.peers]}
@@ -1344,7 +1345,7 @@ function enter(ph,o){
   if(ph!=='end'&&ph!=='title')$('tbox').classList.remove('show');
   if(ph!=='wheel'){$('wbox').classList.remove('show');wState=0}
   if(ph==='pick'){
-    readyNames(ranking().slice(0,6));G.bet=null;G.k=key(s);$('plate').classList.remove('closed');hello();
+    readyNames(ranking().slice(0,12));G.bet=null;G.k=key(s);$('plate').classList.remove('closed');hello();
     const nw=o&&JSON.stringify(o.cf)!==JSON.stringify(cf);
     idle(nw?'กติกาใหม่! '+cfs(cf):'รอบ '+s.r+(cf.rn?' จาก '+cf.rn:'')+' · '+cfs(cf)+' · แตะรูปที่คิดว่าจะออก')}
   if(ph==='roll'){
@@ -1358,7 +1359,7 @@ function enter(ph,o){
     $('plate').classList.remove('closed');ting();
     if(cf.u){showDrink();return}
     const b=s.bets[G.id],g=s.gain[G.id]||0,win=Object.entries(s.gain).filter(x=>x[1]>=3&&s.sc[x[0]]).map(x=>esc(s.sc[x[0]].n));
-    pop(b==null?'รอบนี้ไม่ได้เลือก':g>=10?'ตอง! +10 ดาว':g?'+'+g+' ดาว':'ไม่ออก',win.length?'ได้โบนัส: '+win.slice(0,4).join(' · '):'ออก '+s.d.map(x=>S[x].t).join(' · '),g>=3?'hot':'',0,'');
+    pop(b==null?'รอบนี้ไม่ได้เลือก':g>=10?'ตอง! +10 ดาว':g?'+'+g+' ดาว':'ไม่ออก',(win.length?'ได้โบนัส: '+win.slice(0,4).join(' · '):'ออก '+s.d.map(x=>S[x].t).join(' · '))+chips(),g>=3?'hot':'',0,'');
     if(g>=3)confetti();if(g)buzz([60,40,60]);
     say(g?[g>=10?'ตอง':g>=3?'ออกสองลูก':'',g>=10?'ได้สิบดาว':g>=3?'ได้สามดาว':'ได้หนึ่งดาว']:b==null?['ไม่เลือกก็คือเลือกแพ้']:['ไม่ออก'],g>=3?'win':'');
   }
@@ -1378,16 +1379,23 @@ function enter(ph,o){
     $('tbox').classList.add('show');confetti();say(w.some(x=>x.id===G.id)?['จบเกมแล้ว',null,'ผู้ชนะคือ',...w.slice(0,3)]:['จบเกมแล้ว',null,...(w.length?['ผู้ชนะคือ',...w.slice(0,3)]:[rnd(QUOTE)])]);
   }
 }
+/* everybody's result on the card itself, so nobody has to scroll down to find out */
+function chips(){const s=G.st,u=s.cf.u,l=Object.keys(s.gain).filter(k=>s.sc[k]).sort((a,b)=>s.gain[b]-s.gain[a]||(a<b?-1:1));
+  return '<span class="rs9">'+l.slice(0,12).map(k=>{const g=s.gain[k],v=s.sc[k];return `<i class="${u?(g?'b':'g'):g?'g':'n'}">${face(u?v.s:0,v.c,v.a)}<b>${k===G.id?'คุณ':esc(v.n)}</b> ${u?(g?(k0(s.bets,k)?'':'ไม่เลือก ')+'ดื่ม '+fmt(g):'รอด'):g?'+'+g+' ดาว':'ไม่ออก'}</i>`}).join('')+'</span>'}
 /* drinking room: same result card and same teasing as on one phone, plus what happened to you */
 function showDrink(){
   const s=G.st,cf=s.cf;toP(Object.keys(s.gain));
   const lo=P.filter(p=>s.gain[p.id]>0),win=P.filter(p=>outcome(p.bet,s.d).all),me=s.gain[G.id]>0;
   /* the script adds this round to the losing streak itself */
   lo.forEach(p=>p.st.streak=Math.max(0,p.st.streak-1));
-  const L=seeded(()=>script(s.d)),tease=clips(L.k).length?'':L.z;say(L.parts,L.fx,L.who,L.k);
+  const L=seeded(()=>script(s.d)),tease=clips(L.k).length?'':L.z,x=(s.x?2:1)*cf.lose;
   lo.forEach(p=>p.st.streak=s.sc[p.id].sk);
-  if(win.length){confetti();pop(win.some(p=>outcome(p.bet,s.d).t3)?'ตอง!!':'ออก 2 ลูก!',(win.some(p=>p.id===G.id)?'คุณ':win.map(p=>esc(p.n)).join(' · '))+' ได้หมุนวงล้อ'+(me?' · คุณแพ้ ดื่ม '+fmt(s.gain[G.id]):''),'hot',0,tease)}
-  else pop((lo.length?`<span class="popf">${lo.slice(0,4).map(p=>face(p.drinks,p.c,avOf(p))).join('')}</span>`:'')+(me?'คุณดื่ม!':lo.length?'ดื่ม!':'รอดหมดวง!'),lo.length?lo.map(p=>p.id===G.id?'คุณ':esc(p.n)).join(' · ')+' ดื่ม '+fmt((s.x?2:1)*cf.lose)+(s.x?' (รอบเดือด)':''):'ไม่มีใครดื่มรอบนี้','',0,tease);
+  /* first who drinks and how much, everybody by name, every round. the joke comes after */
+  const who=lo.length?[...lo.map(N),'ดื่ม',amt(x)]:[],joke=O.tease?L.parts.slice(L.parts.lastIndexOf('ตอง!')+1).filter(p=>p==null||typeof p==='string'&&p!=='ดื่ม'&&p!==amt(x)&&p!=='ออกสองลูก!'):[];
+  const sk=lo.filter(p=>p.st.streak>=3).sort((a,b)=>b.st.streak-a.st.streak)[0];
+  say(win.length?[win.some(p=>outcome(p.bet,s.d).t3)?'ตอง!':'ออกสองลูก!',...win.map(N),'ได้หมุนวงล้อ',...(who.length?[null,...who]:[])]:who.length?[...who,null,...(sk&&lo.length>1?[N(sk)]:[]),...joke]:O.tease?L.parts:['รอดหมดวง!'],L.fx);
+  if(win.length){confetti();pop(win.some(p=>outcome(p.bet,s.d).t3)?'ตอง!!':'ออก 2 ลูก!',(win.some(p=>p.id===G.id)?'คุณ':win.map(p=>esc(p.n)).join(' · '))+' ได้หมุนวงล้อ'+chips(),'hot')}
+  else pop(me?'คุณดื่ม '+fmt(s.gain[G.id])+'!':lo.length?(k0(s.gain,G.id)?'คุณรอด!':'ดื่ม!'):'รอดหมดวง!',(s.x?'รอบเดือด x2':'')+chips(),'',0,tease);
   if(me)buzz([80,50,80]);setTimeout(()=>shout(rnd(lo.length?wp().o:wp().y)),350);
 }
 function ranking(){const s=G.st,m=new Map();if(s)for(const [k,v] of Object.entries(s.sc))m.set(k,{id:k,n:v.n,c:v.c,a:v.a,s:v.s,off:1});
