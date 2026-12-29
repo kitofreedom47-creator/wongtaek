@@ -641,18 +641,19 @@ background:radial-gradient(ellipse 85% 45% at 50% 36%,#ff3d8155,#0000 75%),repea
 <div id="home"><div class="hm">
   <header class="hh"><button type="button" id="hme" aria-label="ชื่อและตัวการ์ตูนของคุณ"><span id="hmf"></span><span class="hn"><small>ผู้เล่น</small><b id="hmn"></b></span></button><button type="button" id="vipb"><i>★</i><div><b>พรีเมียม</b><span></span></div></button></header>
   <div class="hero"><div class="gang" id="gang" aria-hidden="true"></div><h2 class="logo" aria-label="วงแตก"><span class="a" aria-hidden="true">วง</span><span class="b" aria-hidden="true">แตก</span><svg viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24-2L10 26 24 34 8 60 22 66 12 102 32 60 20 55 34 30 22 24Z" fill="#fff" stroke="#2a0642" stroke-width="3" stroke-linejoin="round"/></svg></h2><p class="tagl">เกมวงเหล้า ฮาจนอ้วกแตก</p></div>
-  <div class="ht"><button type="button" id="hm1" aria-pressed="true"><b>เครื่องเดียว</b>ส่งวนกันเล่น</button><button type="button" id="m2" aria-pressed="false"><b>ออนไลน์</b>คนละเครื่อง</button></div>
   <div class="hg">
-    <button type="button" id="m4" class="gc g"><span class="ha"></span><span class="hx"><b>ไพ่แคง</b><span>แต้มน้อยสุดชนะ</span><small>2 ถึง 10 คน</small></span><span class="hp">เล่น</span></button>
-    <button type="button" id="m3" class="gc w"><span class="ha"></span><span class="hx"><b>ไพ่ 3 6 9</b><span>จกไพ่ลุ้น ใครโดนดื่ม</span><small>2 คนขึ้นไป</small></span><span class="hp">เล่น</span></button>
-    <button type="button" id="m1" class="gc r"><span class="ha"><img src="crab.webp" alt=""><img src="gourd.webp" alt=""><img src="tiger.webp" alt=""></span><span class="hx"><b>เขย่าเต๋า</b><span>ทายรูปผิด ต้องยก</span><small>กี่คนก็ได้</small></span><span class="hp">เล่น</span></button>
+    <div class="gc g" data-g="2"><span class="ha"></span><div class="hx"><b>ไพ่แคง</b><span>แต้มน้อยสุดชนะ</span><div class="h2"><button type="button" id="m4">เครื่องเดียว</button><button type="button" class="onb" data-on="2">ออนไลน์</button></div></div></div>
+    <div class="gc w" data-g="1"><span class="ha"></span><div class="hx"><b>ไพ่ 3 6 9</b><span>จกไพ่ลุ้น ใครโดนดื่ม</span><div class="h2"><button type="button" id="m3">เครื่องเดียว</button><button type="button" class="onb" data-on="1">ออนไลน์</button></div></div></div>
+    <div class="gc r" data-g="0"><span class="ha"><img src="crab.webp" alt=""><img src="gourd.webp" alt=""><img src="tiger.webp" alt=""></span><div class="hx"><b>เขย่าเต๋า</b><span>ทายรูปผิด ต้องยก</span><div class="h2"><button type="button" id="m1">เครื่องเดียว</button><button type="button" class="onb" data-on="0">ออนไลน์</button></div></div></div>
   </div>
+  <button type="button" id="m2" hidden></button>
   <form id="hcf" hidden><input id="hcode" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="เพื่อนส่งรหัสห้องมา? ใส่ตรงนี้" aria-label="รหัสห้อง"><button>เข้าห้อง</button></form>
-  <p class="nb">เล่นเพื่อความสนุก ดาวและจอกแลกเงินไม่ได้ · ดื่มแล้วไม่ขับ<br>รุ่น 2912-2146</p>
+  <p class="nb">เล่นเพื่อความสนุก ดาวและจอกแลกเงินไม่ได้ · ดื่มแล้วไม่ขับ<br>รุ่น 2912-2205</p>
 </div></div>
 <div id="mebox" class="sh9"><form id="mef"><h3>คุณชื่ออะไร</h3><div class="mer"><button type="button" id="meav" aria-label="เปลี่ยนตัวการ์ตูน"></button><input id="mename" maxlength="14" autocomplete="off" placeholder="ชื่อเล่น เช่น บอย"></div><p>แตะรูปเพื่อเปลี่ยนตัวการ์ตูน</p><button class="pgb">บันทึก</button></form></div>
 <div id="howbox" class="sh9"><div><h3 id="howt"></h3><div id="howl"></div><button type="button" class="pgb" id="howok">เข้าใจแล้ว เล่นเลย</button></div></div>
 <div id="mnbox" class="sh9"><div><h3 id="mnt">เมนู</h3><div id="mnl"></div></div></div>
+<div id="pilebox" class="sh9"><div><h3>ไพ่ที่ทิ้งไปแล้ว</h3><div id="pilel"></div><button type="button" class="pgb" id="pilex">กลับไปเล่น</button></div></div>
 <style>
 .pg{position:fixed;inset:0;z-index:30;display:none;color:#fff;background:radial-gradient(ellipse 90% 40% at 50% 0,var(--g1),#0000 75%),var(--g2)}
 .pg.show{display:block}.pg>div{height:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column}
@@ -878,6 +879,22 @@ body{background:var(--bgd);color:var(--tx)}
 #cg h2{margin-top:26px}
 #ct:has(.wt9:not([hidden])) :is(#cdeck,#cslot,#cjar){visibility:hidden}
 #react #inv{background:linear-gradient(var(--gd1),var(--gd2))!important;color:var(--ink2)!important;font-weight:800}
+/* each game says it can be played both ways */
+.gc{grid-template-columns:minmax(104px,31%) minmax(0,1fr);padding:9px 12px 11px 0;min-height:104px;cursor:pointer}.gc .ha{min-height:80px}
+.hx span{line-height:1.3}.h2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}.h2 button{min-height:44px;padding:0 4px;border-radius:13px;font-size:16px;font-weight:800;background:linear-gradient(var(--gd1),var(--gd2));color:var(--ink2);box-shadow:0 3px 0 #0006;white-space:nowrap}.h2 .onb{background:linear-gradient(#fff,#d9dcef);color:#231a4a}.h2 button:active{transform:translateY(2px)}
+@media(max-height:670px){.gang{display:none!important}.gc{min-height:98px;padding-block:7px 9px}.h2{margin-top:5px}}
+@media(max-height:600px){#home .tagl{display:none}#home .logo{font-size:46px!important}#home .hm{gap:7px;padding-top:6px}.gc{min-height:94px}.hx b{font-size:19px}.h2 button{min-height:42px;font-size:15px}}
+@media(max-width:340px){.gc{grid-template-columns:86px minmax(0,1fr);gap:8px}}
+@media(min-width:700px) and (min-height:900px){.h2 button{min-height:58px;font-size:22px}.gc{min-height:170px}}
+/* bigger tables */
+#kg .in{max-width:1000px}#kg header{padding:5px 12px}#kt{--qw:clamp(58px,min(20.500vw,14.500dvh),132px)}
+#kfelt{left:-3%!important;right:-3%!important;top:8%!important;bottom:1%!important}
+#cg .in{max-width:1000px}
+@media(max-width:699px){#crules{display:none}#ct{height:clamp(270px,min(100dvh - 292px,128vw),960px)}}
+/* what was thrown */
+#kpile{cursor:pointer}.kph{position:absolute;left:50%;top:-15px;transform:translateX(-50%);z-index:4;font-style:normal;font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;padding:4px 11px;border-radius:99px;background:#0d0b14e6;color:var(--gd1);border:1px solid #e8c26a99}#kpile::after{content:"";position:absolute;inset:-22px -12px}
+#pilel{display:grid;gap:7px;max-height:62dvh;overflow:auto;margin-bottom:12px}.pl9{--qw:44px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 10px;border-radius:14px;background:var(--pan);border:1px solid var(--ln)}.pl9.nw{border-color:var(--gd2)}.pl9 .pf svg{display:block;width:40px;height:40px;overflow:visible}.pl9 p{margin:0;font-size:14px;color:var(--mut);line-height:1.3}.pl9 p b{display:block;font-size:16px;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl9 p i{font-style:normal;font-weight:800;color:#fff;background:#b9312c;border-radius:99px;padding:1px 9px}.pc{display:flex}.pc .qk+.qk{margin-left:-20px}
+#kdir{top:35%}.gc .ha{left:0}.gc .hx{padding-left:5px}@media(max-height:700px){.gang{display:none!important}}
 </style>
 <script>function netLib(){return netLib.p||(netLib.p=new Promise((y,n)=>{const e=document.createElement('script');e.src='mqtt.min.js';e.onload=y;e.onerror=()=>{netLib.p=null;e.remove();n()};document.head.append(e)}))}
 window.HH_BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt']</script>
@@ -2009,7 +2026,7 @@ function riffle9(el,W,make){
 const beer=c=>`<svg class="beer ${c||''}" viewBox="0 0 26 32" aria-hidden="true"><path d="M20 10h3.500a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H20" fill="none" stroke="#f3f6f8" stroke-width="2.200" opacity=".85"/><path d="M3 6H20V28a2.500 2.500 0 0 1-2.500 2.500H5.500A2.500 2.500 0 0 1 3 28Z" fill="#ffffff2e"/><g class="lq"><path d="M4.200 9H18.800V28a1.500 1.500 0 0 1-1.500 1.500H5.700A1.500 1.500 0 0 1 4.200 28Z" fill="#f6a821"/><path d="M7 13v12M11.500 13v12M16 13v12" stroke="#ffd36b" stroke-width="1.600" stroke-linecap="round"/><path d="M3 9.500a3 3 0 0 1 2-5 3.600 3.600 0 0 1 6.500-1A3.500 3.500 0 0 1 18 4.300a2.900 2.900 0 0 1 2 5.200Z" fill="#fffaf0"/></g><path d="M3 6H20V28a2.500 2.500 0 0 1-2.500 2.500H5.500A2.500 2.500 0 0 1 3 28Z" fill="none" stroke="#f3f6f8" stroke-width="1.500" opacity=".9"/></svg>`;
 /* ---------- ไพ่แคง: lowest hand wins. one set of rules for one phone, online and bots ---------- */
 O.kg=Object.assign({u:1,b:10,dr:1,st:1,fl:1,fi:0,sp:1,rn:1},O.kg||{});
-const QMAX=10,Q0=500,QT={lobby:9e8,deal:4300,turn:25000,throw:30000,last:3800,end:9e8},okQ=x=>/^8[A-Z0-9]{4}$/.test(x),qr=c=>c%13+1,qp=c=>Math.min(10,qr(c)),qsum=h=>h.reduce((a,c)=>a+qp(c),0),qGate=2300;
+const QMAX=10,Q0=500,QT={lobby:9e8,deal:4300,turn:25000,throw:30000,last:3800,end:9e8},okQ=x=>/^8[A-Z0-9]{4}$/.test(x),qr=c=>c%13+1,qp=c=>Math.min(10,qr(c)),qsum=h=>h.reduce((a,c)=>a+qp(c),0);
 const cleanKg=c=>({u:c&&c.u?1:0,b:c&&[10,20,50].includes(c.b)?c.b:10,dr:c&&c.dr?1:0,st:c&&c.st?1:0,fl:c&&c.fl?1:0,fi:c&&c.fi?1:0,sp:c&&c.sp?1:0,rn:c&&c.rn?1:0});
 const qrand=n=>{const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]%n},qmix=a=>{for(let i=a.length-1;i>0;i--){const j=qrand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 /* the special five cards that win at once: name, how many times the coins, cups for everyone else */
@@ -2025,8 +2042,9 @@ const qruns=h=>{const g={};h.forEach(c=>{if(!g[qr(c)])g[qr(c)]=c});const o=[];fo
 const qnew=(set,h)=>({t:1,v:0,ev:0,h,o:h,ph:'lobby',pl:{},ord:[],hd:{},dk:[],pile:[],tops:[],lt:{},cur:'',dir:1,g:0,tn:0,drew:-1,set:cleanKg(set),sn:null,res:null,fx:null,one:0});
 const qnext=(s,id)=>{const n=s.ord.length;return s.ord[(s.ord.indexOf(id)+s.dir+n)%n]};
 const qfx=(s,o)=>{s.fx={...o,q:(s.fx?s.fx.q:0)+1}};
-/* what this person may slide on: online only the newest discard, on one phone everything thrown since their last turn */
-const qflow=(s,id)=>!s.set.fl||!['turn','throw','last'].includes(s.ph)||!s.hd[id]||s.ph==='throw'&&id===s.cur?[]:(s.one?(id===s.cur?s.tops.filter(x=>x.n>(s.lt[id]===undefined?-1:s.lt[id])):[]):s.tops.slice(-1)).filter(x=>x.p!==id&&s.hd[id].some(c=>qr(c)===x.r)).reverse();
+/* sliding: only the one whose turn it is, only on the discard just before, in place of drawing. x.p pays, even when several people slide in a row */
+const qflow=(s,id)=>{const x=s.tops[s.tops.length-1];if(!s.set.fl||!x||!x.r||id!==s.cur||!['turn','last'].includes(s.ph)||!s.hd[id]||!s.hd[id].some(c=>qr(c)===x.r))return[];const p=x.p!==id?x.p:x.b;return p&&p!==id?[{p,r:x.r}]:[]};
+const qpass=(s,id)=>{s.lt[id]=s.tn;s.tn++;s.drew=-1;s.cur=qnext(s,id);if(s.dk.length)s.ph='turn';else if(s.one)qend(s,'deck');else s.ph='last'};
 const qcan=(s,id)=>s.ph==='turn'&&id===s.cur&&(s.set.fi||s.tn>=s.ord.length);
 function qpay(s,from,to,v,co){const a=s.pl[from],x=Math.min(v,a.m);if(!to.length||x<=0)return 0;const e=Math.floor(x/to.length);if(!e)return 0;to.forEach(k=>{s.pl[k].m+=e;co[k]=(co[k]||0)+e});a.m-=e*to.length;co[from]=(co[from]||0)-e*to.length;return e*to.length}
 function qdeal(s){
@@ -2049,11 +2067,10 @@ function qdo(s,id,a,v){
   if(a==='draw'){if(s.ph!=='turn'||id!==s.cur||!s.dk.length)return false;const c=s.dk.pop();s.hd[id].push(c);s.drew=c;s.ph='throw';qfx(s,{e:'draw',by:id});return true}
   if(a==='kang'){if(!qcan(s,id))return false;qend(s,'kang',id);return true}
   if(a==='throw'){const h=s.hd[id];if(s.ph!=='throw'||id!==s.cur||!Array.isArray(v)||!v.length||v.length>8||new Set(v).size!==v.length||!v.every(c=>h.includes(c))||!qset(v)&&!(s.set.rn&&qrun(v)))return false;const one=qset(v)?qr(v[0]):0;
-    s.hd[id]=h.filter(c=>!v.includes(c));s.pile.push({p:id,c:v.slice(),f:0});s.pile=s.pile.slice(-9);s.tops.push({p:id,r:one,n:s.tn});s.tops=s.tops.slice(-s.ord.length);s.lt[id]=s.tn;s.tn++;s.drew=-1;qfx(s,{e:'throw',by:id,r:one,n:v.length});
-    if(!s.hd[id].length){qend(s,'empty',id);return true}
-    s.cur=qnext(s,id);if(s.dk.length)s.ph='turn';else if(s.one)qend(s,'deck');else s.ph='last';return true}
-  if(a==='flow'){const x=qflow(s,id).find(x=>x.r===v);if(!x)return false;const c=s.hd[id].filter(c=>qr(c)===v),co={};s.hd[id]=s.hd[id].filter(c=>qr(c)!==v);s.pile.push({p:id,c,f:1});s.pile=s.pile.slice(-9);
-    s.pl[x.p].fl++;let y=.5;if(s.set.u)s.pl[x.p].d+=.5;else y=qpay(s,x.p,[id],s.set.b,co);qfx(s,{e:'flow',by:id,to:x.p,r:v,n:c.length,v:y});if(!s.hd[id].length)qend(s,'empty',id);return true}
+    s.hd[id]=h.filter(c=>!v.includes(c));s.pile.push({p:id,c:v.slice(),f:0});s.pile=s.pile.slice(-90);s.tops.push({p:id,b:id,r:one,n:s.tn});s.tops=s.tops.slice(-s.ord.length);qfx(s,{e:'throw',by:id,r:one,n:v.length});
+    if(!s.hd[id].length){s.tn++;s.drew=-1;qend(s,'empty',id)}else qpass(s,id);return true}
+  if(a==='flow'){const x=qflow(s,id).find(x=>x.r===v);if(!x)return false;const c=s.hd[id].filter(c=>qr(c)===v),co={};s.hd[id]=s.hd[id].filter(c=>qr(c)!==v);s.pile.push({p:id,c,f:1});s.pile=s.pile.slice(-90);
+    s.pl[x.p].fl++;let y=.5;if(s.set.u)s.pl[x.p].d+=.5;else y=qpay(s,x.p,[id],s.set.b,co);qfx(s,{e:'flow',by:id,to:x.p,r:v,n:c.length,v:y});s.tops.push({p:x.p,b:id,r:v,n:s.tn});s.tops=s.tops.slice(-s.ord.length);if(!s.hd[id].length)qend(s,'empty',id);else qpass(s,id);return true}
   return false}
 /* bots, and people whose phone went away: throw the heaviest cards, slide when possible */
 const qbest=(h,rn)=>{const g={};h.forEach(c=>(g[qr(c)]=g[qr(c)]||[]).push(c));return Object.values(g).concat(rn?qruns(h):[]).sort((a,b)=>qsum(b)-qsum(a)||a.length-b.length)[0]};
@@ -2098,7 +2115,7 @@ function qClean(m){
   for(const [k,p] of Object.entries(m.pl||{}).slice(0,40))if(okId(k)&&p)pl[k]={n:nm(p.n)||'ไม่มีชื่อ',c:hex(p.c),a:int(p.a,0,AV.length-1)?p.a:0,d:half(p.d,1e4)?p.d:0,m:Math.max(0,nb(p.m)),w:nb(p.w),kf:nb(p.kf),fl:nb(p.fl),bk:nb(p.bk),b:p.b?1:0};
   const ids=(a,l)=>(Array.isArray(a)?a:[]).filter((x,i,q)=>pl[x]&&q.indexOf(x)===i).slice(0,l),ord=ids(m.ord,QMAX),hd={},busy=m.ph!=='lobby',dk=cards(m.dk,104);if(!dk)return null;
   if(busy){if(ord.length<2||!ord.includes(m.cur))return null;for(const k of ord){const h=cards((m.hd||{})[k],8);if(!h)return null;hd[k]=h}}
-  const pile=(Array.isArray(m.pile)?m.pile:[]).slice(-9).filter(x=>x&&pl[x.p]&&cards(x.c,8)&&x.c.length).map(x=>({p:x.p,c:cards(x.c,8),f:x.f?1:0})),tops=(Array.isArray(m.tops)?m.tops:[]).slice(-QMAX).filter(x=>x&&pl[x.p]&&int(x.r,0,13)&&int(x.n,0,1e6)).map(x=>({p:x.p,r:x.r,n:x.n}));
+  const pile=(Array.isArray(m.pile)?m.pile:[]).slice(-90).filter(x=>x&&pl[x.p]&&cards(x.c,8)&&x.c.length).map(x=>({p:x.p,c:cards(x.c,8),f:x.f?1:0})),tops=(Array.isArray(m.tops)?m.tops:[]).slice(-QMAX).filter(x=>x&&pl[x.p]&&int(x.r,0,13)&&int(x.n,0,1e6)).map(x=>({p:x.p,b:pl[x.b]?x.b:x.p,r:x.r,n:x.n}));
   let res=null;if(m.ph==='end'){const r=m.res;if(!r||!['kang','empty','deck','spec'].includes(r.why)||r.why==='spec'&&!int(r.sk,1,6)||r.why!=='deck'&&!ord.includes(r.who))return null;const co={},pts={};ord.forEach(k=>{pts[k]=qsum(hd[k]);co[k]=nb((r.co||{})[k])});res={why:r.why,who:pl[r.who]?r.who:'',ok:r.ok?1:0,pts,win:ids(r.win,QMAX),lose:ids(r.lose,QMAX),v:half(r.v,400)?r.v:0,co,sk:int(r.sk,0,6)?r.sk:0,x2:r.x2===2?2:1}}
   const f=m.fx,fx=f&&['deal','draw','throw','flow','end'].includes(f.e)&&int(f.q,0,1e9)?{e:f.e,q:f.q,by:pl[f.by]?f.by:'',to:pl[f.to]?f.to:'',r:int(f.r,0,13)?f.r:0,n:int(f.n,0,8)?f.n:0,v:typeof f.v==='number'&&f.v>=0&&f.v<=400?f.v:0}:null;if(fx&&fx.e==='flow'&&(!fx.by||!fx.to))return null;
   return{t:m.t,v:m.v,ev:m.ev,h:m.h,o:okId(m.o)?m.o:m.h,y:!!m.y,ph:m.ph,pl,ord,hd,dk,pile,tops,lt:{},cur:pl[m.cur]?m.cur:'',dir:m.dir===-1?-1:1,g:m.g,tn:m.tn,drew:int(m.drew,0,103)?m.drew:-1,set:cleanKg(m.set),sn:m.sn?cleanKg(m.sn):null,res,fx,one:0}}
@@ -2110,19 +2127,15 @@ function qSeat(s){const al=new Map(qAlive());for(const k of Object.keys(s.pl))if
   for(const k of Object.keys(s.pl))if(!al.has(k)&&Object.keys(s.pl).length>30)delete s.pl[k]}
 function qRule(cf){const s=qcopy();if(['lobby'].includes(s.ph)){s.set=cleanKg(cf);s.sn=null}else s.sn=cleanKg(cf);s.v++;Q.st=s;qRender();qShare()}
 function qHost(id,a,v){
-  const s=qcopy(),t=now();
+  const s=qcopy();
   if(a==='go'){if(!['lobby','end'].includes(s.ph))return;qSeat(s);if(s.ord.length<2){s.ph='lobby';return qPut(s)}qdeal(s);return qPut(s)}
   if(a==='bots'){if(s.ph!=='lobby')return;if(Object.values(s.pl).some(p=>p.b)){for(const k of Object.keys(s.pl))if(s.pl[k].b){delete s.pl[k];s.ord=s.ord.filter(x=>x!==k)}}else qBots(s,3);qSeat(s);return qPut(s)}
-  if((a==='draw'||a==='kang')&&s.tn&&s.set.fl&&t-(Q.at||0)<qGate)return; /* a moment for the others to slide */
-  const left=Q.until-t,at=Q.at;if(!qdo(s,id,a,v))return;
-  /* a slide does not give anyone extra time */
-  if(a==='flow'&&s.ph!=='end'){qPut(s,Math.max(1500,left));if(s.ph==='throw'||s.ph==='turn')Q.at=Math.max(at,now()-qGate+900);return}
-  qPut(s)}
+  if(qdo(s,id,a,v))qPut(s)}
 function qAuto(){
   const s=Q.st,t=now(),el=t-(Q.at||0),al=new Set(qAlive().map(x=>x[0])),away=k=>s.pl[k].b||!al.has(k);
   if(['turn','throw','last'].includes(s.ph)){const f=s.ord.filter(k=>away(k)&&qflow(s,k).length);if(f.length&&el>1000&&Q.fk!==s.ev){Q.fk=s.ev;if(Math.random()<.85)return qHost(f[0],'flow',qflow(s,f[0])[0].r)}}
   if(!['turn','throw'].includes(s.ph)||!away(s.cur))return;const h=s.hd[s.cur],b=s.pl[s.cur].b;
-  if(s.ph==='turn'&&el>(s.tn&&s.set.fl?qGate+300:1300)){const p=qsum(h);if(b&&qcan(s,s.cur)&&(p<=6||p<=10&&Math.random()<.4))return qHost(s.cur,'kang');return qHost(s.cur,'draw')}
+  if(s.ph==='turn'&&el>1500){const p=qsum(h);if(b&&qcan(s,s.cur)&&(p<=6||p<=10&&Math.random()<.4))return qHost(s.cur,'kang');return qHost(s.cur,'draw')}
   if(s.ph==='throw'&&el>1300)qHost(s.cur,'throw',qbest(h,s.set.rn))}
 function qOver(){const s=qcopy();
   if(s.ph==='deal'){if(!qlook(s))s.ph='turn';return qPut(s)}
@@ -2143,15 +2156,15 @@ function qTick(){
   if(Q)qDock()}
 function qAct(a,v){
   const s=Q.st;if(!s)return;
-  if(Q.one){if(a==='go'){qdeal(s);Q.open=false}else if(!qdo(s,s.cur,a,v))return;if(a==='throw')Q.open=false;s.v++;qSaveP();qShow();return}
-  if(Q.pend)return;if(a==='flow'){if(Q.host)qHost(Q.id,a,v);else qtx('a',{a,v,e:s.ev});return}
+  if(Q.one){if(a==='go'){qdeal(s);Q.open=false}else if(!qdo(s,s.cur,a,v))return;if(a==='throw'||a==='flow')Q.open=false;s.v++;qSaveP();qShow();return}
+  if(Q.pend)return;
   Q.pend={a,v,ph:s.ph,c:s.cur,g:s.g,at:now(),on:now()};if(Q.host)qHost(Q.id,a,v);else qtx('a',{a,v,e:s.ev});if(Q)qRender()}
 /* ---- showing it ---- */
 const QSH=2650,qStep=n=>Math.max(52,Math.min(125,2300/(n*5))),qDealMs=n=>QSH+n*5*qStep(n)+1500;
 const qwarm=()=>{fxLoad();voiceFile(4).catch(()=>{})};
 /* seats sit on an arc from left to right. in a room you are the hand at the bottom and the next clockwise is on your left */
 function qRing(){const s=Q.st;if(Q.one||!s.ord.includes(Q.id))return s.ord.slice();const i=s.ord.indexOf(Q.id);return s.ord.slice(i+1).concat(s.ord.slice(0,i))}
-const qxy=(i,n)=>{const a=n===1?Math.PI/2:Math.PI*(.02+.96*i/(n-1));return[50-(n>6?42:36.5)*Math.cos(a),(n>2?64:56)-(n>2?43:34)*Math.sin(a)]};
+const qxy=(i,n)=>{const a=n===1?Math.PI/2:Math.PI*(.02+.96*i/(n-1));return[50-(n>6?42:37.5)*Math.cos(a),(n>2?61:51)-(n>2?43:33)*Math.sin(a)]};
 const qcard=(c,cls,at)=>`<span class="qk ${cls||''}" ${at||''}>${cface(CC(c%52))}</span>`;
 function qpos(k){const r=qRing(),i=r.indexOf(k);return i<0?[50,108]:qxy(i,r.length)}
 function qShow(){
@@ -2219,6 +2232,7 @@ function qRender(){
   $('kdeck').hidden=s.ph==='lobby'||open;$('kdeck').innerHTML=s.dk.length?`<span class="qk bk"></span><b>${s.dk.length}</b>`:'<span class="qk slot"></span><b>หมด</b>';$('kdeck').classList.toggle('ready',!!qmine()&&s.ph==='turn');
   $('kpile').hidden=s.ph==='lobby'||open;$('kpile').innerHTML=s.pile.slice(-6).map((x,i,a)=>`<div class="qg${i===a.length-1?' top':''}" style="--r:${(x.c[0]*37+x.c.length*11)%38-19}deg;--x:${(x.c[0]*13)%23-11}px;--y:${(x.c[0]*29)%17-8}px">${x.c.map(c=>qcard(c)).join('')}${i===a.length-1?`<small>${x.f?'ไหลโดย ':''}${esc(qn(x.p))}</small>`:''}</div>`).join('')||'<span class="qk slot"></span>';
   {const lit=busy&&['turn','throw'].includes(s.ph);lamp($('klamp'),[49.5,64],lit?qpos(s.cur):null,'#ffe48a',lit&&s.cur===me);$('kseats').classList.toggle('lit',lit);$('khand').classList.toggle('mine',lit&&!Q.one&&s.cur===me)}
+  if(s.pile.length&&!open)$('kpile').insertAdjacentHTML('beforeend','<em class="kph">ดูกอง '+s.pile.reduce((a,x)=>a+x.c.length,0)+'</em>');if($('pilebox').classList.contains('show'))qPile();
   wait9($('kwait'),s.ph==='lobby'&&!Q.one&&!Q.solo,Q.code,s.ord.length,()=>qInvite());
   qHand();qEnd(open);qDock()}
 function qHand(){
@@ -2243,13 +2257,13 @@ function qDock(){
   else if(s.ph==='lobby'){h=Q.one?'':Q.solo?'ลองเล่นกับบอท':'รหัสห้อง <b>'+Q.code+'</b> · '+nset+' คน';a=nset>1?'แจกไพ่ เริ่มเล่น':'ชวนเพื่อนเข้าห้อง';d1=false;if(!Q.one&&!Q.solo){k=Object.values(s.pl).some(p=>p.b)?'เอาบอทออก':'เติมบอท';d2=false}}
   else if(s.ph==='end'){h=Q.rv?'จบตาที่ '+s.g+(s.set.dr?' · ตาหน้ากลับทาง':''):'เปิดไพ่…';a='แจกตาต่อไป';d1=!Q.rv}
   else if(s.ph==='deal'){if(Q.one){const z=Q.du&&now()<Q.du-20;h=z?'กำลังแจกไพ่…':'ตาที่ '+s.g+' · เริ่มที่ <b>'+w+'</b>';a=z?'กำลังแจกไพ่…':'เปิดไพ่ของฉัน';d1=!!z}else{h='กำลังแจกไพ่…';a='กำลังแจกไพ่…'}}
-  else if(s.ph==='last'){h='ไพ่หมดกองแล้ว ไหลได้ครั้งสุดท้าย';a='กำลังจะเปิดไพ่…'}
+  else if(s.ph==='last'){h='ไพ่หมดกองแล้ว '+(s.cur===qme()?'คุณ':w)+' ไหลได้ไหม';a='กำลังจะเปิดไพ่…'}
   else if(Q.one&&!Q.open){h='ตาของ <b>'+w+'</b>';a='เปิดไพ่ของฉัน';d1=false}
   else if(!s.hd[qme()]){h='ตาของ <b>'+w+'</b>';a='รอตาหน้า'}
   else if(!mine){h='ตาของ <b>'+w+'</b>'+(s.ph==='throw'?' กำลังเลือกไพ่ทิ้ง':'');a='รอ '+w}
-  else if(s.ph==='turn'){const t=left<=10&&left>0?' เหลือ <b>'+left+'</b> วิ':'';h='<b>ตาคุณแล้ว</b> จั่วหรือแคง'+t;if(Q.one)h='ตาของ <b>'+w+'</b> จั่วหรือแคง';a=Q.pend&&Q.pend.a==='draw'?'รอคนไหลแป๊บ…':'จั่วไพ่';d1=!!Q.pend;d2=!qcan(s,s.cur)||!!Q.pend;k=Q.pend&&Q.pend.a==='kang'?'แคง…':d2&&!Q.pend?'แคงได้รอบหน้า':Q.sure>now()?'แน่ใจนะ?':'แคง!';cls=Q.sure>now()?'sure':''}
+  else if(s.ph==='turn'){const t=left<=10&&left>0?' เหลือ <b>'+left+'</b> วิ':'';const c9=qflow(s,s.cur).length?'ไหล จั่ว หรือแคง':'จั่วหรือแคง';h='<b>ตาคุณแล้ว</b> '+c9+t;if(Q.one)h='ตาของ <b>'+w+'</b> '+c9;a=Q.pend&&Q.pend.a==='draw'?'กำลังจั่ว…':'จั่วไพ่';d1=!!Q.pend;d2=!qcan(s,s.cur)||!!Q.pend;k=Q.pend&&Q.pend.a==='kang'?'แคง…':d2&&!Q.pend?'แคงได้รอบหน้า':Q.sure>now()?'แน่ใจนะ?':'แคง!';cls=Q.sure>now()?'sure':''}
   else{const t=left<=10&&left>0?' เหลือ <b>'+left+'</b> วิ':'';const sg=qsugg(s);h=(sg.length?'<span class="qsug">'+sg.map((x,i)=>`<button type="button" data-sg="${i}">${x.t}</button>`).join('')+'</span>':'แตะไพ่ที่จะทิ้ง')+t;const g=qset(Q.sel),r=!g&&qrun(Q.sel);a=!Q.sel.length?'เลือกไพ่ก่อน':g?'ทิ้ง '+(Q.sel.length===2?'คู่ ':Q.sel.length===3?'ตอง ':'')+RK[qr(Q.sel[0])]:r?'ทิ้งเรียง '+Q.sel.length+' ใบ':'เรียงต้อง 3 ใบติดกัน';d1=!Q.sel.length||!g&&!r||!!Q.pend}
-  if(conn)Q.was=true;const f=s&&(!Q.one||Q.open)&&qme()?qflow(s,qme()):[];fb.hidden=!f.length;if(f.length){const x=f[0],z='ไหล '+RK[x.r]+' ใส่ '+qn(x.p)+'!';if(fb.textContent!==z)fb.textContent=z;fb.dataset.r=x.r}
+  if(conn)Q.was=true;const f=s&&(!Q.one||Q.open)&&qme()?qflow(s,qme()):[];fb.hidden=!f.length||!!Q.pend;if(f.length){const x=f[0],z='ไหล '+RK[x.r]+' ใส่ '+qn(x.p)+'!';if(fb.textContent!==z)fb.textContent=z;fb.dataset.r=x.r}
   const z=[h,a,d1,k,d2,cls].join('|');if(Q.dz!==z){Q.dz=z;$('kturn').innerHTML='<span>'+h+'</span>'+(s&&s.g?`<small>ตาที่ ${s.g}</small>`:'');b1.innerHTML=a;b1.disabled=d1;b2.hidden=!k;b2.innerHTML=k;b2.disabled=d2;b2.className=cls;$('kdock').classList.toggle('two',!!k)}
   $('kcnt').textContent=s?(Q.one?s.ord.length||P.length:nset)+' คน':'';$('krule').hidden=Q.one||!s;
   $('kbar').style.transform='scaleX('+(Q.one||!s||!['turn','throw'].includes(s.ph)?0:Math.max(0,Math.min(1,(Q.until-now())/QT[s.ph])))+')'}
@@ -2261,6 +2275,10 @@ function qB1(){
   if(s.ph==='turn')qAct('draw');else if(s.ph==='throw'&&Q.sel.length){const v=Q.sel.slice();Q.sel=[];qAct('throw',v)}}
 $('kb1').onclick=qB1;$('kdeck').onclick=()=>{if(Q&&Q.st&&Q.st.ph==='turn'&&qmine()&&!Q.pend)qAct('draw')};
 $('kb2').onclick=()=>{ac();const s=Q&&Q.st;if(!s)return;if(s.ph==='lobby'){qAct('bots');return}if(Q.sure>now()){Q.sure=0;qAct('kang')}else{Q.sure=now()+3000;qDock();const g=Q;setTimeout(()=>{if(Q===g)qDock()},3050)}};
+/* everything thrown this deal, newest first */
+function qPile(){const s=Q&&Q.st;if(!s||!s.pile.length||['lobby','deal'].includes(s.ph)){sheet('pilebox',false);return}
+  $('pilel').innerHTML=s.pile.slice().reverse().map((x,i)=>`<div class="pl9${i?'':' nw'}"><span class="pf">${face(0,s.pl[x.p].c,avOf(qob(x.p)))}</span><p><b>${esc(qn(x.p))}</b>${x.f?'<i>ไหล</i>':x.c.length>1?'ทิ้ง '+x.c.length+' ใบ':'ทิ้ง'}</p><span class="pc">${x.c.map(c=>qcard(c)).join('')}</span></div>`).join('')}
+$('kpile').onclick=()=>{if(Q&&Q.st&&Q.st.pile.length&&!$('kpile').hidden){sheet('pilebox');qPile();$('pilel').scrollTop=0}};$('pilex').onclick=()=>sheet('pilebox',false);$('pilebox').addEventListener('click',e=>{if(e.target.id==='pilebox')sheet('pilebox',false)});
 $('kfl').onclick=()=>{if(Q&&Q.st){ac();qAct('flow',+$('kfl').dataset.r)}};
 /* one tap picks a whole pair, three of a kind or run */
 function qsugg(s){const h=s.hd[qme()]||[],g={};h.forEach(c=>(g[qr(c)]=g[qr(c)]||[]).push(c));const o=Object.values(g).filter(x=>x.length>1).map(x=>({c:x,t:(x.length===2?'คู่ ':x.length===3?'ตอง ':'โฟร์ ')+RK[qr(x[0])]}));if(s.set.rn)qruns(h).forEach(x=>o.push({c:x,t:'เรียง '+RK[qr(x[0])]+'-'+RK[qr(x[x.length-1])]}));return o.sort((a,b)=>qsum(b.c)-qsum(a.c)).slice(0,3)}
@@ -2279,7 +2297,7 @@ function qGo(code,mk){
   if(!solo){const link=()=>netLib().then(()=>{if(Q!==g)return;g.on=now();qlinks=(window.HH_BROKERS||[]).map(u=>{const l=mqtt.connect(u,{clientId:'hh'+g.id+Math.random().toString(36).slice(2,5),reconnectPeriod:2500,connectTimeout:8000,keepalive:20});
       l.on('connect',()=>{if(Q!==g){l.end(true);return}if(!g.live){g.live=true;g.on=now()}l.subscribe(BASE+code+'/+',()=>{if(Q===g)qHello()})});l.on('message',(t,b)=>{if(Q===g)qrx(t,b)});l.on('error',()=>{});return l})},()=>setTimeout(()=>{if(Q===g)link()},2000));link();try{history.replaceState(null,'','#'+code)}catch(e){}}
   $('home').hidden=true;$('onbox').classList.remove('show');$('kg').hidden=false;['kseats','kpile','khand','kend','kpop'].forEach(x=>$(x).innerHTML='');$('kpop').className='';$('kend').hidden=$('kdeck').hidden=true;$('kdir').style.display='none';qHead();qDock();clearInterval(qtick);qtick=setInterval(qTick,200)}
-function qLeave(){flyBox().innerHTML='';qBack();$('kg').hidden=true;$('lobby').classList.remove('kg');if(!Q)return;if(!Q.one){if(Q.host&&Q.st){Q.st.y=true;qShare()}qtx('p',{x:1});qlinks.forEach(l=>{try{l.end()}catch(e){}});qlinks=[];clearInterval(qtick);P=Q.P0}Q=null}
+function qLeave(){sheet('pilebox',false);flyBox().innerHTML='';qBack();$('kg').hidden=true;$('lobby').classList.remove('kg');if(!Q)return;if(!Q.one){if(Q.host&&Q.st){Q.st.y=true;qShare()}qtx('p',{x:1});qlinks.forEach(l=>{try{l.end()}catch(e){}});qlinks=[];clearInterval(qtick);P=Q.P0}Q=null}
 document.addEventListener('visibilitychange',()=>{if(!Q||Q.one||Q.solo)return;if(document.hidden){if(Q.host&&Q.peers.size){Q.st.y=true;qShare();Q.host=false}}else{Q.stAt=Math.max(Q.stAt,now()-4000);qHello()}});
 addEventListener('pagehide',()=>{if(Q&&!Q.one&&!Q.solo){if(Q.host&&Q.st){Q.st.y=true;qShare()}qtx('p',{x:1})}});
 addEventListener('resize',()=>{if(mode==='kg')qRender()});
@@ -2287,7 +2305,7 @@ function qStart(code,mk){const n=nm($('onnm').value);if(!n){$('onerr').textConte
 /* ---- rules panel: one block, moved to wherever it is needed ---- */
 const qOwn=()=>Q&&!Q.one&&Q.st&&(Q.st.o===Q.id||!Q.peers.has(Q.st.o)&&Q.host);
 function qSet(){const r=Q&&!Q.one&&Q.st,c=r?Q.st.sn||Q.st.set:O.kg,can=!r||qOwn();document.querySelectorAll('#ks9 [data-kk]').forEach(g=>{const k=g.dataset.kk;g.hidden=k==='b'&&!!c.u;g.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.v===c[k]);b.disabled=!can})});
-  $('kh9').innerHTML=c.u?'โดนไหล ดื่มครึ่งจอก<br>แคงผ่าน เพื่อนทั้งวงดื่มครึ่งจอก<br>แคงไม่ผ่าน คนแคงดื่มหมดจอก'+(c.sp?'<br>ได้ไพ่พิเศษตั้งแต่แจก ชนะเลย เพื่อนดื่ม 1 ถึง 2 จอก':''):`เริ่มคนละ ${Q0} เหรียญ โดนไหล เสีย ${c.b}<br>แคงผ่าน เพื่อนเสียคนละ ${c.b}<br>แคงไม่ผ่าน คนแคงเสีย ${c.b*2}`+(c.sp?'<br>ไพ่พิเศษ ตอง x2 เรียง x3 สี x4 ฟูลเฮาส์ x5 โฟร์ x6 สเตรทฟลัช x7':'');if(r)$('rnote').textContent=!can?'คนสร้างห้องเป็นคนตั้ง คุณดูได้อย่างเดียว':Q.st.sn?'บันทึกแล้ว เริ่มใช้ตาหน้า':'แตะเปลี่ยนได้เลย เริ่มใช้ตาหน้า'}
+  $('kh9').innerHTML=(c.fl?'ถึงตาเราแล้วเลขตรงกับใบที่เพิ่งทิ้ง ไหลได้ ไม่ต้องจั่ว<br>':'')+(c.u?'โดนไหล ดื่มครึ่งจอก<br>แคงผ่าน เพื่อนทั้งวงดื่มครึ่งจอก<br>แคงไม่ผ่าน คนแคงดื่มหมดจอก'+(c.sp?'<br>ได้ไพ่พิเศษตั้งแต่แจก ชนะเลย เพื่อนดื่ม 1 ถึง 2 จอก':''):`เริ่มคนละ ${Q0} เหรียญ โดนไหล เสีย ${c.b}<br>แคงผ่าน เพื่อนเสียคนละ ${c.b}<br>แคงไม่ผ่าน คนแคงเสีย ${c.b*2}`+(c.sp?'<br>ไพ่พิเศษ ตอง x2 เรียง x3 สี x4 ฟูลเฮาส์ x5 โฟร์ x6 สเตรทฟลัช x7':''));if(r)$('rnote').textContent=!can?'คนสร้างห้องเป็นคนตั้ง คุณดูได้อย่างเดียว':Q.st.sn?'บันทึกแล้ว เริ่มใช้ตาหน้า':'แตะเปลี่ยนได้เลย เริ่มใช้ตาหน้า'}
 $('ks9').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.disabled)return;const k=b.closest('[data-kk]').dataset.kk,r=Q&&!Q.one&&Q.st;if(r&&!qOwn())return;const cf=cleanKg({...(r?Q.st.sn||Q.st.set:O.kg),[k]:+b.dataset.v});O.kg=cf;saveO();
   if(r){if(Q.host)qRule(cf);else{Q.st.sn=cf;qtx('c',{cf})}}qSet();if(mode==='kg'&&Q&&Q.one)lsum()};
 function qBack(){if($('rslot').contains($('ks9')))$('rbox').classList.remove('show');$('kshome').after($('ks9'))}
@@ -2334,14 +2352,12 @@ function landSk(i,tg){const cd=mode==='cd',box=$(cd?'ct':'table'),t=cd?tg||C.dr[
 function shout(t){const b=document.createElement('div');b.className='bub';b.textContent=t;b.style.left=(8+Math.random()*50)+'%';$('table').append(b);setTimeout(()=>b.remove(),2600)}
 checkPro();syncPro();
 /* ---------- the shell around the games: front page, menu, how to play, waiting room ---------- */
-let HN=0;try{HN=+localStorage.getItem('hhh-hm')||0}catch(e){}
 const sheet=(id,on)=>$(id).classList.toggle('show',on!==false);
 ['mebox','howbox','mnbox'].forEach(x=>$(x).addEventListener('click',e=>{if(e.target.id===x&&x!=='howbox')sheet(x,false)}));
-function homeUi(){$('hm1').setAttribute('aria-pressed',!HN);$('m2').setAttribute('aria-pressed',!!HN);$('hcf').hidden=!HN||!window.HH_BROKERS;$('hmn').textContent=ME.n||'แตะเพื่อตั้งชื่อ';$('hmf').innerHTML=face(0,ME.c,myAv(),1)}
-const setHm=v=>{HN=v;try{localStorage.setItem('hhh-hm',v)}catch(e){}homeUi()};
-$('hm1').onclick=()=>setHm(0);$('m2').onclick=()=>setHm(1);$('m2').addEventListener('door',()=>online());
-{const loc={m1:[party,0],m3:[cards,1],m4:[kang,2]};Object.entries(loc).forEach(([id,[f,g]])=>$(id).onclick=()=>{if(HN){O.og=g;saveO();online()}else f();how1(g)});
- const art=(id,l)=>$(id).querySelector('.ha').innerHTML=l.map(c=>'<span>'+cface(CC(c))+'</span>').join(''),m=mode;art('m3',[15,5,34]);mode='kg';art('m4',[0,14,51]);mode=m}
+function homeUi(){$('hcf').hidden=!window.HH_BROKERS;$('hmn').textContent=ME.n||'แตะเพื่อตั้งชื่อ';$('hmf').innerHTML=face(0,ME.c,myAv(),1)}
+$('m2').addEventListener('door',()=>online());
+{const go={0:party,1:cards,2:kang};document.querySelector('.hg').onclick=e=>{const c=e.target.closest('.gc');if(!c)return;const g=+c.dataset.g;if(e.target.closest('.onb')){O.og=g;saveO();online()}else go[g]();how1(g)};
+ const art=(id,l)=>$(id).closest('.gc').querySelector('.ha').innerHTML=l.map(c=>'<span>'+cface(CC(c))+'</span>').join(''),m=mode;art('m3',[15,5,34]);mode='kg';art('m4',[0,14,51]);mode=m}
 $('hcf').onsubmit=e=>{e.preventDefault();const c=$('hcode').value.trim().toUpperCase();if(!/^([A-Z0-9]{4}|[89][A-Z0-9]{4})$/.test(c)){$('hcode').value='';$('hcode').placeholder='รหัสไม่ถูก ลองใหม่อีกที';return}O.og=c.length===5?c[0]==='8'?2:1:0;online();$('onbox').classList.add('hc');$('oncode').value=c;$('oncode').dispatchEvent(new Event('input'));if(ME.n)$('onjoin').click()};
 $('hme').onclick=()=>{$('mename').value=ME.n;$('meav').innerHTML=face(0,ME.c,myAv(),1);sheet('mebox')};
 $('meav').onclick=()=>{ME.n=nm($('mename').value)||ME.n;AI=-2;AS=myAv();drawAv();$('avbox').classList.add('show')};
@@ -2350,7 +2366,7 @@ $('mef').onsubmit=e=>{e.preventDefault();ME.n=nm($('mename').value);saveMe();hom
 const hc=(l,x)=>{const m=mode;mode='kg';const h=l.map((c,i)=>`<span class="${x&&x[i]||''}">${c<0?'<u class="bk"></u>':cface(CC(c))}</span>`).join('');mode=m;return'<div class="hcs">'+h+'</div>'},hi9=k=>`<img src="${k}.webp" alt="">`;
 const HOW=[['เขย่าเต๋า',()=>[['<div class="hcs im">'+hi9('crab')+hi9('fish')+hi9('gourd')+'</div>','<b>เลือกรูป</b>แตะรูปที่คิดว่าจะออก คนละ 1 รูป'],['<div class="hcs"><i class="hplate"></i></div>','<b>เขย่า แล้วเปิดฝา</b>ลูกเต๋ามี 3 ลูก ลุ้นพร้อมกัน'],['<div class="hcs">'+beer()+'</div>','<b>รูปไม่ออก ต้องดื่ม</b>ออกอย่างน้อย 1 ลูก รอด']]],
  ['ไพ่ 3 6 9',()=>[[hc([-1,-1,-1]),'<b>ผลัดกันจกไพ่</b>คนละใบ วนไปเรื่อยๆ ลากไพ่ขึ้นเพื่อแง้มลุ้นได้'],[hc([15,5,34]),'<b>ได้ 3 6 9 ต้องดื่ม</b>ใบอื่นรอด สบายตัว'],[hc([10,24,51]),'<b>ไพ่คำสั่ง</b>ถ้าเปิดใช้ J คนก่อนหน้า Q คนตรงข้าม K คนถัดไป เกมบอกให้เอง']]],
- ['ไพ่แคง',()=>[[hc([0,14,2]),'<b>ทำแต้มให้น้อยที่สุด</b>จั่ว 1 ใบ แล้วทิ้ง 1 ใบ A คือ 1 แต้ม J Q K ใบละ 10'],[hc([19,6],['','hot']),'<b>เลขตรงกัน กดไหล</b>เพื่อนทิ้ง 7 เรามี 7 ไหลใส่ได้เลย เพื่อนโดน'],['<div class="hcs"><em>แคง!</em></div>','<b>มั่นใจว่าน้อยสุด กดแคง</b>น้อยสุดจริง เพื่อนโดนทั้งวง ไม่จริง เราโดนคนเดียว']]]];
+ ['ไพ่แคง',()=>[[hc([0,14,2]),'<b>ทำแต้มให้น้อยที่สุด</b>จั่ว 1 ใบ แล้วทิ้ง 1 ใบ A คือ 1 แต้ม J Q K ใบละ 10'],[hc([19,6],['','hot']),'<b>ถึงตาเรา เลขตรงกัน ไหลได้</b>คนก่อนหน้าทิ้ง 7 เรามี 7 ไหลเลย ไม่ต้องจั่ว เขาโดน'],['<div class="hcs"><em>แคง!</em></div>','<b>มั่นใจว่าน้อยสุด กดแคง</b>น้อยสุดจริง เพื่อนโดนทั้งวง ไม่จริง เราโดนคนเดียว']]]];
 let HW='';try{HW=localStorage.getItem('hhh-hw')||''}catch(e){}
 function howTo(g){$('howt').textContent='วิธีเล่น'+HOW[g][0];$('howl').innerHTML=HOW[g][1]().map(([p,t],i)=>`<div class="hs">${p}<p><i>${i+1}</i>${t}</p></div>`).join('');$('howok').textContent=mode&&$('lobby').style.display==='none'?'กลับไปเล่น':'เข้าใจแล้ว';sheet('howbox')}
 function how1(g){if(HW.includes(g))return;HW+=g;try{localStorage.setItem('hhh-hw',HW)}catch(e){}howTo(g)}
@@ -2379,4 +2395,4 @@ buildDice();place(shown,false);idle();drawHist();lobby();nextTurn();render();
 </script>
 
 </html>
-<script>(()=>{const V='2912-2146',go=async()=>{const h=document.getElementById('home'),o=document.getElementById('onnm');if(!h||h.hidden||o&&o===document.activeElement)return;try{const n=(await(await fetch('ver.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d{4}-\d{4}$/.test(n)||n===V||sessionStorage.getItem('hhh-v')===n)return;sessionStorage.setItem('hhh-v',n);location.replace(location.pathname+'?v='+n+location.hash)}catch(e){}};go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})()</script>
+<script>(()=>{const V='2912-2205',go=async()=>{const h=document.getElementById('home'),o=document.getElementById('onnm');if(!h||h.hidden||o&&o===document.activeElement)return;try{const n=(await(await fetch('ver.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d{4}-\d{4}$/.test(n)||n===V||sessionStorage.getItem('hhh-v')===n)return;sessionStorage.setItem('hhh-v',n);location.replace(location.pathname+'?v='+n+location.hash)}catch(e){}};go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})()</script>
