@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>วงแตก เกมวงเหล้า</title>
-<meta name="description" content="วงแตก เกมวงเหล้าฮาๆ เขย่าเต๋า ไพ่ 3 6 9 และโหมดออนไลน์ เล่นฟรี ไม่ต้องสมัคร">
+<meta name="description" content="วงแตก เกมวงเหล้าฮาๆ เขย่าเต๋า ไพ่ 3 6 9 ไพ่แคง และโหมดออนไลน์ เล่นฟรี ไม่ต้องสมัคร">
 <style>@font-face{font-family:Kanit;font-weight:400;font-display:swap;src:url(kanit-thai-400.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}@font-face{font-family:Kanit;font-weight:400;font-display:swap;src:url(kanit-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F,U+20AC}@font-face{font-family:Kanit;font-weight:600;font-display:swap;src:url(kanit-thai-600.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}@font-face{font-family:Kanit;font-weight:600;font-display:swap;src:url(kanit-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F,U+20AC}@font-face{font-family:Kanit;font-weight:800;font-display:swap;src:url(kanit-thai-800.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}@font-face{font-family:Kanit;font-weight:800;font-display:swap;src:url(kanit-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F,U+20AC}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#8e1a1c,#4a0a0c);--bg2:light-dark(#6d1012,#330607);--ink:#fff6e6;--gold:#f6c744;--card:light-dark(#fff8ec,#2a1213);--cink:light-dark(#2a1213,#fff1dc);--line:light-dark(#e7d3b0,#5a2a2b)}
@@ -473,6 +473,82 @@ background:radial-gradient(ellipse 85% 45% at 50% 36%,#ff3d8155,#0000 75%),repea
 #onerr{color:#ffd0d0;font-weight:700}
 @media(min-width:700px) and (min-height:900px){#lobby form,#onbox form{max-width:680px}#lobby #plist{grid-template-columns:repeat(auto-fill,minmax(124px,1fr))}#lobby #plist li>svg{width:80px;height:80px}#lobby #plist li b{font-size:19px}}
 </style>
+<style>
+#kg{position:fixed;inset:0;z-index:7;color:#fff;--qw:clamp(52px,min(17.5vw,12.5dvh),104px);background:radial-gradient(ellipse 90% 50% at 50% 34%,#19a06a,#0000 78%),#073b34}
+#kg[hidden],#kg [hidden]{display:none!important}
+#kg .in{height:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column}
+#kg header{display:flex;align-items:center;gap:7px;padding:7px 12px;margin:0;flex:none}
+#kg h1{color:#ffd95a;font-size:19px;margin:0;white-space:nowrap}
+#kg .chip,#kg .gear{background:#02241f99;border:1px solid #ffffff30;color:#fff;min-height:38px;white-space:nowrap;display:inline-flex;align-items:center}
+#kcnt{margin-left:auto;font-size:14px;white-space:nowrap}#kinv{background:#ffd23f!important;color:#3a0a30!important;font-weight:800}
+#kt{position:relative;flex:1;min-height:210px;overflow:hidden}
+#kt.shake{animation:shk .5s}
+#kfelt{position:absolute;left:4%;right:4%;top:24%;bottom:3%;border-radius:46% 46% 40% 40%/56% 56% 34% 34%;background:radial-gradient(ellipse at 50% 40%,#d63a5a,#8d1238 72%);border:9px solid #f0b429;box-shadow:0 0 0 5px #6b2c0c,0 14px 26px #0009,inset 0 0 0 4px #ffffff24}
+#kdir{position:absolute;left:0;right:0;top:41%;pointer-events:none;text-align:center;font-size:13px;font-weight:700;color:#ffe9b8}
+#kdir svg{display:block;width:46%;margin:0 auto -4px;overflow:visible}#kdir path{fill:none;stroke:#ffd95a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#kdir .ds{stroke-dasharray:14 12;animation:qds 1s linear infinite}@keyframes qds{to{stroke-dashoffset:-26}}#kdir.rev svg{transform:scaleX(-1)}
+.qs{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;line-height:1.1;width:max(66px,calc(var(--fs)*1.6))}
+.qs .fw{position:relative;width:var(--fs);height:var(--fs)}.qs .fw::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:linear-gradient(135deg,#ffffff4d,#0000 45%),color-mix(in srgb,var(--c) 55%,#053029);box-shadow:0 5px 10px #0007,inset 0 0 0 2px #fff9}
+.qs .fw svg{position:relative;width:100%;height:100%;display:block;overflow:visible}
+.qs .fw i{position:absolute;right:-13px;bottom:-3px;min-width:21px;height:28px;padding:0 3px;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:800;color:#fff;border:2px solid #fff;border-radius:5px;background:#c2186b;transform:rotate(8deg);box-shadow:0 2px 5px #0007}
+.qs b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;background:#02241fee;border-radius:99px;padding:2px 9px;margin-top:2px;position:relative}
+.qs em{font-style:normal;font-size:13px;font-weight:800;background:#02241f99;border-radius:8px;padding:0 7px;margin-top:1px;white-space:nowrap}.qs u{text-decoration:none;font-size:11px;font-weight:700;background:#d3222b;border-radius:6px;padding:1px 6px;margin-top:1px;white-space:nowrap}
+.qs.now .fw::before{box-shadow:0 0 0 4px #ffd95a,0 0 24px 9px #ffd95a99}.qs.now .fw{animation:bob 1.2s ease-in-out infinite}.qs.now b{background:#ffd95a;color:#3a0a30}
+.qs.bad .fw::before{box-shadow:0 0 0 4px #fff,0 0 26px 12px #ff2d3d}.qs.bad .fw{animation:sway .35s ease-in-out 5}.qs.bad b{background:#d3222b}
+.qc{display:inline-block;width:1em;height:1em;margin-right:3px;vertical-align:-.13em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc21f 45%,#c97f00);box-shadow:inset 0 0 0 2px #fff6}
+.qk{display:block;width:var(--qw);aspect-ratio:5/7;border-radius:calc(var(--qw)*.1);background:#fffdf6;box-shadow:0 3px 8px #0007;overflow:hidden;flex:none;padding:0;min-height:0}.qk svg{display:block;width:100%;height:100%}
+#kg .bk{border:calc(var(--qw)*.05) solid #fffdf6}.qk.slot{background:#0002;border:2px dashed #ffffff66;box-shadow:none}
+#kdeck{position:absolute;z-index:1;left:35%;top:72%;transform:translate(-50%,-50%);background:none;padding:0;min-height:0;color:#fff}#kdeck b{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#02241f;border-radius:99px;font-size:13px;padding:1px 10px;white-space:nowrap}
+#kdeck .bk{box-shadow:-2px 2px 0 #fffdf6,-4px 4px 0 #8d8a80,-6px 6px 10px #0008}#kdeck.ready{animation:qnud 1.4s ease-in-out infinite}@keyframes qnud{0%,60%,to{transform:translate(-50%,-50%)}72%{transform:translate(-50%,-56%) rotate(-4deg)}86%{transform:translate(-50%,-56%) rotate(4deg)}}
+#kpile{position:absolute;z-index:1;left:63%;top:72%;transform:translate(-50%,-50%);width:var(--qw);height:calc(var(--qw)*1.4)}
+.qg{position:absolute;left:50%;top:50%;display:flex;transform:translate(-50%,-50%) translate(calc(var(--z)*7px),calc(var(--z)*4px)) rotate(calc(var(--z)*9deg));filter:brightness(.72)}.qg.top{filter:none}.qg .qk+.qk{margin-left:calc(var(--qw)*-.66)}
+.qg small{position:absolute;left:50%;bottom:-19px;transform:translateX(-50%);font-size:12px;font-weight:700;background:#02241f;border-radius:99px;padding:1px 9px;white-space:nowrap;z-index:2}
+.qfly{position:absolute;z-index:5;pointer-events:none;display:flex}.qfly.gp .qk+.qk{margin-left:calc(var(--qw)*-.66)}
+#kpop{position:absolute;left:50%;top:50%;z-index:6;transform:translate(-50%,-50%);width:max-content;max-width:88%;text-align:center;padding:8px 20px 10px;border-radius:20px;border:4px solid #fff;background:#0f7f5b;box-shadow:0 12px 28px #000a;opacity:0;pointer-events:none;font-size:16px;line-height:1.3}
+#kpop>b{display:block;font-size:clamp(30px,10vw,54px);font-weight:800;line-height:1.15}#kpop.hit{background:#d3222b}#kpop.kang{background:#c2186b}#kpop.info>b{font-size:26px}#kpop.go{animation:qpp 2.3s cubic-bezier(.3,1.4,.5,1)}
+@keyframes qpp{0%{opacity:0;transform:translate(-50%,-50%) scale(1.8) rotate(-8deg)}10%,85%{opacity:1;transform:translate(-50%,-50%) rotate(-2deg)}to{opacity:0;transform:translate(-50%,-70%)}}
+#khand{flex:none;padding:4px 10px 6px;position:relative;z-index:3;min-height:calc(var(--qw)*1.72 + 46px)}
+.qi{display:flex;align-items:center;gap:8px;font-size:15px;min-width:0}.qi>span{width:32px;height:32px;flex:none}.qi svg{width:100%;height:100%;overflow:visible}.qi>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qi em{font-style:normal;font-weight:700;white-space:nowrap;background:#02241f99;border-radius:8px;padding:0 8px}.qi strong{margin-left:auto;font-weight:600;white-space:nowrap;background:#ffd23f;color:#3a0a30;border-radius:99px;padding:3px 12px}.qi strong b{font-size:20px;font-weight:800}
+.qh{display:flex;justify-content:center;padding-top:calc(var(--qw)*.24)}
+.qh .qk{width:calc(var(--qw)*1.12);margin-left:calc(var(--qw)*-.16);position:relative;transition:transform .13s;transform:translateY(calc((var(--i) - (var(--n) - 1)/2)*(var(--i) - (var(--n) - 1)/2)*1.5px)) rotate(calc((var(--i) - (var(--n) - 1)/2)*2.4deg));transform-origin:50% 120%}.qh .qk:first-child{margin-left:0}
+.qh .qk.sel{transform:translateY(calc(var(--qw)*-.22));box-shadow:0 0 0 4px #ffd23f,0 8px 14px #0008}.qh .qk.new:not(.sel){box-shadow:0 0 0 3px #35e0a1,0 3px 8px #0007}.qh .qk.fl{box-shadow:0 0 0 4px #ff3d5a,0 0 18px 4px #ff3d5a;animation:qfl .5s ease-in-out infinite alternate}@keyframes qfl{to{margin-top:-9px}}
+.qcv{display:flex;align-items:center;justify-content:center;gap:16px;height:calc(var(--qw)*1.72 + 36px);background:#02241f88;border:2px dashed #ffffff55;border-radius:20px;font-size:22px}.qcv svg{width:84px;height:84px;overflow:visible}.qcv p{margin:0;line-height:1.3}.qcv small{display:block;font-size:15px;opacity:.85}.qw{text-align:center;font-size:17px;padding-top:30px}
+#kdock{flex:none;position:relative;z-index:7;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#0a4a40,#03231e);border-top:3px solid #ffd95a}
+#kbar{position:absolute;left:0;right:0;top:-3px;height:3px;background:#ff2d6f;transform-origin:0 50%;transform:scaleX(0)}
+#kturn{display:flex;gap:8px;align-items:center;font-size:16px;min-height:25px;margin-bottom:6px}#kturn b{color:#ffd95a}#kturn small{margin-left:auto;white-space:nowrap;opacity:.8;font-size:13px}#kturn>span{overflow-wrap:anywhere;line-height:1.25}
+.kbs{display:grid;gap:10px}#kdock.two .kbs{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.kbs button{min-height:58px;border-radius:18px;font-size:23px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px}#kb1{background:linear-gradient(#ffe48a,#ffb81f);color:#3a0a30;box-shadow:0 5px 0 #b36a00}#kb2{background:linear-gradient(#ff6ba0,#e0267a);color:#fff;box-shadow:0 5px 0 #8a0e45}
+.kbs button:active{transform:translateY(3px)}.kbs button:disabled{background:#1c5a50;color:#cfe9e2;box-shadow:none;font-size:17px}#kb2.sure{background:#fff;color:#d3222b;box-shadow:0 5px 0 #d3222b}
+#kfl{position:absolute;left:12px;right:12px;top:-64px;z-index:8;min-height:54px;border-radius:18px;background:linear-gradient(#ff5a4a,#d3122b);color:#fff;font-size:23px;font-weight:800;border:3px solid #fff;box-shadow:0 8px 20px #000a;animation:can .35s ease-in-out infinite alternate;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@keyframes can{to{transform:scale(1.03)}}
+#kend{position:absolute;inset:50px 0 auto;bottom:112px;z-index:6;overflow:auto;max-width:640px;margin:0 auto;padding:8px 14px;text-align:center}
+#kend h3{margin:0;font-size:clamp(34px,11vw,56px);line-height:1.15;font-weight:800;color:#ffd95a;text-shadow:0 3px 0 #02241f}#kend.fail h3{color:#ff8a94}#kend>p{margin:0 0 10px;font-size:17px}
+.qr{display:grid;gap:7px;text-align:left}.qr>div{display:grid;grid-template-columns:46px minmax(0,1fr) auto minmax(76px,auto);align-items:center;gap:9px;padding:6px 12px 6px 8px;border-radius:16px;background:#fffaf0;color:#2a1a20;border-left:7px solid #b9b0a0;animation:pin .3s backwards}.qr .b{border-color:#d3222b}.qr .g{border-color:#1c8a4e}
+.qr .pf svg{width:46px;height:46px;display:block;overflow:visible}.qr .nn>b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}.mc{display:flex;gap:3px;flex-wrap:wrap}.mc i{font-style:normal;font-weight:800;font-size:14px;line-height:1.35;min-width:20px;text-align:center;border:1px solid #cbbfae;border-radius:4px;background:#fff}.mc .r{color:#c4161c}
+.qr strong{font-size:25px;font-weight:800;line-height:1;text-align:center}.qr strong small{display:block;font-size:11px;font-weight:500}.qr em{font-style:normal;font-weight:800;font-size:14px;text-align:center;color:#fff;background:#8a8072;border-radius:99px;padding:4px 9px;white-space:nowrap}.qr .b em{background:#d3222b}.qr .g em{background:#1c8a4e}
+#lobby.kg{--g1:#19a06a;--g2:#073b34;--g3:#03231e}#lobby.kg .co,#lobby.kg .do{display:none!important}#lobby:not(.kg) #ks9{display:none}
+#ks9{gap:12px}#ks9 [hidden]{display:none}#ks9 .t3{grid-template-columns:repeat(3,1fr)}#ks9 button:disabled{opacity:.75}#kh9{margin:0;font-size:14px;line-height:1.5;opacity:.95}
+#ks9 details{border-top:1px solid #ffffff22;padding-top:4px}#ks9 summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;cursor:pointer;list-style:none}#ks9 summary::-webkit-details-marker{display:none}#ks9 details[open] summary svg{transform:rotate(180deg)}#ks9 details>div{display:grid;gap:12px;padding-top:4px}
+#onbox:not(.kang) .ok9,#onbox.kang .od9{display:none!important}
+.ogs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}.ogs button{padding:10px 4px!important;font-size:16px!important}.ogs .k9 u{color:#0f7f5b}
+#home #m4{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 16px;background:linear-gradient(120deg,#12a06a,#0a5a4c);box-shadow:0 6px 0 #053a30}
+#m4 .kf{display:flex;padding-right:8px}#m4 .kf u{display:grid;place-items:center;width:42px;height:58px;margin-left:-12px;border-radius:7px;background:#fffdf6;color:#d3122f;font-size:25px;font-weight:800;text-decoration:none;box-shadow:0 4px 9px #0007;transform:rotate(-10deg)}#m4 .kf u:nth-child(2){color:#22103a;transform:translateY(-4px)}#m4 .kf u:nth-child(3){transform:rotate(10deg)}
+@media(max-width:380px){#kg header{gap:5px;padding:6px 8px}#kg .chip{padding:0 9px;font-size:13px}#kg h1{font-size:17px}.qr>div{grid-template-columns:40px minmax(0,1fr) auto auto;gap:7px}}
+@media(max-height:690px){#home #m4{padding:6px 16px}#m4 .kf u{height:48px;width:36px;font-size:21px}.kbs button{min-height:52px}}
+@media(min-width:700px) and (min-height:900px){#kturn{font-size:20px}.qs b{font-size:18px}.qs em{font-size:16px}.qi{font-size:19px}#kdir{font-size:17px}}
+#kg .qk.bk{background:radial-gradient(circle at 50% 50%,#ffd95a 0 9%,#0000 10%),repeating-conic-gradient(from 45deg at 50% 50%,#ff3d81 0 25%,#17a99b 0 50%) 0 0/24% 17.2%,#5b1266}
+#kb1:disabled,#kb2:disabled{background:#1c5a50!important;color:#cfe9e2!important;box-shadow:none!important}#kb2:disabled{font-size:15px;white-space:normal;line-height:1.15}
+#kg.end #kt{visibility:hidden}#kg.end .cf{visibility:visible}
+.qh[style*="--n:6"] .qk{margin-left:calc(var(--qw)*-.34)}.qh[style*="--n:6"] .qk:first-child{margin-left:0}
+.qs .fw i{right:-8px}
+#kfl{top:calc(var(--qw)*-1.72 - 56px)}
+.qs.mn{width:calc(var(--fs)*1.25)}.qs.mn b{font-size:11px;padding:1px 5px}.qs.mn em{display:none}.qs.mn .fw i{min-width:17px;height:22px;font-size:12px;right:-5px}
+</style>
+<div id="kg" hidden><div class="in">
+  <header><button id="khome" class="gear" aria-label="กลับหน้าแรก"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3 2.5 11h2.7v9h5.3v-6h3v6h5.3v-9h2.7z"/></svg></button><button id="kedit" class="gear" aria-label="ตั้งค่าและรายชื่อ"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button><h1 id="kh1">ไพ่แคง</h1><span id="kcnt"></span><button id="kmute" class="chip" hidden>เสียง</button><button id="krule" class="chip" hidden>กติกา</button><button id="kstat" class="chip">ยอด</button><button id="kinv" class="chip" hidden>ชวน</button></header>
+  <div id="kt"><div id="kfelt"></div><div id="kdir"><svg viewBox="0 0 200 46" aria-hidden="true"><path class="ds" d="M8 42Q100-18 188 38"/><path d="M190 18L190 40 168 38"/></svg><span></span></div><div id="kseats"></div><button id="kdeck" aria-label="กองไพ่"></button><div id="kpile"></div><div id="kpop" role="status"></div></div>
+  <div id="khand"></div><div id="kend" hidden></div>
+  <div id="kdock"><i id="kbar"></i><button id="kfl" hidden></button><div id="kturn"></div><div class="kbs"><button id="kb2" hidden></button><button id="kb1"></button></div></div>
+</div></div>
 <div id="home"><div class="hm">
   <div class="gang" id="gang" aria-hidden="true"></div>
   <h2 class="logo" aria-label="วงแตก"><span class="a" aria-hidden="true">วง</span><span class="b" aria-hidden="true">แตก</span><svg viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24-2L10 26 24 34 8 60 22 66 12 102 32 60 20 55 34 30 22 24Z" fill="#fff" stroke="#2a0642" stroke-width="3" stroke-linejoin="round"/></svg></h2>
@@ -482,8 +558,9 @@ background:radial-gradient(ellipse 85% 45% at 50% 36%,#ff3d8155,#0000 75%),repea
     <button id="m1" class="md"><span class="art"><img src="crab.webp" alt=""><img src="tiger.webp" alt=""><img src="gourd.webp" alt=""></span><b>เขย่าเต๋า</b>ทายรูปผิด ยกเลย</button>
     <button id="m3" class="md"><span class="art"><u>3</u><u>6</u><u>9</u></span><b>ไพ่ 3 6 9</b>แง้มไพ่ลุ้น ใครโดน</button>
   </div>
+    <button id="m4" class="md"><span><b>ไพ่แคง</b><br>แต้มน้อยชนะ ระวังโดนไหล</span><span class="kf" aria-hidden="true"><u>A</u><u>2</u><u>3</u></span></button>
   <div class="gl">คนละเครื่อง เล่นกับเพื่อน</div>
-  <button id="m2" class="md"><span><b>ออนไลน์</b><br>ไพ่ 3 6 9 หรือเขย่าเต๋า เครื่องใครเครื่องมัน</span><svg viewBox="0 0 84 62" aria-hidden="true"><g transform="rotate(-10 20 34)"><rect x="6" y="10" width="28" height="46" rx="6" fill="#0a1848" stroke="#fff" stroke-width="3"/><circle cx="20" cy="33" r="7" fill="#ff5d8f"/></g><g transform="rotate(10 64 34)"><rect x="50" y="10" width="28" height="46" rx="6" fill="#0a1848" stroke="#fff" stroke-width="3"/><circle cx="64" cy="33" r="7" fill="#7bd34f"/></g><path d="M42 3l3.600 7.300 8 1.200-5.800 5.600 1.400 8-7.200-3.800-7.200 3.800 1.400-8-5.800-5.600 8-1.200z" fill="#ffd23f" stroke="#0a1848" stroke-width="2"/></svg></button>
+  <button id="m2" class="md"><span><b>ออนไลน์</b><br>ไพ่แคง ไพ่ 3 6 9 เขย่าเต๋า เครื่องใครเครื่องมัน</span><svg viewBox="0 0 84 62" aria-hidden="true"><g transform="rotate(-10 20 34)"><rect x="6" y="10" width="28" height="46" rx="6" fill="#0a1848" stroke="#fff" stroke-width="3"/><circle cx="20" cy="33" r="7" fill="#ff5d8f"/></g><g transform="rotate(10 64 34)"><rect x="50" y="10" width="28" height="46" rx="6" fill="#0a1848" stroke="#fff" stroke-width="3"/><circle cx="64" cy="33" r="7" fill="#7bd34f"/></g><path d="M42 3l3.600 7.300 8 1.200-5.800 5.600 1.400 8-7.200-3.800-7.200 3.800 1.400-8-5.800-5.600 8-1.200z" fill="#ffd23f" stroke="#0a1848" stroke-width="2"/></svg></button>
   <button id="vipb"><i>★</i><div><b>พรีเมียม</b><span></span></div></button>
   <p class="nb">เล่นเพื่อความสนุก ดาวและจอกแลกเงินไม่ได้ · ดื่มแล้วไม่ขับ</p>
 </div></div>
@@ -578,10 +655,11 @@ body:not(.pro) #rbox [data-lk] button:first-child::before{content:"★ ";color:#
 <div id="onbox" role="dialog" aria-modal="true"><form id="onf">
   <div class="lh"><button type="button" class="gear" id="onx" aria-label="กลับหน้าแรก"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><div><h3>ออนไลน์</h3><p>เล่นกับเพื่อน เครื่องใครเครื่องมัน</p></div></div>
   <div class="lb">
-    <div class="ogs"><button type="button" data-og="1"><span><u>3</u><u>6</u><u>9</u></span>ไพ่ 3 6 9</button><button type="button" data-og="0"><img src="crab.webp" alt="">เขย่าเต๋า</button></div>
+    <div class="ogs"><button type="button" data-og="1"><span><u>3</u><u>6</u><u>9</u></span>ไพ่ 3 6 9</button><button type="button" data-og="0"><img src="crab.webp" alt="">เขย่าเต๋า</button><button type="button" data-og="2"><span class="k9"><u>A</u><u>2</u><u>3</u></span>ไพ่แคง</button></div>
     <div class="who9"><button type="button" id="onav" aria-label="เปลี่ยนตัวการ์ตูน"></button><label>ชื่อที่ให้เพื่อนเห็น<input id="onnm" maxlength="14" autocomplete="off" placeholder="ชื่อเล่น เช่น บอย"></label></div>
     <div class="box oc9"><div class="sg9"><span>นับเป็น</span><div><button type="button" data-ou="0">แต้ม ไม่ดื่ม</button><button type="button" data-ou="1">จอก วงเหล้า</button></div></div><div class="sg9"><span>ไพ่ที่ใช้</span><div><button type="button" data-oc="0">แค่ 3 6 9</button><button type="button" data-lk data-oc="1">ครบทุกใบ</button></div></div></div>
     <i id="drhome" hidden></i><div class="box od9" id="dr9"><div class="sg9" data-dk="u"><span>เล่นแบบไหน</span><div><button type="button" data-v="1">จอก วงเหล้า</button><button type="button" data-v="0">ดาว ไม่ดื่ม</button></div></div><div class="sg9" data-dk="lose"><span>แพ้ต้องดื่ม</span><div class=t3><button type="button" data-v="0.5">ครึ่งจอก</button><button type="button" data-v="1">1 จอก<small>หมดจอก</small></button><button type="button" data-v="2">2 จอก</button></div></div><details><summary><span>กติกาเพิ่ม</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></summary><div><div class="sg9" data-dk="wheel"><span>โดนวงล้อต้องดื่ม</span><div data-lk class=t3><button type="button" data-v="0.5">ครึ่งจอก</button><button type="button" data-v="1">1 จอก<small>หมดจอก</small></button><button type="button" data-v="2">2 จอก</button></div></div><div class="sg9" data-dk="hot"><span>สุ่มรอบเดือด ดื่ม 2 เท่า</span><div data-lk><button type="button" data-v="1">เปิด</button><button type="button" data-v="0">ปิด</button></div></div><div class="sg9" data-dk="nb"><span>ไม่เลือกรูป นับว่าแพ้</span><div><button type="button" data-v="1">ใช่ ต้องดื่ม</button><button type="button" data-v="0">ไม่ ข้ามไป</button></div></div><div class="sg9" data-dk="pt"><span>เวลาเลือกรูป</span><div class=t3><button type="button" data-v="10">10 วิ</button><button type="button" data-v="15">15 วิ</button><button type="button" data-v="30">30 วิ</button></div></div><div class="sg9" data-dk="rn"><span>เล่นกี่รอบ</span><div class=t3><button type="button" data-v="10">10 รอบ</button><button type="button" data-v="20">20 รอบ</button><button type="button" data-v="0">ไม่จำกัด</button></div></div></div></details></div>
+    <i id="kshome" hidden></i><div class="box ok9" id="ks9"><div class="sg9" data-kk="u"><span>เล่นแบบไหน</span><div><button type="button" data-v="1">จอก วงเหล้า</button><button type="button" data-v="0">เสียเหรียญ</button></div></div><div class="sg9" data-kk="b"><span>เสียครั้งละ</span><div class=t3><button type="button" data-v="10">10 เหรียญ</button><button type="button" data-v="20">20 เหรียญ</button><button type="button" data-v="50">50 เหรียญ</button></div></div><p id="kh9"></p><details><summary><span>กติกาเพิ่ม</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></summary><div><div class="sg9" data-kk="dr"><span>กลับทางวนทุกตา</span><div><button type="button" data-v="1">เปิด</button><button type="button" data-v="0">ปิด</button></div></div><div class="sg9" data-kk="st"><span>สลับที่นั่งทุกตา</span><div><button type="button" data-v="1">เปิด</button><button type="button" data-v="0">ปิด</button></div></div><div class="sg9" data-kk="fl"><span>ไหลได้</span><div><button type="button" data-v="1">เปิด</button><button type="button" data-v="0">ปิด</button></div></div><div class="sg9" data-kk="fi"><span>แคงได้ตอนไหน</span><div><button type="button" data-v="0">หลังวนครบรอบ</button><button type="button" data-v="1">ตั้งแต่ตาแรก</button></div></div></div></details></div>
     <p id="onerr" hidden></p>
     <div id="onnet" style="display:grid;gap:12px">
       <button type="submit" class="bigb od9" id="onpub">เล่นกับใครก็ได้ (เก็บดาว)</button>
@@ -642,11 +720,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const svg=k=>`<img src="${k}.webp" alt="" draggable="false">`;
 const pick=b=>S[b]?`<span class="pk" style="border:0"><img src="${S[b].k}.webp" alt="${S[b].t}"></span>`:'<span class="pk">ยังไม่<br>เลือก</span>';
 const COLORS2=['#ff5d8f','#36c5f0','#7bd34f','#ffb01f','#b07cff','#ff7a3d','#1fd1b0','#f2f2f2','#ff3b3b','#4f7bff','#ffe14d','#c98b5a'];
-let K=null,G=null,RS=null;let P=[],turn=0,busy=false,over=false,hits=[],res={},shown=[0,1,4],log=[],H=[];
+let K=null,G=null,Q=null,RS=null;let P=[],turn=0,busy=false,over=false,hits=[],res={},shown=[0,1,4],log=[],H=[];
 try{H=JSON.parse(localStorage.getItem('hhh-h')||'[]')}catch(e){H=[]}
 try{P=JSON.parse(localStorage.getItem('hhh-pl')||'[]').filter(p=>p&&p.n).map(p=>({n:String(p.n).slice(0,16),c:p.c||COLORS2[0],drinks:+p.drinks||0,bet:null,title:p.title||'',av:p.av|0,st:Object.assign({lose:0,safe:0,spin:0,wheel:0},p.st||{})}))}catch(e){P=[]}
 let rounds=0;try{rounds=+localStorage.getItem('hhh-r')||0}catch(e){}
-const save=()=>{if(K||G)return;try{localStorage.setItem('hhh-pl',JSON.stringify(P.map(({n,c,drinks,st,title,av})=>({n,c,drinks,st,title,av}))));localStorage.setItem('hhh-r',rounds)}catch(e){}};
+const save=()=>{if(K||G||Q&&!Q.one)return;try{localStorage.setItem('hhh-pl',JSON.stringify(P.map(({n,c,drinks,st,title,av})=>({n,c,drinks,st,title,av}))));localStorage.setItem('hhh-r',rounds)}catch(e){}};
 function outcome(b,d){
   if(b==null)return{dr:1,t:'ไม่เลือก ดื่ม 1',bad:1};
   const n=d.filter(x=>x===b).length;
@@ -800,12 +878,13 @@ function band(kind,at){if(!O.snd)return;const a=ac();if(!a)return;const t0=at||a
 document.addEventListener('click',()=>ac(),{capture:true});
 const idle=t=>{const p=$('pop');p.className='pop';p.textContent=t||'เลือกให้ครบ แล้วกดเขย่า หรือแตะจาน'};
 let popT=0;function pop(big,small,cls,ms,tease){const p=$('pop');p.className='pop';p.innerHTML=`<b>${big}</b>${small?`<span>${small}</span>`:''}${tease?`<em>${esc(tease)}</em>`:''}`;void p.offsetWidth;p.className='pop show '+(cls||'');}
-function confetti(){const t=$(mode==='cd'?'ct':'table'),cs=['#ffd23f','#ff4d6d','#4dd2ff','#7bd34f','#fff','#ff9f1c'];for(let i=0;i<46;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'%';c.style.background=cs[i%cs.length];c.style.setProperty('--x',(Math.random()*120-60)+'px');c.style.setProperty('--r',(Math.random()*900-450)+'deg');c.style.animationDelay=Math.random()*.4+'s';t.appendChild(c);setTimeout(()=>c.remove(),2400)}}
+function confetti(){const t=$(mode==='kg'?'kt':mode==='cd'?'ct':'table'),cs=['#ffd23f','#ff4d6d','#4dd2ff','#7bd34f','#fff','#ff9f1c'];for(let i=0;i<46;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'%';c.style.background=cs[i%cs.length];c.style.setProperty('--x',(Math.random()*120-60)+'px');c.style.setProperty('--r',(Math.random()*900-450)+'deg');c.style.animationDelay=Math.random()*.4+'s';t.appendChild(c);setTimeout(()=>c.remove(),2400)}}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function nextTurn(){const k=P.findIndex(p=>p.bet==null);turn=k<0?-1:k}
 let mode='';
 function render(){
   if(mode==='on'){renderOn();return}
+  if(mode==='kg'){qRender();return}
   if(mode==='cd'){cdRender();return}
   const by={};P.forEach(p=>{if(p.bet!=null)(by[p.bet]=by[p.bet]||[]).push(p)});
   const dots=b=>(by[b]||[]).map(p=>`<span class="tag" style="--c:${p.c}">${esc(p.n)}</span>`).join('');
@@ -907,7 +986,7 @@ const AV=[
  {n:'เจ้าสัว',e:'สายฮา',v:1,h:()=>`<path d="M12 27L8 4L21 14L32 1L43 14L56 4L52 27Q32 17 12 27Z" fill="#ffc21f" ${LN}/><circle cx="32" cy="14" r="3" fill="#ff2d6f"/><circle cx="19" cy="18" r="2" fill="#17c3b2"/><circle cx="45" cy="18" r="2" fill="#17c3b2"/>`,t:()=>'<path d="M32 38q-5-3-11 2q6 1 11-1q5 2 11 1q-6-5-11-2z" fill="#4a2c17"/>'},
  {n:'ควายดื้อ',e:'สายฮา',v:1,sk:'#b9a3a0',b:()=>mir(`<path d="M15 23Q-6 22 1-1Q7 13 23 14Z" fill="#e9dcc3" ${LN}/><path d="M12 32Q0 28 1 37Q6 41 13 38Z" fill="#6b5458" ${LN}/>`),h:()=>`<path d="M14 26Q18 13 32 13Q46 13 50 26Q42 19 38 25Q35 19 32 26Q29 19 26 25Q22 19 14 26Z" fill="#4a383c" ${LN}/>`,t:()=>'<path d="M28 37a4 4 0 1 0 8 0" fill="none" stroke="#ffc21f" stroke-width="2.400"/>'},
  {n:'ผีขี้เมา',e:'สายฮา',v:1,sk:'#f3f6ff',b:()=>`<path d="M5 62V32Q5 5 32 5Q59 5 59 32V62L52 56L45 62L38 56L32 62L26 56L19 62L12 56Z" fill="#fff" stroke="#8792b8" stroke-width="1.500" stroke-linejoin="round"/>`,h:()=>''}];
-const avOf=p=>{const a=AV[p.av|0];return a&&(!a.v||PRO||K||G)?p.av|0:0};
+const avOf=p=>{const a=AV[p.av|0];return a&&(!a.v||PRO||K||G||Q)?p.av|0:0};
 /* stickers: drawn for this game, wording from what people are saying now and what they said back then */
 const cpt=(t,f,s)=>`<text x="40" y="76" text-anchor="middle" font-size="${s||14}" font-weight="800" fill="${f||'#fff'}" stroke="#2a0642" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
 const SK=[
@@ -1039,7 +1118,7 @@ function roll(){
 }
 document.addEventListener('click',e=>{
   if(mode==='on'){const t=e.target.closest('[data-b]');if(t)betOn(+t.dataset.b);return}
-  if(mode==='cd')return;
+  if(mode==='cd'||mode==='kg')return;
   if(busy||over||covered)return;
   const b=e.target.closest('[data-b]');
   if(b&&P[turn]){P[turn].bet=+b.dataset.b;nextTurn();render();return}
@@ -1047,15 +1126,15 @@ document.addEventListener('click',e=>{
   if(r){turn=+r.dataset.i;render();$('board').scrollIntoView({behavior:'smooth',block:'center'})}
 });
 let GT='เริ่มเล่น',LG=false;
-const lsum=()=>{$('lsum').textContent=(mode==='cd'?'โดนแล้วดื่ม '+fmt(O.cv):'แพ้ดื่ม '+fmt(O.lose)+(PRO?' · วงล้อ '+fmt(O.wheel):''))+' · เสียงพูด'+(O.voice?'เปิด':'ปิด')};
+const lsum=()=>{$('lsum').textContent=(mode==='kg'?(O.kg.u?'นับจอก':'เสียเหรียญ'):mode==='cd'?'โดนแล้วดื่ม '+fmt(O.cv):'แพ้ดื่ม '+fmt(O.lose)+(PRO?' · วงล้อ '+fmt(O.wheel):''))+' · เสียงพูด'+(O.voice?'เปิด':'ปิด')};
 function lobby(){
   $('plist').innerHTML=P.map((p,i)=>`<li><i>${i+1}</i><button type="button" class="avb" data-av="${i}" aria-label="เปลี่ยนตัวการ์ตูนของ ${esc(p.n)}">${face(p.drinks,p.c,avOf(p))}</button><b>${esc(p.n)}</b><button type="button" class="x" data-x="${i}" aria-label="ลบ ${esc(p.n)}">×</button></li>`).join('')||'<li class="none">ยังไม่มีใคร ใส่ชื่อคนแรกได้เลย</li>';lsum();
-  {const q=mode==='cd'?2:1;$('go').disabled=P.length<q;$('go').textContent=P.length<q?(q>1?'ใส่ชื่ออย่างน้อย 2 คน':'ใส่ชื่อก่อน'):GT+(LG?'':' '+P.length+' คน')}
+  {const q=mode==='cd'||mode==='kg'?2:1;$('go').disabled=P.length<q||mode==='kg'&&P.length>QMAX;$('go').textContent=P.length<q?(q>1?'ใส่ชื่ออย่างน้อย 2 คน':'ใส่ชื่อก่อน'):mode==='kg'&&P.length>QMAX?'เล่นได้ไม่เกิน '+QMAX+' คน':GT+(LG?'':' '+P.length+' คน')}
 }
 $('lf').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim().slice(0,16);if(!n)return;
   const used=P.map(p=>p.c);P.push({n,c:COLORS2.find(c=>!used.includes(c))||COLORS2[P.length%COLORS2.length],drinks:0,bet:null,av:P.length%5,st:{lose:0,safe:0,spin:0,wheel:0}});$('nm').value='';$('nm').focus();save();lobby()});
 $('plist').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){P.splice(+x.dataset.x,1);save();lobby()}});
-$('go').onclick=()=>{if(!P.length)return;if(mode==='cd'){if(P.length>1)cgo();return}readyNames(P);if(GT==='เริ่มเล่น')say(['พร้อมหรือยัง']);GT='กลับไปเล่น';$('lobby').style.display='none';nextTurn();render()};
+$('go').onclick=()=>{if(!P.length)return;if(mode==='kg'){if(P.length>1&&P.length<=QMAX)qLocal();return}if(mode==='cd'){if(P.length>1)cgo();return}readyNames(P);if(GT==='เริ่มเล่น')say(['พร้อมหรือยัง']);GT='กลับไปเล่น';$('lobby').style.display='none';nextTurn();render()};
 $('edit').onclick=()=>{LG=true;GT='กลับไปเล่น';$('lobby').style.display='grid';lobby()};
 $('roll').onclick=roll;
 $('faces').onclick=()=>{if(mode==='on'){if(!G.st||!G.st.cf.u)return;toP(Object.keys(G.st.sc))}drawStats();$('stbox').classList.add('show')};
@@ -1098,7 +1177,7 @@ const at=k=>P[((k%P.length)+P.length)%P.length],ci=()=>Math.max(0,P.indexOf(C.cu
 /* with an odd number two seats are equally opposite: take the one further along */
 const has=k=>rs().cm===1||rs().cm===2&&rs().cx.includes(k);
 const rs=()=>K?K.set:{cm:cmE(),cx:O.cx,co:O.co,fl:O.fl,cv:O.cv,c2:O.c2,u:1},PT=()=>!!K&&!K.set.u,um=v=>PT()?num(v)+' แต้ม':fmt(v),hw=()=>PT()?'โดน':'ดื่ม',mine=()=>!K||!!C.cur&&C.cur.id===K.id;
-const effect=r=>r===3||r===6||r===9?'me':r===2&&has('2')?'all':r===11&&has('J')?'prev':r===13&&has('K')?'next':r===12&&has('Q')?'opp':r===rs().co&&has('p')?'pick':'';
+const effect=r=>mode==='kg'?'':r===3||r===6||r===9?'me':r===2&&has('2')?'all':r===11&&has('J')?'prev':r===13&&has('K')?'next':r===12&&has('Q')?'opp':r===rs().co&&has('p')?'pick':'';
 const cwid=()=>$('cprobe').offsetWidth||80,jcap=()=>Math.max(4,Math.min(9,P.length+2)),pct=(x,y)=>({left:x+'%',top:y+'%'});
 function seatXY(i){const n=P.length,a=(i/n*360-90)*Math.PI/180;return[50+40*Math.cos(a),49.5+36*Math.sin(a)]}
 function cdRender(){
@@ -1246,7 +1325,7 @@ function arrow(a,b){
   $('carr').innerHTML=`<path d="${p}${q}" stroke="#fff" stroke-width="13" stroke-linejoin="round"/><path d="${p}${q}" stroke="#ff2d6f" stroke-width="7" stroke-linejoin="round"/>`;
 }
 function cards(){
-  checkPro();mode='cd';LG=false;ac();$('home').hidden=true;$('cg').hidden=false;$('cg').scrollTop=0;$('lobby').classList.add('cd');
+  checkPro();mode='cd';LG=false;ac();$('home').hidden=true;$('cg').hidden=false;$('cg').scrollTop=0;$('lobby').classList.add('cd');$('lobby').classList.remove('kg');
   C.tk++;C.ph='shuf';C.d=[];C.card=null;C.dr=[];C.sv=[];C.say=new Map();C.jar=0;C.lit=false;P.forEach(p=>{p.st.fl=0});C.h=[];C.n=C.lap=C.k=0;C.want=false;C.cur=P[0]||null;$('ccard').innerHTML=$('carr').innerHTML=$('cprep').innerHTML='';
   cidle('ใส่ชื่อคนในวงก่อน');cdRender();GT='สับไพ่เลย';lobby();$('lobby').style.display='grid';
 }
@@ -1515,7 +1594,7 @@ function leave(){
 function home(){
   if(MU){[O.snd,O.voice]=MU;MU=null}
   if(mode==='pa'&&(busy||wState===1&&$('wbox').classList.contains('show')))return;
-  kLeave();leave();mode='';['wbox','tbox','stbox'].forEach(x=>$(x).classList.remove('show'));$('lobby').style.display='none';
+  qLeave();kLeave();leave();mode='';['wbox','tbox','stbox'].forEach(x=>$(x).classList.remove('show'));$('lobby').style.display='none';
   hush()
   if(/^#[A-Z0-9]{4,5}$/i.test(location.hash))try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}
   $('home').hidden=false;$('cg').hidden=true;checkPro();
@@ -1538,17 +1617,17 @@ const syncMute=()=>{$('mute').textContent='เสียง: '+(O.snd||O.voice?'�
 let MU=null;
 $('mute').onclick=()=>{const v=!(O.snd||O.voice);if(!MU)MU=[O.snd,O.voice];O.snd=O.voice=v;syncMute();if(!v)hush()};
 $('m1').onclick=party;$('m2').onclick=online;$('homeb').onclick=home;$('onx').onclick=()=>$('onbox').classList.remove('show');
-$('onnew').onclick=()=>O.og===1?kStart('9'+mkCode(),true):start(mkCode(),0);
-const joinCode=()=>{const c=$('oncode').value.trim().toUpperCase();if(okK(c)){kStart(c);return}if(!/^[A-Z0-9]{4}$/.test(c)){$('onerr').textContent='รหัสห้องไม่ถูก ลองดูใหม่';$('onerr').hidden=false;return}start(c,+(c.match(/^PUB(\d)$/)||[])[1]||0)};
+const mk9=f=>O.og===2?qStart('8'+mkCode(),true):O.og===1?kStart('9'+mkCode(),true):f();$('onnew').onclick=()=>mk9(()=>start(mkCode(),0));
+const joinCode=()=>{const c=$('oncode').value.trim().toUpperCase();if(okQ(c)){qStart(c);return}if(okK(c)){kStart(c);return}if(!/^[A-Z0-9]{4}$/.test(c)){$('onerr').textContent='รหัสห้องไม่ถูก ลองดูใหม่';$('onerr').hidden=false;return}start(c,+(c.match(/^PUB(\d)$/)||[])[1]||0)};
 $('onjoin').onclick=joinCode;
-$('onf').addEventListener('submit',e=>{e.preventDefault();$('oncode').value.trim()&&window.HH_BROKERS?joinCode():O.og===1?kStart('9'+mkCode(),true):start('PUB1',1)});
+$('onf').addEventListener('submit',e=>{e.preventDefault();$('oncode').value.trim()&&window.HH_BROKERS?joinCode():mk9(()=>start('PUB1',1))});
 $('oncode').addEventListener('input',()=>{$('onpub').textContent=$('oncode').value.trim()?'เข้าห้อง '+$('oncode').value.trim().toUpperCase():'เล่นกับใครก็ได้ (เก็บดาว)'});
 $('react').innerHTML=SAY.map((x,i)=>`<button data-r="${i}">${x}</button>`).join('')+'<button id="inv">ชวนเพื่อน</button>';
 $('inv').onclick=invite;
 $('react').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||!G||now()-(G.ra||0)<1000)return;G.ra=now();tx('r',{v:+b.dataset.r});bubble(ME.n,+b.dataset.r)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.host&&G.peers.size){G.st={...G.st,y:true};share();G.host=false}else if(!document.hidden&&G){G.stAt=Math.max(G.stAt,now()-4000);hello()}});
 addEventListener('pagehide',()=>{if(G){if(G.host&&G.st){G.st.y=true;share()}tx('p',{x:1})}});
-setTimeout(()=>{const h=location.hash.slice(1).toUpperCase();if(window.HH_BROKERS&&/^([A-Z0-9]{4}|9[A-Z0-9]{4})$/.test(h)){O.og=h.length===5?1:0;online();$('onbox').classList.add('hc');$('oncode').value=h;$('oncode').dispatchEvent(new Event('input'))}});
+setTimeout(()=>{const h=location.hash.slice(1).toUpperCase();if(window.HH_BROKERS&&/^([A-Z0-9]{4}|[89][A-Z0-9]{4})$/.test(h)){O.og=h.length===5?h[0]==='8'?2:1:0;online();$('onbox').classList.add('hc');$('oncode').value=h;$('oncode').dispatchEvent(new Event('input'))}});
 /* ---------- card game online: everyone draws on their own phone. one page keeps the deck, any other can take over ---------- */
 const KT={lobby:9e8,shuf:2100,play:30000,peek:15000,pick:20000,show:2700,end:9e8},KMAX=12,CC=c=>({r:c%13+1,s:c/13|0}),okK=x=>/^9[A-Z0-9]{4}$/.test(x);
 const KB=[['บอทส้ม',5],['บอทเด้ง',6],['บอทแว้น',8]];
@@ -1723,13 +1802,247 @@ addEventListener('pagehide',()=>{if(K&&!K.solo){if(K.host&&K.st){K.st.y=true;kSh
 /* the online door: which game, how to count, who you are */
 if(O.og===undefined)O.og=1;if(O.u===undefined)O.u=0;if(O.ocm===undefined)O.ocm=1;
 const net=!!window.HH_BROKERS;
-function syncOn(){const cd=O.og===1;$('onbox').classList.toggle('cards',cd);document.querySelectorAll('[data-og]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.og===O.og));document.querySelectorAll('[data-ou]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ou===O.u));document.querySelectorAll('[data-oc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.oc===(PRO?O.ocm:0)));
-  $('onav').innerHTML=face(0,ME.c,myAv(),1);$('onsm').textContent=cd?'ลองเล่นกับบอทก่อน':'ลองเล่นคนเดียว';$('onst').textContent=cd?'จะเล่นกับเพื่อนจริง ต้องเปิดจากเว็บของเรา หน้านี้ต่อกับเครื่องอื่นไม่ได้ ลองกับบอทดูก่อนได้เลย':'หน้านี้ต่อกับเครื่องอื่นยังไม่ได้ ต้องเล่นบนเว็บ ตรงนี้ลองเล่นคนเดียวดูก่อนได้'}
+function syncOn(){const cd=O.og===1;$('onbox').classList.toggle('cards',cd);$('onbox').classList.toggle('kang',O.og===2);document.querySelectorAll('[data-og]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.og===O.og));document.querySelectorAll('[data-ou]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ou===O.u));document.querySelectorAll('[data-oc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.oc===(PRO?O.ocm:0)));
+  $('onav').innerHTML=face(0,ME.c,myAv(),1);$('onsm').textContent=cd||O.og===2?'ลองเล่นกับบอทก่อน':'ลองเล่นคนเดียว';$('onst').textContent=cd||O.og===2?'จะเล่นกับเพื่อนจริง ต้องเปิดจากเว็บของเรา หน้านี้ต่อกับเครื่องอื่นไม่ได้ ลองกับบอทดูก่อนได้เลย':'หน้านี้ต่อกับเครื่องอื่นยังไม่ได้ ต้องเล่นบนเว็บ ตรงนี้ลองเล่นคนเดียวดูก่อนได้'}
 $('onbox').addEventListener('click',e=>{const b=e.target.closest('[data-og],[data-ou],[data-oc]');if(!b)return;const d=b.dataset;if(d.og)O.og=+d.og;if(d.ou)O.u=+d.ou;if(d.oc)O.ocm=+d.oc;saveO();syncOn()});
 $('onav').onclick=()=>{ME.n=nm($('onnm').value)||ME.n;AI=-2;AS=myAv();drawAv();$('avbox').classList.add('show')};
 function kStart(code,mk){const n=nm($('onnm').value);if(!n){$('onerr').textContent='ใส่ชื่อก่อนนะ';$('onerr').hidden=false;$('onnm').focus();return}ME.n=n;saveMe();ac();kGo(code,mk)}
 const saveMe=()=>{try{localStorage.setItem('hhh-me',JSON.stringify(ME))}catch(e){}};
 syncOn();
+/* ---------- ไพ่แคง: lowest hand wins. one set of rules for one phone, online and bots ---------- */
+O.kg=Object.assign({u:1,b:10,dr:1,st:1,fl:1,fi:0},O.kg||{});
+const QMAX=10,Q0=500,QT={lobby:9e8,deal:2300,turn:25000,throw:30000,last:3800,end:9e8},okQ=x=>/^8[A-Z0-9]{4}$/.test(x),qr=c=>c%13+1,qp=c=>Math.min(10,qr(c)),qsum=h=>h.reduce((a,c)=>a+qp(c),0),qGate=2300;
+const cleanKg=c=>({u:c&&c.u?1:0,b:c&&[10,20,50].includes(c.b)?c.b:10,dr:c&&c.dr?1:0,st:c&&c.st?1:0,fl:c&&c.fl?1:0,fi:c&&c.fi?1:0});
+const qrand=n=>{const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]%n},qmix=a=>{for(let i=a.length-1;i>0;i--){const j=qrand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---- rules: s is plain data, every change goes through here ---- */
+const qnew=(set,h)=>({t:1,v:0,ev:0,h,o:h,ph:'lobby',pl:{},ord:[],hd:{},dk:[],pile:[],tops:[],lt:{},cur:'',dir:1,g:0,tn:0,drew:-1,set:cleanKg(set),sn:null,res:null,fx:null,one:0});
+const qnext=(s,id)=>{const n=s.ord.length;return s.ord[(s.ord.indexOf(id)+s.dir+n)%n]};
+const qfx=(s,o)=>{s.fx={...o,q:(s.fx?s.fx.q:0)+1}};
+/* what this person may slide on: online only the newest discard, on one phone everything thrown since their last turn */
+const qflow=(s,id)=>!s.set.fl||!['turn','throw','last'].includes(s.ph)||!s.hd[id]||s.ph==='throw'&&id===s.cur?[]:(s.one?(id===s.cur?s.tops.filter(x=>x.n>(s.lt[id]===undefined?-1:s.lt[id])):[]):s.tops.slice(-1)).filter(x=>x.p!==id&&s.hd[id].some(c=>qr(c)===x.r)).reverse();
+const qcan=(s,id)=>s.ph==='turn'&&id===s.cur&&(s.set.fi||s.tn>=s.ord.length);
+function qpay(s,from,to,v,co){const a=s.pl[from],x=Math.min(v,a.m);if(!to.length||x<=0)return 0;const e=Math.floor(x/to.length);if(!e)return 0;to.forEach(k=>{s.pl[k].m+=e;co[k]=(co[k]||0)+e});a.m-=e*to.length;co[from]=(co[from]||0)-e*to.length;return e*to.length}
+function qdeal(s){
+  if(s.sn){s.set=s.sn;s.sn=null}
+  s.g++;s.dir=s.set.dr&&s.g%2===0?-1:1;if(s.set.st&&s.g>1&&s.ord.length>2){const w=s.ord.join();for(let i=0;i<6&&s.ord.join()===w;i++)qmix(s.ord)}
+  s.ord.forEach(k=>{const p=s.pl[k];if(p.m<=0)p.m=Q0});
+  const d=[];for(let i=0;i<(s.ord.length>5?104:52);i++)d.push(i);qmix(d);s.hd={};s.ord.forEach(k=>s.hd[k]=d.splice(0,5));s.dk=d;s.pile=[];s.tops=[];s.lt={};s.tn=0;s.drew=-1;s.res=null;s.cur=s.ord[qrand(s.ord.length)];qfx(s,{e:'deal'});s.ph='deal'}
+function qend(s,why,who){
+  const pts={},co={};s.ord.forEach(k=>pts[k]=qsum(s.hd[k]));const u=s.set.u,B=s.set.b,oth=s.ord.filter(k=>k!==who),lo=Math.min(...s.ord.map(k=>pts[k]));let ok=1,win=[],lose=[],v=.5;
+  if(why==='kang'){const m=Math.min(...oth.map(k=>pts[k]));if(pts[who]<m){win=[who];lose=oth}else{ok=0;v=1;lose=[who];win=oth.filter(k=>pts[k]===m)}}
+  else if(why==='empty'){win=[who];lose=oth}
+  else{win=s.ord.filter(k=>pts[k]===lo);lose=s.ord.filter(k=>pts[k]!==lo)}
+  lose.forEach(k=>{if(u)s.pl[k].d+=v;else qpay(s,k,win,ok?B:B*2,co)});win.forEach(k=>s.pl[k].w++);if(why==='kang'&&!ok)s.pl[who].kf++;
+  s.ord.forEach(k=>{if(s.pl[k].m<=0)s.pl[k].bk++});
+  s.res={why,who:who||'',ok,pts,win,lose,v:u?v:(ok?B:B*2),co};s.ph='end';qfx(s,{e:'end',by:who||''})}
+function qdo(s,id,a,v){
+  if(a==='draw'){if(s.ph!=='turn'||id!==s.cur||!s.dk.length)return false;const c=s.dk.pop();s.hd[id].push(c);s.drew=c;s.ph='throw';qfx(s,{e:'draw',by:id});return true}
+  if(a==='kang'){if(!qcan(s,id))return false;qend(s,'kang',id);return true}
+  if(a==='throw'){const h=s.hd[id];if(s.ph!=='throw'||id!==s.cur||!Array.isArray(v)||!v.length||v.length>8||new Set(v).size!==v.length||!v.every(c=>h.includes(c)&&qr(c)===qr(v[0])))return false;
+    s.hd[id]=h.filter(c=>!v.includes(c));s.pile.push({p:id,c:v.slice(),f:0});s.pile=s.pile.slice(-9);s.tops.push({p:id,r:qr(v[0]),n:s.tn});s.tops=s.tops.slice(-s.ord.length);s.lt[id]=s.tn;s.tn++;s.drew=-1;qfx(s,{e:'throw',by:id,r:qr(v[0]),n:v.length});
+    if(!s.hd[id].length){qend(s,'empty',id);return true}
+    s.cur=qnext(s,id);if(s.dk.length)s.ph='turn';else if(s.one)qend(s,'deck');else s.ph='last';return true}
+  if(a==='flow'){const x=qflow(s,id).find(x=>x.r===v);if(!x)return false;const c=s.hd[id].filter(c=>qr(c)===v),co={};s.hd[id]=s.hd[id].filter(c=>qr(c)!==v);s.pile.push({p:id,c,f:1});s.pile=s.pile.slice(-9);
+    s.pl[x.p].fl++;let y=.5;if(s.set.u)s.pl[x.p].d+=.5;else y=qpay(s,x.p,[id],s.set.b,co);qfx(s,{e:'flow',by:id,to:x.p,r:v,n:c.length,v:y});if(!s.hd[id].length)qend(s,'empty',id);return true}
+  return false}
+/* bots, and people whose phone went away: throw the heaviest cards, slide when possible */
+const qbest=h=>{const g={};h.forEach(c=>(g[qr(c)]=g[qr(c)]||[]).push(c));return Object.values(g).sort((a,b)=>qsum(b)-qsum(a)||a.length-b.length)[0]};
+/* ---- a table: Q.one = one phone, otherwise a room ---- */
+let qlinks=[],qtick=0;
+const qme=()=>Q?(Q.one?(Q.open?Q.st.cur:''):Q.id):'',qmine=()=>Q&&Q.st&&(Q.one?Q.open:Q.st.cur===Q.id),qn=k=>Q.st.pl[k]?Q.st.pl[k].n:'',qob=k=>{let p=Q.obj.get(k);const v=Q.st.pl[k]||{n:'',c:'#fff',a:0,d:0};if(!p)Q.obj.set(k,p={id:k});p.n=v.n;p.c=v.c;p.av=v.a;p.drinks=v.d;return p};
+const QC='<i class="qc" aria-hidden="true"></i>',qu=()=>Q&&Q.st?Q.st.set.u:O.kg.u,qv=v=>qu()?fmt(v):v+' เหรียญ',WQ=t=>({n:t}),QN9={10:'สิบ',20:'ยี่สิบ',30:'สามสิบ',40:'สี่สิบ',50:'ห้าสิบ',100:'หนึ่งร้อย'};
+const qamt=v=>qu()?['ดื่ม',amt(v)]:QN9[v]?[WQ('เสีย '+QN9[v]+' เหรียญ')]:[WQ('เสียเหรียญ')];
+const qpl=(o,x)=>({n:x.n,c:x.c,a:x.a|0,d:0,m:Q0,w:0,kf:0,fl:0,bk:0,b:0,...o,...x});
+const qcopy=()=>JSON.parse(JSON.stringify(Q.st));
+/* ---- one phone ---- */
+function kang(){
+  mode='kg';ac();checkPro();$('home').hidden=true;$('kg').hidden=false;$('lobby').classList.remove('cd');$('lobby').classList.add('kg');P.forEach(p=>{p.st=p.st||{}});
+  Q={one:1,open:false,st:qnew(O.kg,''),obj:new Map(),sel:[],P0:null,fxq:0,until:0};Q.st.one=1;$('plist').after($('ks9'));qSet();GT='แจกไพ่';LG=false;qHead();qRender();lobby();$('lobby').style.display='grid'}
+function qLocal(){
+  $('lobby').style.display='none';readyNames(P);qwarm();const s=Q.st,live=!['lobby','end'].includes(s.ph),ids=P.map(p=>p.kid||(p.kid=uid()));
+  P.forEach(p=>{s.pl[p.kid]=qpl(s.pl[p.kid],{n:p.n,c:p.c,a:p.av|0,d:p.drinks,m:p.st.co===undefined?Q0:p.st.co})});
+  const same=live&&s.ord.length===ids.length&&s.ord.every(k=>ids.includes(k));s.sn=cleanKg(O.kg);if(!live){s.set=s.sn;s.sn=null}
+  if(same||s.ph==='end'&&s.ord.every(k=>ids.includes(k))){qRender();return}
+  s.ord=s.ord.filter(k=>ids.includes(k)).concat(ids.filter(k=>!s.ord.includes(k)));qdeal(s);qShow()}
+function qSaveP(){if(!Q.one)return;P.forEach(p=>{const v=p.kid&&Q.st.pl[p.kid];if(v){p.drinks=v.d;p.st.co=v.m}});save()}
+/* ---- room ---- */
+const qAlive=()=>{const t=now();for(const [k,p] of Q.peers)if(t-p.at>10000)Q.peers.delete(k);const l=[[Q.id,{n:ME.n,c:ME.c,a:myAv()}],...Q.peers];if(Q.st)for(const [k,p] of Object.entries(Q.st.pl))if(p.b)l.push([k,p]);return l};
+function qtx(kind,o){if(!Q||Q.one)return;o.i=Q.id;o.q=Q.id+(++Q.q);const b=JSON.stringify(o);qlinks.forEach(l=>{if(l.connected)l.publish(BASE+Q.code+'/'+kind,b)})}
+const qHello=()=>qtx('p',{n:ME.n,c:ME.c,a:myAv(),z:Q.st?0:1});
+function qShare(){if(Q&&!Q.one&&Q.host&&Q.st){Q.sent=Q.stAt=now();qtx('s',{...Q.st,left:Math.max(0,Math.min(4e4,Math.round(Q.until-now())))})}}
+function qrx(topic,buf){
+  if(!Q||Q.one||!topic.startsWith(BASE+Q.code+'/'))return;let m;try{m=JSON.parse(String(buf))}catch(e){return}
+  if(!m||!okId(m.i)||m.i===Q.id||typeof m.q!=='string'||Q.seen.has(m.q))return;Q.seen.add(m.q);if(Q.seen.size>800)Q.seen=new Set([...Q.seen].slice(-300));
+  const kind=topic.slice(-1),s=Q.st;
+  if(kind==='p'){if(m.x){Q.peers.delete(m.i);qRender();return}
+    if(m.z&&s&&!Q.host&&m.i===s.h&&!s.y)s.y=true;
+    const fresh=!Q.peers.has(m.i);if(fresh&&Q.peers.size>=30)return;Q.peers.set(m.i,{n:nm(m.n)||'ไม่มีชื่อ',c:hex(m.c),a:int(m.a,0,AV.length-1)?m.a:0,at:now()});if(fresh){qHello();if(Q.host)qShare()}}
+  else if(kind==='s'){const n=qClean(m);if(!n)return;if(s&&(n.t<s.t||n.t===s.t&&(n.h===s.h?n.v<s.v:n.v<s.v||n.v===s.v&&n.h>s.h)))return;Q.host=false;Q.stAt=now();Q.until=now()+Math.min(4e4,Math.max(0,+m.left||0));Q.st=n;qShow()}
+  else if(kind==='a'){if(Q.host&&s&&m.e===s.ev)qHost(m.i,String(m.a),m.v)}
+  else if(kind==='c'){if(Q.host&&s&&m.i===s.o)qRule(m.cf)}
+}
+function qClean(m){
+  if(!int(m.t,1,1e6)||!int(m.v,0,1e9)||!int(m.ev,0,1e9)||!okId(m.h)||m.h!==m.i||!QT[m.ph]||!int(m.g,0,1e6)||!int(m.tn,0,1e6))return null;
+  const nb=x=>int(x,-1e7,1e7)?x:0,cards=(a,l)=>Array.isArray(a)&&a.length<=l&&a.every((x,i)=>int(x,0,103)&&a.indexOf(x)===i)?a.slice():null,pl={};
+  for(const [k,p] of Object.entries(m.pl||{}).slice(0,40))if(okId(k)&&p)pl[k]={n:nm(p.n)||'ไม่มีชื่อ',c:hex(p.c),a:int(p.a,0,AV.length-1)?p.a:0,d:half(p.d,1e4)?p.d:0,m:Math.max(0,nb(p.m)),w:nb(p.w),kf:nb(p.kf),fl:nb(p.fl),bk:nb(p.bk),b:p.b?1:0};
+  const ids=(a,l)=>(Array.isArray(a)?a:[]).filter((x,i,q)=>pl[x]&&q.indexOf(x)===i).slice(0,l),ord=ids(m.ord,QMAX),hd={},busy=m.ph!=='lobby',dk=cards(m.dk,104);if(!dk)return null;
+  if(busy){if(ord.length<2||!ord.includes(m.cur))return null;for(const k of ord){const h=cards((m.hd||{})[k],8);if(!h)return null;hd[k]=h}}
+  const pile=(Array.isArray(m.pile)?m.pile:[]).slice(-9).filter(x=>x&&pl[x.p]&&cards(x.c,8)&&x.c.length).map(x=>({p:x.p,c:cards(x.c,8),f:x.f?1:0})),tops=(Array.isArray(m.tops)?m.tops:[]).slice(-QMAX).filter(x=>x&&pl[x.p]&&int(x.r,1,13)&&int(x.n,0,1e6)).map(x=>({p:x.p,r:x.r,n:x.n}));
+  let res=null;if(m.ph==='end'){const r=m.res;if(!r||!['kang','empty','deck'].includes(r.why)||r.why!=='deck'&&!ord.includes(r.who))return null;const co={},pts={};ord.forEach(k=>{pts[k]=qsum(hd[k]);co[k]=nb((r.co||{})[k])});res={why:r.why,who:pl[r.who]?r.who:'',ok:r.ok?1:0,pts,win:ids(r.win,QMAX),lose:ids(r.lose,QMAX),v:[.5,1,10,20,40,50,100].includes(r.v)?r.v:0,co}}
+  const f=m.fx,fx=f&&['deal','draw','throw','flow','end'].includes(f.e)&&int(f.q,0,1e9)?{e:f.e,q:f.q,by:pl[f.by]?f.by:'',to:pl[f.to]?f.to:'',r:int(f.r,1,13)?f.r:1,n:int(f.n,0,8)?f.n:0,v:typeof f.v==='number'&&f.v>=0&&f.v<=100?f.v:0}:null;if(fx&&fx.e==='flow'&&(!fx.by||!fx.to))return null;
+  return{t:m.t,v:m.v,ev:m.ev,h:m.h,o:okId(m.o)?m.o:m.h,y:!!m.y,ph:m.ph,pl,ord,hd,dk,pile,tops,lt:{},cur:pl[m.cur]?m.cur:'',dir:m.dir===-1?-1:1,g:m.g,tn:m.tn,drew:int(m.drew,0,103)?m.drew:-1,set:cleanKg(m.set),sn:m.sn?cleanKg(m.sn):null,res,fx,one:0}}
+function qPut(s,ms){s.v++;s.ev++;s.y=false;Q.until=now()+(ms||QT[s.ph]);Q.at=now();Q.st=s;qShow();qShare()}
+function qClaim(){const o=Q.st;Q.host=true;if(!o){const s=qnew(Q.set,Q.id);if(Q.solo)qBots(s,3);qSeat(s);qPut(s);return}const s=qcopy();s.t++;s.h=Q.id;s.y=false;Q.st=s;if(Q.until<now())Q.until=now()+1500;Q.at=now();qShare();qRender()}
+function qBots(s,n){[['บอทส้ม',5],['บอทเด้ง',6],['บอทแว้น',8]].slice(0,n).forEach(([m,a],i)=>{s.pl['bot00000'+i]=qpl(s.pl['bot00000'+i],{n:m,c:COLORS2[(i*2+1)%COLORS2.length],a,b:1})})}
+/* seats change only between deals */
+function qSeat(s){const al=new Map(qAlive());for(const k of Object.keys(s.pl))if(s.pl[k].b)al.set(k,s.pl[k]);s.ord=s.ord.filter(k=>al.has(k));for(const [k,p] of al){if(!s.ord.includes(k)&&s.ord.length<QMAX)s.ord.push(k);s.pl[k]=qpl(s.pl[k],{n:p.n,c:p.c,a:p.a|0})}
+  for(const k of Object.keys(s.pl))if(!al.has(k)&&Object.keys(s.pl).length>30)delete s.pl[k]}
+function qRule(cf){const s=qcopy();if(['lobby'].includes(s.ph)){s.set=cleanKg(cf);s.sn=null}else s.sn=cleanKg(cf);s.v++;Q.st=s;qRender();qShare()}
+function qHost(id,a,v){
+  const s=qcopy(),t=now();
+  if(a==='go'){if(!['lobby','end'].includes(s.ph))return;qSeat(s);if(s.ord.length<2){s.ph='lobby';return qPut(s)}qdeal(s);return qPut(s)}
+  if(a==='bots'){if(s.ph!=='lobby')return;if(Object.values(s.pl).some(p=>p.b)){for(const k of Object.keys(s.pl))if(s.pl[k].b){delete s.pl[k];s.ord=s.ord.filter(x=>x!==k)}}else qBots(s,3);qSeat(s);return qPut(s)}
+  if((a==='draw'||a==='kang')&&s.tn&&s.set.fl&&t-(Q.at||0)<qGate)return; /* a moment for the others to slide */
+  const left=Q.until-t,at=Q.at;if(!qdo(s,id,a,v))return;
+  /* a slide does not give anyone extra time */
+  if(a==='flow'&&s.ph!=='end'){qPut(s,Math.max(1500,left));if(s.ph==='throw'||s.ph==='turn')Q.at=Math.max(at,now()-qGate+900);return}
+  qPut(s)}
+function qAuto(){
+  const s=Q.st,t=now(),el=t-(Q.at||0),al=new Set(qAlive().map(x=>x[0])),away=k=>s.pl[k].b||!al.has(k);
+  if(['turn','throw','last'].includes(s.ph)){const f=s.ord.filter(k=>away(k)&&qflow(s,k).length);if(f.length&&el>1000&&Q.fk!==s.ev){Q.fk=s.ev;if(Math.random()<.85)return qHost(f[0],'flow',qflow(s,f[0])[0].r)}}
+  if(!['turn','throw'].includes(s.ph)||!away(s.cur))return;const h=s.hd[s.cur],b=s.pl[s.cur].b;
+  if(s.ph==='turn'&&el>(s.tn&&s.set.fl?qGate+300:1300)){const p=qsum(h);if(b&&qcan(s,s.cur)&&(p<=6||p<=10&&Math.random()<.4))return qHost(s.cur,'kang');return qHost(s.cur,'draw')}
+  if(s.ph==='throw'&&el>1300)qHost(s.cur,'throw',qbest(h))}
+function qOver(){const s=qcopy();
+  if(s.ph==='deal'){s.ph='turn';return qPut(s)}
+  if(s.ph==='turn')return qHost(s.cur,'draw');
+  if(s.ph==='throw')return qHost(s.cur,'throw',qbest(s.hd[s.cur]));
+  if(s.ph==='last'){qend(s,'deck');return qPut(s)}}
+function qTick(){
+  if(!Q||Q.one)return;const t=now(),s=Q.st,al=qAlive(),ids=al.map(x=>x[0]).filter(k=>!(s&&s.pl[k]&&s.pl[k].b)).sort();
+  if(t-Q.hb>3000){Q.hb=t;qHello()}
+  if(Q.host){if(t-Q.sent>2000)qShare();if(t>=Q.until)return qOver();
+    if(['lobby','end'].includes(s.ph)&&s.ph==='lobby'&&(s.ord.some(k=>!al.some(x=>x[0]===k))||s.ord.length<QMAX&&al.some(x=>!s.ord.includes(x[0]))||al.some(([k,p])=>s.pl[k]&&(s.pl[k].n!==p.n||s.pl[k].a!==(p.a|0))))){const x=qcopy();qSeat(x);return qPut(x)}
+    qAuto();if(!Q)return}
+  else if(!document.hidden&&(Q.solo||qlinks.some(l=>l.connected))){
+    if(!s){if(Q.solo||t-Q.on>(Q.mk?600:4000+Math.max(0,ids.indexOf(Q.id))*1200))qClaim()}
+    else{const q=ids.filter(x=>!s.y||x!==s.h),r=Math.max(0,q.indexOf(Q.id));if(t-Q.stAt>(s.y?300:7000)+r*2500)qClaim()}}
+  if(Q.pend){const p=Q.pend,x=Q.st;if(!x||x.ph!==p.ph||x.cur!==p.c||x.g!==p.g||t-p.on>9000){Q.pend=null;qRender()}else if(t-p.at>450){p.at=t;if(Q.host)qHost(Q.id,p.a,p.v);else qtx('a',{a:p.a,v:p.v,e:x.ev})}}
+  if(Q)qDock()}
+function qAct(a,v){
+  const s=Q.st;if(!s)return;
+  if(Q.one){if(a==='go'){qdeal(s);Q.open=false}else if(!qdo(s,s.cur,a,v))return;if(a==='throw')Q.open=false;s.v++;qSaveP();qShow();return}
+  if(Q.pend)return;if(a==='flow'){if(Q.host)qHost(Q.id,a,v);else qtx('a',{a,v,e:s.ev});return}
+  Q.pend={a,v,ph:s.ph,c:s.cur,g:s.g,at:now(),on:now()};if(Q.host)qHost(Q.id,a,v);else qtx('a',{a,v,e:s.ev});if(Q)qRender()}
+/* ---- showing it ---- */
+const QPH=['แคง','ไหล','โดนไหล','แคงผ่าน','แคงไม่ผ่าน','หมดมือ','ไพ่หมดกอง','แต้มน้อยสุด'],qwarm=()=>readyNames([...QPH.map(WQ),...(qu()?[]:[WQ('เสีย '+QN9[O.kg.b]+' เหรียญ')])]);
+/* seats sit on an arc from left to right. in a room you are the hand at the bottom and the next clockwise is on your left */
+function qRing(){const s=Q.st;if(Q.one||!s.ord.includes(Q.id))return s.ord.slice();const i=s.ord.indexOf(Q.id);return s.ord.slice(i+1).concat(s.ord.slice(0,i))}
+const qxy=(i,n)=>{const a=n===1?Math.PI/2:Math.PI*(.02+.96*i/(n-1));return[50-(n>6?42:39)*Math.cos(a),(n>2?63:58)-46*Math.sin(a)]};
+const qcard=(c,cls,at)=>`<span class="qk ${cls||''}" ${at||''}>${cface(CC(c%52))}</span>`;
+function qpos(k){const r=qRing(),i=r.indexOf(k);return i<0?[50,108]:qxy(i,r.length)}
+function qShow(){
+  const s=Q.st;if(!s)return;const f=s.fx,neu=f&&f.q!==Q.fxq&&s.ph!=='lobby',late=neu&&Q.fxq&&f.q-Q.fxq>2;if(f)Q.fxq=f.q;
+  if(!Q.one)P=s.ord.map(qob);
+  if(Q.phk!==s.g+s.ph+s.cur){Q.phk=s.g+s.ph+s.cur;Q.sel=[];Q.sure=0;if(!Q.one&&s.cur===Q.id&&s.ph==='turn'){ting();buzz([60,50,60])}}
+  if(neu&&f.e==='deal'){Q.rv=0;$('tbox').classList.remove('show');readyNames(s.ord.map(qob));qwarm()}
+  if(s.ph==='end'&&neu){Q.rv=0;const g=Q,w=s.g;qRender();setTimeout(()=>{if(Q===g&&g.st.g===w&&g.st.ph==='end'){g.rv=1;qRender();qResult()}},s.res.why==='deck'?900:1500)}
+  else{if(s.ph==='end'&&!Q.rv&&!neu&&!Q.fxs)Q.rv=1;qRender()}
+  Q.fxs=1;if(neu)qAnim(f,late)}
+function qfly(html,a,b,ms,delay,cls){const T=$('kt'),d=document.createElement('div');d.className='qfly '+(cls||'');d.innerHTML=html;d.style.left=a[0]+'%';d.style.top=a[1]+'%';T.append(d);if(!d.animate||calm()){d.remove();return}const x=(b[0]-a[0])*T.clientWidth/100,y=(b[1]-a[1])*T.clientHeight/100;d.animate([{transform:'translate(-50%,-50%) scale(.6) rotate(-20deg)',opacity:.4},{opacity:1,offset:.2},{transform:`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(1) rotate(8deg)`,opacity:1}],{duration:ms||380,delay:delay||0,easing:'cubic-bezier(.3,.7,.3,1)',fill:'both'}).onfinish=()=>d.remove()}
+function qtoast(b,t,cls){const e=$('kpop');e.className='';void e.offsetWidth;e.innerHTML=`<b>${b}</b>${t?`<span>${t}</span>`:''}`;e.className='go '+(cls||'')}
+function qAnim(f,late){
+  const s=Q.st,DK=[36,66],PL=[62,66],bk='<span class="qk bk"></span>';
+  if(f.e==='deal'){s.ord.forEach((k,i)=>{for(let j=0;j<5;j++)qfly(bk,DK,qpos(k),300,(j*s.ord.length+i)*45);});for(let i=0;i<Math.min(20,s.ord.length*5);i++)flick(i*.045,.4);
+    qtoast('ตาที่ '+s.g,(s.dir>0?'วนจากซ้ายไปขวา':'กลับทาง! วนจากขวาไปซ้าย')+(s.set.st&&s.g>1&&s.ord.length>2?' · สลับที่นั่งแล้ว':''),'info')}
+  if(f.e==='draw'){qfly(bk,DK,qpos(f.by),300);flick(0,.6)}
+  if(f.e==='throw'){flick(0,.9);const l=s.pile.filter(x=>x.p===f.by).pop();if(l&&!late)qfly(l.c.map(c=>qcard(c)).join(''),qpos(f.by),PL,300,0,'gp')}
+  if(f.e==='flow'){thud();buzz(f.to===Q.id?[120,50,120]:[50]);const v=Q.st.pl[f.to];if(!late)qfly(`<span class="qk bk"></span>`,qpos(f.by),PL,260);
+    qtoast('ไหล '+RK[f.r]+'!',`<b>${esc(qn(f.by))}</b> ไหลใส่ <b>${esc(qn(f.to))}</b> · ${qu()?'ดื่ม ':'เสีย '}${qv(f.v)}`,'hit');Q.bad={k:f.to,t:now()};qRender();setTimeout(()=>{if(Q&&Q.bad&&now()-Q.bad.t>2200){Q.bad=null;qRender()}},2400);
+    if(s.ph!=='end')say([qob(f.to),WQ('โดนไหล'),...qamt(f.v)],'lose')}
+  if(f.e==='end'){const r=s.res;if(r.why==='kang'){thud();qtoast('แคง!!',esc(qn(r.who))+' ขอเปิดไพ่ทั้งวง','kang');say([qob(r.who),WQ('แคง')]);buzz([80,40,80,40,160])}else if(r.why==='empty'){qtoast('หมดมือ!',esc(qn(r.who))+' ทิ้งไพ่หมดก่อนใคร','kang');say([qob(r.who),WQ('หมดมือ')])}else{qtoast('ไพ่หมดกอง','เปิดไพ่วัดแต้มกันเลย','info');say([WQ('ไพ่หมดกอง')])}}
+}
+function qResult(){
+  const s=Q.st,r=s.res,L=r.lose.map(qob),W=r.win.map(qob),me=Q.one?'':Q.id;if(r.why==='kang'&&!r.ok){thud();$('kt').classList.remove('shake');void $('kt').offsetWidth;$('kt').classList.add('shake')}else confetti();
+  if(me&&r.lose.includes(me))buzz([120,60,120]);const paid=!qu()&&!Object.values(r.co).some(x=>x<0),joke=line(r.why==='kang'&&!r.ok?'one':L.length>1?'many':'one');
+  const d=L.length&&!paid?[...L.slice(0,9),...qamt(r.v)]:[];
+  say(r.why==='kang'?(r.ok?[qob(r.who),WQ('แคงผ่าน'),null,...d]:[qob(r.who),WQ('แคงไม่ผ่าน'),...(paid?[]:qamt(r.v)),...(joke?[null,joke]:[])]):[...W.slice(0,3),WQ('แต้มน้อยสุด'),null,...d],r.ok?'win':'lose')}
+function qRender(){
+  if(!Q||!Q.st||mode!=='kg')return;const s=Q.st,u=s.set.u,ring=qRing(),n=ring.length,open=s.ph==='end'&&Q.rv,me=qme(),busy=!['lobby','end'].includes(s.ph);
+  $('kt').style.setProperty('--fs',Math.round(Math.max(36,Math.min($('kt').clientWidth*.17,$('kt').clientHeight*.17,86)*Math.min(1,6.5/Math.max(1,n))))+'px');
+  $('kseats').innerHTML=ring.map((k,i)=>{const p=s.pl[k],[x,y]=qxy(i,n),h=s.hd[k]||[],bad=Q.bad&&Q.bad.k===k;return `<div class="qs${busy&&k===s.cur?' now':''}${bad?' bad':''}${n>6?' mn':''}" style="left:${x}%;top:${y}%;--c:${p.c}"><span class="fw">${face(u?p.d:0,p.c,avOf(qob(k)))}${busy||s.ph==='end'&&!open?`<i>${h.length}</i>`:''}</span><b>${esc(p.n)}</b><em>${u?num(p.d)+' จอก':QC+p.m}</em>${p.bk&&!u?`<u>ล้มละลาย ${p.bk}</u>`:''}</div>`}).join('');
+  $('kdir').style.display=s.ph==='lobby'||n<2?'none':'';$('kdir').classList.toggle('rev',s.dir<0);$('kdir').lastElementChild.textContent=s.dir>0?'ซ้าย ไป ขวา':'ขวา ไป ซ้าย';
+  $('kdeck').hidden=s.ph==='lobby'||open;$('kdeck').innerHTML=s.dk.length?`<span class="qk bk"></span><b>${s.dk.length}</b>`:'<span class="qk slot"></span><b>หมด</b>';$('kdeck').classList.toggle('ready',!!qmine()&&s.ph==='turn');
+  $('kpile').hidden=s.ph==='lobby'||open;$('kpile').innerHTML=s.pile.slice(-3).map((x,i,a)=>`<div class="qg${i===a.length-1?' top':''}" style="--z:${i-a.length+1}">${x.c.map(c=>qcard(c)).join('')}${i===a.length-1?`<small>${x.f?'ไหลโดย ':''}${esc(qn(x.p))}</small>`:''}</div>`).join('')||'<span class="qk slot"></span>';
+  qHand();qEnd(open);qDock()}
+function qHand(){
+  const s=Q.st,k=qme(),e=$('khand'),cov=Q.one&&!Q.open&&['turn','deal'].includes(s.ph);e.classList.toggle('cov',!!cov);
+  if(s.ph==='end'&&Q.rv||s.ph==='lobby'){e.innerHTML='';e.hidden=true;return}e.hidden=false;
+  if(cov){const p=s.pl[s.cur];e.innerHTML=`<div class="qcv">${face(s.set.u?p.d:0,p.c,avOf(qob(s.cur)))}<p>ส่งเครื่องให้ <b>${esc(p.n)}</b><small>คนอื่นห้ามแอบดูนะ</small></p></div>`;return}
+  if(!k||!s.hd[k]){e.innerHTML=Q.one?'':'<p class="qw">ดูไปก่อนนะ ตาหน้าได้เล่นแน่นอน</p>';return}
+  const h=s.hd[k].slice().sort((a,b)=>(a===s.drew)-(b===s.drew)||qr(a)-qr(b)||a-b),p=s.pl[k],fl=qflow(s,k),n=h.length;
+  e.innerHTML=`<div class="qi"><span>${face(s.set.u?p.d:0,p.c,avOf(qob(k)))}</span><b>${esc(p.n)}</b><em>${s.set.u?num(p.d)+' จอก':QC+p.m}</em><strong>แต้มในมือ <b>${qsum(h)}</b></strong></div><div class="qh" style="--n:${n}">${h.map((c,i)=>`<button type="button" class="qk${Q.sel.includes(c)?' sel':''}${c===s.drew?' new':''}${fl.some(x=>x.r===qr(c))?' fl':''}" data-c="${c}" style="--i:${i}" aria-label="${RK[qr(c)]}" aria-pressed="${Q.sel.includes(c)}">${cface(CC(c%52))}</button>`).join('')}</div>`}
+function qEnd(open){
+  const e=$('kend');e.hidden=!open;$('kg').classList.toggle('end',!!open);if(!open)return;const s=Q.st,r=s.res,u=s.set.u,l=s.ord.slice().sort((a,b)=>(r.win.includes(b)-r.win.includes(a))||r.pts[a]-r.pts[b]),w=esc(r.win.map(qn).join(' · '));
+  const h=r.why==='kang'?(r.ok?['แคงผ่าน!',`<b>${esc(qn(r.who))}</b> แต้มน้อยสุด ไม่ต้อง${u?'ดื่ม':'เสีย'}`]:['แคงไม่ผ่าน!',`<b>${esc(qn(r.who))}</b> แต้มไม่น้อยที่สุด ${u?'ดื่มหมดจอก':'เสีย '+r.v+' เหรียญ'}`]):r.why==='empty'?['หมดมือ!',`<b>${w}</b> ทิ้งไพ่หมดก่อน ชนะเลย`]:['ไพ่หมดกอง',r.lose.length?`<b>${w}</b> แต้มน้อยสุด รอดไป`:'แต้มเท่ากันหมด ไม่มีใครโดน'];
+  e.className=r.ok?'':'fail';e.innerHTML=`<h3>${h[0]}</h3><p>${h[1]}</p><div class="qr">${l.map((k,i)=>{const p=s.pl[k],lo=r.lose.includes(k),d=r.co[k]||0;return `<div class="${lo?'b':r.win.includes(k)?'g':''}" style="animation-delay:${i*.09}s"><span class="pf">${face(u?p.d:0,p.c,avOf(qob(k)))}</span><span class="nn"><b>${k===Q.id?'คุณ':esc(p.n)}</b><span class="mc">${s.hd[k].slice().sort((a,b)=>qr(a)-qr(b)).map(c=>`<i class="${red((c%52)/13|0)?'r':''}">${RK[qr(c)]}</i>`).join('')||'<i>หมดมือ</i>'}</span></span><strong>${r.pts[k]}<small>แต้ม</small></strong><em>${u?(lo?'ดื่ม '+fmt(r.v):'รอด'):d>0?'+'+d:d<0?d:'0'}</em></div>`}).join('')}</div>`}
+function qDock(){
+  if(!Q)return;const s=Q.st,b1=$('kb1'),b2=$('kb2'),fb=$('kfl');let h='',a='',d1=true,k='',d2=true,cls='';const conn=Q.one||Q.solo||qlinks.some(l=>l.connected),left=Q.one||!s?99:Math.ceil((Q.until-now())/1000),mine=qmine(),w=s&&s.cur?esc(qn(s.cur)):'',nset=s?s.ord.length:0;
+  if(!conn){h=Q.was?'หลุด กำลังต่อใหม่…':'กำลังเชื่อมต่อ…';a='รอแป๊บนึง'}
+  else if(!s){h='กำลังเข้าห้อง…';a='รอแป๊บนึง'}
+  else if(s.ph==='lobby'){h=Q.one?'':Q.solo?'ลองเล่นกับบอท':'รหัสห้อง <b>'+Q.code+'</b> · '+nset+' คน';a=nset>1?'แจกไพ่ เริ่มเล่น':'ชวนเพื่อนเข้าห้อง';d1=false;if(!Q.one&&!Q.solo){k=Object.values(s.pl).some(p=>p.b)?'เอาบอทออก':'เติมบอท';d2=false}}
+  else if(s.ph==='end'){h=Q.rv?'จบตาที่ '+s.g+(s.set.dr?' · ตาหน้ากลับทาง':''):'เปิดไพ่…';a='แจกตาต่อไป';d1=!Q.rv}
+  else if(s.ph==='deal'){if(Q.one){h='ตาที่ '+s.g+' · เริ่มที่ <b>'+w+'</b>';a='เปิดไพ่ของฉัน';d1=false}else{h='กำลังแจกไพ่…';a='กำลังแจกไพ่…'}}
+  else if(s.ph==='last'){h='ไพ่หมดกองแล้ว ไหลได้ครั้งสุดท้าย';a='กำลังจะเปิดไพ่…'}
+  else if(Q.one&&!Q.open){h='ตาของ <b>'+w+'</b>';a='เปิดไพ่ของฉัน';d1=false}
+  else if(!s.hd[qme()]){h='ตาของ <b>'+w+'</b>';a='รอตาหน้า'}
+  else if(!mine){h='ตาของ <b>'+w+'</b>'+(s.ph==='throw'?' กำลังเลือกไพ่ทิ้ง':'');a='รอ '+w}
+  else if(s.ph==='turn'){const t=left<=10&&left>0?' เหลือ <b>'+left+'</b> วิ':'';h='<b>ตาคุณแล้ว</b> จั่วหรือแคง'+t;if(Q.one)h='ตาของ <b>'+w+'</b> จั่วหรือแคง';a=Q.pend&&Q.pend.a==='draw'?'รอคนไหลแป๊บ…':'จั่วไพ่';d1=!!Q.pend;d2=!qcan(s,s.cur)||!!Q.pend;k=Q.pend&&Q.pend.a==='kang'?'แคง…':d2&&!Q.pend?'แคงได้รอบหน้า':Q.sure>now()?'แน่ใจนะ?':'แคง!';cls=Q.sure>now()?'sure':''}
+  else{const t=left<=10&&left>0?' เหลือ <b>'+left+'</b> วิ':'';h='แตะไพ่ที่จะทิ้ง เลขเดียวกันทิ้งพร้อมกันได้'+t;a=Q.sel.length?'ทิ้ง '+RK[qr(Q.sel[0])]+(Q.sel.length>1?' '+Q.sel.length+' ใบ':''):'เลือกไพ่ก่อน';d1=!Q.sel.length||!!Q.pend}
+  if(conn)Q.was=true;const f=s&&(!Q.one||Q.open)&&qme()?qflow(s,qme()):[];fb.hidden=!f.length;if(f.length){const x=f[0],z='ไหล '+RK[x.r]+' ใส่ '+qn(x.p)+'!';if(fb.textContent!==z)fb.textContent=z;fb.dataset.r=x.r}
+  const z=[h,a,d1,k,d2,cls].join('|');if(Q.dz!==z){Q.dz=z;$('kturn').innerHTML='<span>'+h+'</span>'+(s&&s.g?`<small>ตาที่ ${s.g}</small>`:'');b1.innerHTML=a;b1.disabled=d1;b2.hidden=!k;b2.innerHTML=k;b2.disabled=d2;b2.className=cls;$('kdock').classList.toggle('two',!!k)}
+  $('kcnt').textContent=s?(Q.one?s.ord.length||P.length:nset)+' คน':'';$('krule').hidden=Q.one||!s;
+  $('kbar').style.transform='scaleX('+(Q.one||!s||!['turn','throw'].includes(s.ph)?0:Math.max(0,Math.min(1,(Q.until-now())/QT[s.ph])))+')'}
+function qB1(){
+  ac();const s=Q&&Q.st;if(!s)return;
+  if(s.ph==='lobby'){if(Q.one)return;s.ord.length>1?qAct('go'):qInvite();return}
+  if(s.ph==='end'){if(Q.rv)qAct('go');return}
+  if(Q.one&&!Q.open){if(s.ph==='deal')s.ph='turn';Q.open=true;hush();qRender();return}
+  if(s.ph==='turn')qAct('draw');else if(s.ph==='throw'&&Q.sel.length){const v=Q.sel.slice();Q.sel=[];qAct('throw',v)}}
+$('kb1').onclick=qB1;$('kdeck').onclick=()=>{if(Q&&Q.st&&Q.st.ph==='turn'&&qmine()&&!Q.pend)qAct('draw')};
+$('kb2').onclick=()=>{ac();const s=Q&&Q.st;if(!s)return;if(s.ph==='lobby'){qAct('bots');return}if(Q.sure>now()){Q.sure=0;qAct('kang')}else{Q.sure=now()+3000;qDock();const g=Q;setTimeout(()=>{if(Q===g)qDock()},3050)}};
+$('kfl').onclick=()=>{if(Q&&Q.st){ac();qAct('flow',+$('kfl').dataset.r)}};
+$('khand').onclick=e=>{const b=e.target.closest('[data-c]'),s=Q&&Q.st;if(!b||!s)return;const c=+b.dataset.c;
+  if(s.ph!=='throw'||!qmine()){if(qflow(s,qme()).some(x=>x.r===qr(c)))qAct('flow',qr(c));return}
+  if(Q.pend)return;flick(0,.4);if(Q.sel.includes(c))Q.sel=Q.sel.filter(x=>x!==c);else if(Q.sel.length&&qr(Q.sel[0])===qr(c))Q.sel.push(c);else Q.sel=[c];qHand();qDock()};
+function qHead(){const on=!Q.one;$('kedit').hidden=on;$('kmute').hidden=$('kinv').hidden=!on;if(Q.solo)$('kinv').hidden=true;$('kh1').textContent=on&&!Q.solo?Q.code:'ไพ่แคง';$('kmute').textContent=O.snd||O.voice?'เสียง':'ปิดเสียง'}
+$('kmute').onclick=()=>{$('mute').click();qHead()};$('kinv').onclick=()=>qInvite();$('khome').onclick=()=>home();
+$('kedit').onclick=()=>{if(!Q||!Q.one||Q.open)return;LG=true;GT='กลับไปเล่น';$('lobby').style.display='grid';lobby();qSet()};
+$('kstat').onclick=()=>{if(!Q||!Q.st)return;const s=Q.st,u=s.set.u,l=s.ord.slice().sort((a,b)=>u?s.pl[b].d-s.pl[a].d:s.pl[b].m-s.pl[a].m);if(!l.length)return;$('tround').textContent='เล่นไป '+Math.max(0,s.g-(s.ph==='end'?0:1))+' ตา';$('th').textContent=u?'ใครเมาสุด':'ใครรวยสุด';$('tsub').textContent=u?'นับเฉพาะในวงนี้':'เหรียญเล่นๆ แลกเงินไม่ได้ ซื้อไม่ได้';$('tclose').textContent='กลับไปเล่น';
+  $('tlist').innerHTML=l.map((k,i)=>{const p=s.pl[k];return `<div class="tk${!i?' hotk':''}" style="animation-delay:${.1+i*.1}s">${face(u?p.d:0,p.c,avOf(qob(k)))}<span class="who2">อันดับ ${i+1}${k===Q.id?' (คุณ)':''}</span><span class="tt">${esc(p.n)}</span><span class="why">${u?num(p.d)+' จอก':p.m+' เหรียญ'+(p.bk?' · ล้มละลาย '+p.bk:'')} · ชนะ ${p.w} · แคงพลาด ${p.kf} · โดนไหล ${p.fl}</span></div>`}).join('');$('tbox').classList.add('show')};
+async function qInvite(){const g=Q;if(!Q||Q.solo||Q.one)return;const url=location.href.split('#')[0]+'#'+Q.code,text='มาเล่นไพ่แคงกัน เครื่องใครเครื่องมัน รหัสห้อง '+Q.code;try{if(navigator.share){await navigator.share({title:'วงแตก',text,url});return}await navigator.clipboard.writeText(text+' '+url);qtoast('คัดลอกลิงก์แล้ว','ส่งให้เพื่อนได้เลย','info')}catch(e){if(e&&e.name==='AbortError')return;if(Q===g)qtoast('รหัส '+g.code,'บอกเพื่อนให้ใส่รหัสนี้','info')}}
+function qGo(code,mk){
+  checkPro();mode='kg';const solo=!window.HH_BROKERS;Q={one:0,id:solo?uid():kId(code),code,mk:mk||solo,solo,P0:P,peers:new Map(),obj:new Map(),seen:new Set(),st:null,stAt:0,until:0,host:false,on:now(),hb:0,sent:0,q:Date.now()%1e9,pend:null,set:cleanKg(O.kg),sel:[],fxq:0};P=[];const g=Q;
+  if(!solo){const link=()=>netLib().then(()=>{if(Q!==g)return;g.on=now();qlinks=(window.HH_BROKERS||[]).map(u=>{const l=mqtt.connect(u,{clientId:'hh'+g.id+Math.random().toString(36).slice(2,5),reconnectPeriod:2500,connectTimeout:8000,keepalive:20});
+      l.on('connect',()=>{if(Q!==g){l.end(true);return}if(!g.live){g.live=true;g.on=now()}l.subscribe(BASE+code+'/+',()=>{if(Q===g)qHello()})});l.on('message',(t,b)=>{if(Q===g)qrx(t,b)});l.on('error',()=>{});return l})},()=>setTimeout(()=>{if(Q===g)link()},2000));link();try{history.replaceState(null,'','#'+code)}catch(e){}}
+  $('home').hidden=true;$('onbox').classList.remove('show');$('kg').hidden=false;['kseats','kpile','khand','kend','kpop'].forEach(x=>$(x).innerHTML='');$('kpop').className='';$('kend').hidden=$('kdeck').hidden=true;$('kdir').style.display='none';qHead();qDock();clearInterval(qtick);qtick=setInterval(qTick,200)}
+function qLeave(){qBack();$('kg').hidden=true;$('lobby').classList.remove('kg');if(!Q)return;if(!Q.one){if(Q.host&&Q.st){Q.st.y=true;qShare()}qtx('p',{x:1});qlinks.forEach(l=>{try{l.end()}catch(e){}});qlinks=[];clearInterval(qtick);P=Q.P0}Q=null}
+document.addEventListener('visibilitychange',()=>{if(!Q||Q.one||Q.solo)return;if(document.hidden){if(Q.host&&Q.peers.size){Q.st.y=true;qShare();Q.host=false}}else{Q.stAt=Math.max(Q.stAt,now()-4000);qHello()}});
+addEventListener('pagehide',()=>{if(Q&&!Q.one&&!Q.solo){if(Q.host&&Q.st){Q.st.y=true;qShare()}qtx('p',{x:1})}});
+addEventListener('resize',()=>{if(mode==='kg')qRender()});
+function qStart(code,mk){const n=nm($('onnm').value);if(!n){$('onerr').textContent='ใส่ชื่อก่อนนะ';$('onerr').hidden=false;$('onnm').focus();return}ME.n=n;saveMe();ac();qGo(code,mk)}
+/* ---- rules panel: one block, moved to wherever it is needed ---- */
+const qOwn=()=>Q&&!Q.one&&Q.st&&(Q.st.o===Q.id||!Q.peers.has(Q.st.o)&&Q.host);
+function qSet(){const r=Q&&!Q.one&&Q.st,c=r?Q.st.sn||Q.st.set:O.kg,can=!r||qOwn();document.querySelectorAll('#ks9 [data-kk]').forEach(g=>{const k=g.dataset.kk;g.hidden=k==='b'&&!!c.u;g.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.v===c[k]);b.disabled=!can})});
+  $('kh9').innerHTML=c.u?'โดนไหล ดื่มครึ่งจอก<br>แคงผ่าน เพื่อนทั้งวงดื่มครึ่งจอก<br>แคงไม่ผ่าน คนแคงดื่มหมดจอก':`เริ่มคนละ ${Q0} เหรียญ โดนไหล เสีย ${c.b}<br>แคงผ่าน เพื่อนเสียคนละ ${c.b}<br>แคงไม่ผ่าน คนแคงเสีย ${c.b*2}`;if(r)$('rnote').textContent=!can?'คนสร้างห้องเป็นคนตั้ง คุณดูได้อย่างเดียว':Q.st.sn?'บันทึกแล้ว เริ่มใช้ตาหน้า':'แตะเปลี่ยนได้เลย เริ่มใช้ตาหน้า'}
+$('ks9').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.disabled)return;const k=b.closest('[data-kk]').dataset.kk,r=Q&&!Q.one&&Q.st;if(r&&!qOwn())return;const cf=cleanKg({...(r?Q.st.sn||Q.st.set:O.kg),[k]:+b.dataset.v});O.kg=cf;saveO();
+  if(r){if(Q.host)qRule(cf);else{Q.st.sn=cf;qtx('c',{cf})}}qSet();if(mode==='kg'&&Q&&Q.one)lsum()};
+function qBack(){if($('rslot').contains($('ks9')))$('rbox').classList.remove('show');$('kshome').after($('ks9'))}
+$('krule').onclick=()=>{$('rslot').append($('ks9'));$('ks9').querySelector('details').open=true;$('rbox').classList.add('show');qSet()};
+['rx','rok'].forEach(x=>$(x).addEventListener('click',()=>{if(mode==='kg'){qBack();qSet()}}));
+$('clr').addEventListener('click',()=>{P.forEach(p=>{if(p.st)delete p.st.co});if(Q&&Q.one)Object.values(Q.st.pl).forEach(p=>{p.d=0;p.m=Q0;p.bk=0})});
+$('m4').onclick=kang;qSet();
+
 /* choosing a character */
 let AI=-1,AS=0;
 const avWho=()=>AI===-2?ME:P[AI];
